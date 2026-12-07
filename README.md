@@ -36,7 +36,7 @@ cmake --build build/cmake --config Debug
 
 ## Module Ownership & Git Branching
 - `src/Shared/` — Locked data contracts (`Types.h`, `Scene.h`). Edit only with team agreement.
-- `src/Member1_Core/` — Window, Shader, Mesh/Model loader (OBJ/FBX + textures), `Scene1Builder`. Branch: `feat/loader-scene1`
-- `src/Member2_NavigationUI/` — InputManager, Player, Camera (5 views + focus), 4 on-screen UI buttons. Branch: `feat/camera-ui`
+- `src/Member1_Core/` — Window, Shader, Mesh/Model loader (OBJ/FBX + textures), Camera (5 views + focus), `Scene1Builder`. Branch: `feat/loader-scene1`
+- `src/Member2_NavigationUI/` — InputManager, Player, 4 on-screen UI buttons. Branch: `feat/camera-ui`
 - `src/Member3_LightingHorror/` — `shaders/`, `LightManager` (Directional/Point/Spot), `HorrorController`. Branch: `feat/lighting-horror`
 - `src/Member4_InteractionsScene2/` — `InteractionSystem`, `Scene2Builder`, plus `src/Audio/` (`AudioManager`). Branch: `feat/interactions-scene2`

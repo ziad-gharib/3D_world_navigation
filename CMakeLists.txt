@@ -14,7 +14,7 @@ set(SOURCES
     src/Shared/Types.h
     src/Shared/Scene.h
 
-    # Member 1: Core, Loader & Scene 1
+    # Member 1: Core, Loader, Cameras & Scene 1
     src/Member1_Core/WindowManager.h
     src/Member1_Core/WindowManager.cpp
     src/Member1_Core/Shader.h
@@ -25,14 +25,14 @@ set(SOURCES
     src/Member1_Core/Model.cpp
     src/Member1_Core/Scene1Builder.h
     src/Member1_Core/Scene1Builder.cpp
+    src/Member1_Core/Camera.h
+    src/Member1_Core/Camera.cpp
 
-    # Member 2: Navigation, Cameras & UI
+    # Member 2: Navigation & UI
     src/Member2_NavigationUI/InputManager.h
     src/Member2_NavigationUI/InputManager.cpp
     src/Member2_NavigationUI/Player.h
     src/Member2_NavigationUI/Player.cpp
-    src/Member2_NavigationUI/Camera.h
-    src/Member2_NavigationUI/Camera.cpp
     src/Member2_NavigationUI/UIManager.h
     src/Member2_NavigationUI/UIManager.cpp
 

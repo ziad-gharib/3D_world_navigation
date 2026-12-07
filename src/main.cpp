@@ -3,7 +3,7 @@
 #include "Member1_Core/Scene1Builder.h"
 #include "Member1_Core/Shader.h"
 #include "Member1_Core/WindowManager.h"
-#include "Member2_NavigationUI/Camera.h"
+#include "Member1_Core/Camera.h"
 #include "Member2_NavigationUI/InputManager.h"
 #include "Member2_NavigationUI/Player.h"
 #include "Member2_NavigationUI/UIManager.h"

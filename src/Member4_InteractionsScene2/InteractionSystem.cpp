@@ -1,5 +1,5 @@
 #include "Member4_InteractionsScene2/InteractionSystem.h"
-#include "Member2_NavigationUI/Camera.h"
+#include "Member1_Core/Camera.h"
 #include "Member2_NavigationUI/Player.h"
 #include "Shared/Scene.h"
 

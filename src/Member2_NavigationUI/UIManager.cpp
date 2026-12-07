@@ -1,5 +1,5 @@
 #include "Member2_NavigationUI/UIManager.h"
-#include "Member2_NavigationUI/Camera.h"
+#include "Member1_Core/Camera.h"
 #include "Member2_NavigationUI/InputManager.h"
 
 #include <glad/glad.h>

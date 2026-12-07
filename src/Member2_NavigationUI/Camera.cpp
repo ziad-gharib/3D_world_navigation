@@ -1,4 +1,4 @@
-#include "Member1_Core/Camera.h"
+#include "Member2_NavigationUI/Camera.h"
 #include "Member2_NavigationUI/Player.h"
 
 #include <glm/gtc/matrix_transform.hpp>

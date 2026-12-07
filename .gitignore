@@ -1,0 +1,11 @@
+build/
+build_cmake/
+.vs/
+*.user
+*.exe
+*.pdb
+*.ilk
+*.zip
+
+# Machine-specific editor configuration
+.vscode/settings.json

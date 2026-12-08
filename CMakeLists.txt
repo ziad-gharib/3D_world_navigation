@@ -4,7 +4,7 @@ project(WorldNav3D C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-option(WORLDNAV_USE_ASSIMP "Enable Assimp if bundled under External/lib" OFF)
+option(WORLDNAV_USE_ASSIMP "Enable Assimp model importing" ON)
 
 set(SOURCES
     src/glad.c
@@ -85,8 +85,29 @@ else()
 endif()
 
 if(WORLDNAV_USE_ASSIMP)
+    if(MSVC)
+        set(ASSIMP_LIBRARY "${CMAKE_CURRENT_SOURCE_DIR}/External/lib/assimp-vc143-mt.lib")
+        set(ASSIMP_DLL "${CMAKE_CURRENT_SOURCE_DIR}/External/bin/assimp-vc143-mt.dll")
+
+        # Assimp headers use the External/include path added above.
+        if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/External/include/assimp/Importer.hpp"
+            OR NOT EXISTS "${ASSIMP_LIBRARY}" OR NOT EXISTS "${ASSIMP_DLL}")
+            message(FATAL_ERROR "Bundled Assimp files are missing. Restore External/include/assimp, External/lib, and External/bin.")
+        endif()
+
+        target_link_libraries(WorldNav3D PRIVATE "${ASSIMP_LIBRARY}")
+        add_custom_command(TARGET WorldNav3D POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${ASSIMP_DLL}"
+                "$<TARGET_FILE_DIR:WorldNav3D>"
+            VERBATIM
+        )
+    else()
+        find_package(assimp CONFIG REQUIRED)
+        target_link_libraries(WorldNav3D PRIVATE assimp::assimp)
+    endif()
+
     target_compile_definitions(WorldNav3D PRIVATE WORLDNAV_HAS_ASSIMP=1)
-    # Member 1: Add Assimp include/lib paths here once Assimp binaries are bundled under External/lib
 endif()
 
 add_custom_command(TARGET WorldNav3D POST_BUILD

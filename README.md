@@ -2,6 +2,20 @@
 
 OpenGL 3.3 Core Profile 3D world navigation skeleton built with **VS Code + CMake + MSVC x64**.
 
+## Approved Scene 1 Reference
+
+The approved design is an indoor amusement room. Use [this image](docs/references/scene1-approved.png) as the visual reference for Scene 1; earlier concept variants are not the selected design.
+
+- Simple rectangular room with plain walls, a flat ivory ceiling, rich blue walls, and a warm wood floor.
+- Coordinated burgundy, forest green, blue, ivory, walnut, and restrained gold details across the attractions and fence; avoid the previous monochrome and neon/pastel schemes.
+- Eight main models: Ferris wheel, carousel, teacup ride, ticket booth, popcorn cart, cotton-candy machine/counter, balloon stand, and entrance arch.
+- Follow the reference arrangement, with open walking space and a reachable door marked **Scene 2** on the back wall. The door transition supplements the existing anytime scene-switch key.
+- Player appearance reference: olive jacket, tan backpack, and indigo trousers.
+
+This is the approved visual target. Model sourcing, textures, and implementation are still pending; track assets in [MODELS.md](MODELS.md). Scene 2's visual design has not been selected.
+
+Member 1's prioritized implementation steps and completion checks are in the [Member 1 roadmap](docs/member1-roadmap.md).
+
 ## Toolchain Setup (VS Code + CMake + MSVC)
 1. Install **Visual Studio 2022 / 2026 Build Tools (or Community)** with the **Desktop development with C++** workload (MSVC x64).
 2. Install **CMake** (`C:/Program Files/CMake/bin/cmake.exe`).
@@ -19,6 +33,19 @@ cmake -S . -B build/cmake -G "Visual Studio 18 2026" -A x64
 cmake --build build/cmake --config Debug
 .\build\cmake\Debug\WorldNav3D.exe
 ```
+
+## Assimp Dependency
+
+Assimp is enabled by default with `WORLDNAV_USE_ASSIMP=ON`. The Windows x64 files come from the course's model-loading lab:
+
+- Headers: `External/include/assimp/` (available through the existing `External/include` include path).
+- Import library: `External/lib/assimp-vc143-mt.lib`.
+- Runtime library: `External/bin/assimp-vc143-mt.dll`; CMake copies it beside the executable after building, including Debug and Release builds.
+- License and source note: `External/ASSIMP-LICENSE.txt` and `External/ASSIMP-README.md`.
+
+Run **Configure WorldNav3D** after changing dependencies, then **Build WorldNav3D (Debug x64)**. Existing CMake caches that have Assimp disabled must set `WORLDNAV_USE_ASSIMP` to `ON` once. Non-MSVC builds require an installed Assimp CMake package providing `assimp::assimp`.
+
+This connects the dependency only. `Model::loadFromFile` still uses the placeholder until the model-importing step is implemented.
 
 ## Controls (Default Keymap)
 | Key | Action |

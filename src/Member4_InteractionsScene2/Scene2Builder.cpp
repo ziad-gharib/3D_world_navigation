@@ -1,7 +1,24 @@
 #include "Member4_InteractionsScene2/Scene2Builder.h"
 #include "Member1_Core/Model.h"
 
+#include <iostream>
+#include <string>
+
 namespace Scene2Builder {
+
+namespace {
+void registerInteractable(Scene& scene, const std::string& objectId, Interactable config)
+{
+    const int idx = scene.findObjectIndex(objectId);
+    if (idx < 0) {
+        std::cerr << "[Scene2Builder] Warning: Cannot bind interactable; object '"
+                  << objectId << "' not found.\n";
+        return;
+    }
+    config.objectIndex = idx;
+    scene.interactables.push_back(std::move(config));
+}
+} // namespace
 
 Scene build()
 {
@@ -11,7 +28,7 @@ Scene build()
     scene.playerSpawn = {0.0f, 0.0f, 5.0f};
     scene.playerYawDeg = -90.0f;
 
-    // Ground plane (distinct palette from Scene 1)
+    // Ground plane (distinct palette from Scene 1; static during Horror Mode)
     {
         SceneObject ground;
         ground.id = "s2_ground";
@@ -30,15 +47,16 @@ Scene build()
         scene.objects.push_back(obj);
 
         Interactable inter;
-        inter.objectIndex = static_cast<int>(scene.objects.size()) - 1;
+        inter.targetOffset = {0.0f, 0.1f, 0.0f};
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 45.0f;
         inter.focusCamPos = {-1.0f, 1.8f, 1.8f};
         inter.focusCamTarget = {-2.8f, 1.0f, -1.0f};
         inter.animType = AnimationType::Scale;
         inter.animTarget = {1.55f, 1.55f, 1.55f};
-        inter.duration = 2.5f;
-        scene.interactables.push_back(inter);
+        inter.duration = 2.8f;
+        inter.promptLabel = "Inspect Crystal";
+        registerInteractable(scene, "s2_crystal_scale", inter);
     }
 
     // Starter placeholder object 2 (ColorTint interaction)
@@ -51,28 +69,30 @@ Scene build()
         scene.objects.push_back(obj);
 
         Interactable inter;
-        inter.objectIndex = static_cast<int>(scene.objects.size()) - 1;
+        inter.targetOffset = {0.0f, 0.1f, 0.0f};
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 45.0f;
         inter.focusCamPos = {1.0f, 1.6f, 2.0f};
         inter.focusCamTarget = {2.8f, 0.8f, -0.5f};
         inter.animType = AnimationType::ColorTint;
-        inter.animTarget = {1.0f, 0.25f, 0.25f};
-        inter.duration = 2.5f;
-        scene.interactables.push_back(inter);
+        inter.animTarget = {1.75f, 0.30f, 0.30f};
+        inter.duration = 2.8f;
+        inter.promptLabel = "Activate Beacon";
+        registerInteractable(scene, "s2_beacon_color", inter);
     }
 
-    // Starter placeholder object 3 (Static prop)
+    // Starter placeholder object 3 (Static architectural prop — excluded from Horror motion)
     {
         SceneObject obj;
         obj.id = "s2_arch_prop";
         obj.model = Model::createPlaceholderCube({120, 170, 130}, {80, 115, 88});
         obj.baseTransform.position = {0.0f, 1.1f, -4.5f};
         obj.baseTransform.scale = {2.4f, 2.2f, 0.8f};
+        obj.allowHorrorMotion = false;
         scene.objects.push_back(obj);
     }
 
-    // TODO (Member 4): Add at least 8 unique imported textured models for Scene 2.
+    // TODO (Member 4): Replace placeholders with >= 8 unique imported textured models for Scene 2.
 
     // Starter 3 light sources (Directional, Point, Spotlight)
     scene.dirLight.direction = {0.4f, -1.0f, -0.3f};

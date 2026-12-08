@@ -94,18 +94,19 @@ int main()
         }
 
         // Camera view buttons (1 = Top, 2 = Front, 3 = Side, 4 = Toggle Perspective)
-        if (ui.update(input, camera)) {
+        // Guarded while an interaction focus camera is active so 1-4 cannot corrupt m_savedNonFocusMode.
+        if (!interactionSystem.isInteracting() && ui.update(input, camera)) {
             audioManager.playCameraSwitch();
         }
 
         // Update player movement (allowed in all non-focus views)
+        const glm::vec3 prevPlayerPos = player.getPosition();
         const bool hitBoundary = player.update(input, dt, activeScene.bounds, interactionSystem.isInteracting());
         if (hitBoundary) {
             audioManager.playBoundaryHit();
         }
-        if (!interactionSystem.isInteracting() &&
-            (input.isKeyDown(GLFW_KEY_W) || input.isKeyDown(GLFW_KEY_S) ||
-             input.isKeyDown(GLFW_KEY_A) || input.isKeyDown(GLFW_KEY_D))) {
+        const float movedDist = glm::length(player.getPosition() - prevPlayerPos);
+        if (!interactionSystem.isInteracting() && movedDist > 0.001f) {
             audioManager.playFootstep();
         }
 
@@ -160,10 +161,12 @@ int main()
 
         player.render(litShader, camera.isFirstPerson());
 
+        const bool showInteractPrompt = !interactionSystem.isInteracting() &&
+                                        interactionSystem.hasValidTarget(activeScene, player);
         ui.render(window.getFramebufferWidth(),
                   window.getFramebufferHeight(),
                   camera.getMode(),
-                  interactionSystem.hasValidTarget(activeScene, player),
+                  showInteractPrompt,
                   horrorState.active);
 
         window.swapBuffers();

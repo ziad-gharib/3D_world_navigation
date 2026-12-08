@@ -4,7 +4,7 @@
         {
             "label": "Configure WorldNav3D",
             "type": "process",
-            "command": "C:/Program Files/CMake/bin/cmake.exe",
+            "command": "D:/VisualStudio/Insiders/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
             "args": [
                 "-S",
                 "${workspaceFolder}",
@@ -20,7 +20,7 @@
         {
             "label": "Build WorldNav3D (Debug x64)",
             "type": "process",
-            "command": "C:/Program Files/CMake/bin/cmake.exe",
+            "command": "D:/VisualStudio/Insiders/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
             "args": [
                 "--build",
                 "${workspaceFolder}/build/cmake",
@@ -38,7 +38,7 @@
         {
             "label": "Build WorldNav3D (Release x64)",
             "type": "process",
-            "command": "C:/Program Files/CMake/bin/cmake.exe",
+            "command": "D:/VisualStudio/Insiders/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
             "args": [
                 "--build",
                 "${workspaceFolder}/build/cmake",

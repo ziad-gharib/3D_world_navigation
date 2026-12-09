@@ -44,6 +44,7 @@ cmake --build build/cmake --config Debug
 | `Tab` | Switch between Scene 1 and Scene 2 (anytime, cancels active interaction) |
 | `H` | Toggle Horror Mode (anytime, in either scene) |
 | `L` | Cycle / adjust dynamic light intensity |
+| `M` | Toggle bonus audio mute |
 | `P` | Dev helper: print current camera position & look-at target |
 | `Esc` | Exit |
 

@@ -55,7 +55,7 @@ int main()
     audioManager.initialize();
 
     std::cout << "[Main] WorldNav3D initialized.\n"
-              << "  Controls: WASD = Move | Arrows = Look | E = Interact | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | P = Print Cam\n";
+              << "  Controls: WASD = Move | Arrows = Look | E = Interact | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | M = Mute | P = Print Cam\n";
 
     while (!window.shouldClose()) {
         window.updateTiming();
@@ -91,6 +91,11 @@ int main()
             horrorController.toggle(activeScene);
             audioManager.setHorrorMode(horrorController.isActive());
             std::cout << "[Main] Horror Mode: " << (horrorController.isActive() ? "ON" : "OFF") << "\n";
+        }
+
+        // Toggle audio mute via M
+        if (input.isKeyJustPressed(GLFW_KEY_M)) {
+            audioManager.toggleMute();
         }
 
         // Camera view buttons (1 = Top, 2 = Front, 3 = Side, 4 = Toggle Perspective)

@@ -1,0 +1,4 @@
+# Generated material for children_table.obj
+newmtl table_yellow
+Kd 1.0000 1.0000 1.0000
+map_Kd yellow.png

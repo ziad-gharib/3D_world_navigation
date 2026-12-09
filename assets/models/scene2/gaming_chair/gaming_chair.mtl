@@ -1,0 +1,13 @@
+# Converted from GLB for WorldNav3D
+
+newmtl mat_0
+Kd 1.0000 1.0000 1.0000
+map_Kd tex_0.jpg
+
+newmtl mat_1
+Kd 0.3333 0.3333 0.3333
+map_Kd mat_1_diffuse.png
+
+newmtl mat_2
+Kd 1.0000 1.0000 1.0000
+map_Kd tex_2.jpg

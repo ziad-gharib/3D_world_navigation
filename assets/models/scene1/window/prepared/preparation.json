@@ -1,0 +1,71 @@
+{
+  "source": "../source/window_Wooden.fbx",
+  "source_files_sha256": {
+    "source\\window_Wooden.fbx": "d5d1d22531acaae635ebeb03911d52b6d4cc2a1c0df2fe4ab15be19622c7ee2d",
+    "textures\\BaseColor.png": "591df4e5c223077bb0cc4cb421dd4a77360cf5cbf2cbfc49a5f6690814afb76b",
+    "textures\\Glass_Roughness.png": "74e755b5e03b36cec38caf1340c0d93b50bcd55520e667e655f8cd4df8631d97",
+    "textures\\Metallic.png": "d59895366680fcd77c40a12d04395a29b467d9f1f86dd53e0ffd3cf5f418f1d4",
+    "textures\\Roughness.png": "4c2895bfdc2e08acf1c9b46d1d60e2e42c9c266a7733092ddef8dc8d39032748"
+  },
+  "source_triangles": 3630,
+  "source_animation_count": 1,
+  "units": "metres",
+  "up_axis": "Y",
+  "notes": "Both supplied window variants exported in their source static pose. Original animation remains in the FBX. BaseColor.png is explicitly bound to the wood. Original glass tint is baked to a diffuse image; actual transparency is not implemented.",
+  "windows": [
+    {
+      "file": "window_1.obj",
+      "triangles": 1815,
+      "meshes": 6,
+      "dimensions": [
+        1.6269628906250002,
+        1.4400384521484375,
+        0.15309570312499998
+      ],
+      "source_origin_metres": [
+        0.00023681640625000666,
+        0.0,
+        -0.003492431491613386
+      ],
+      "bounds": {
+        "min": [
+          -0.8134814453125001,
+          0.0,
+          -0.07654785156249999
+        ],
+        "max": [
+          0.8134814453125001,
+          1.4400384521484375,
+          0.07654785156249999
+        ]
+      }
+    },
+    {
+      "file": "window_2.obj",
+      "triangles": 1815,
+      "meshes": 6,
+      "dimensions": [
+        1.626962890625,
+        1.4400384521484375,
+        0.15309570312499998
+      ],
+      "source_origin_metres": [
+        2.2632936096191405,
+        0.0,
+        -0.003492431491613386
+      ],
+      "bounds": {
+        "min": [
+          -0.8134814453124999,
+          0.0,
+          -0.07654785156249999
+        ],
+        "max": [
+          0.8134814453125001,
+          1.4400384521484375,
+          0.07654785156249999
+        ]
+      }
+    }
+  ]
+}

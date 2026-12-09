@@ -1,0 +1,23 @@
+{
+  "parts": [
+    {
+      "file": "body.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Entrance structure"
+    },
+    {
+      "file": "bulbs.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Bulbs, separated for Member 3 lighting/glow work"
+    }
+  ],
+  "coordinates": "Positions are relative to the assembled model origin; use the same parent transform and scale for every part."
+}

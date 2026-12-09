@@ -1,0 +1,415 @@
+{
+  "source": "../popcorn-machine.obj",
+  "source_mtl": "../popcorn-machine.mtl",
+  "source_url": "https://grab3d.com/models/props/popcorn-machine/",
+  "license": "CC0 1.0 Universal; original LICENSE.txt retained and copied",
+  "source_files_sha256": {
+    "LICENSE.txt": "01908a56d6cada52704b20c5094c2aa16c9d8be6f124349c986764067abfd921",
+    "popcorn-machine.fbx": "e206935d3aa9c5737871ff7039458bd49c45f699f3031b0e8f162ff951676f86",
+    "popcorn-machine.mtl": "8239878aac20f8d4072ad792393f29e39eb8349c88cf2a3a21372abcc86b1d9c",
+    "popcorn-machine.obj": "28dc70eba55d83d1bcd476d04c4589e677b4deaf0118e6049722415289821186",
+    "popcorn-machine_body_basecolor.jpg": "3b6067efeb15f1077e72872f3731c8937eedbd82f233bab58310126c42bbc647",
+    "popcorn-machine_body_metallic-popcorn-machine_body_roughness_metallic.jpg": "5f21982f4414eb0908e75afe46d4d370ca13d7e67ec2178ac45e8a7a4e96532d",
+    "popcorn-machine_body_metallic-popcorn-machine_body_roughness_roughness.jpg": "6557019558d3a722d06e5aafcf229516a0853ed1c8f662790857c192943577fb",
+    "popcorn-machine_body_normal.jpg": "bf81585a870be763c9581c382e054477c9ba970c16f52b7c4e22e5cd99ef742c",
+    "popcorn-machine_lid_basecolor.jpg": "8e3f2fce568de69ccf263d9f5ab92d99c117a39cd5d0a445c7ab23054a99d332",
+    "popcorn-machine_lid_metallic-popcorn-machine_lid_roughness_metallic.jpg": "384b4c3007292146bf44b62363b09615e32abc1858d64927fac491cd63c70b0b",
+    "popcorn-machine_lid_metallic-popcorn-machine_lid_roughness_roughness.jpg": "cb0672d3d9fe13e1886b9e4699af3fbc9e08d56945f3807793d97a8de56ee58d",
+    "popcorn-machine_lid_normal.jpg": "28d7c616caaf7a190c63642b07ef98c6307e408a9fe2f73eb598011349b0a931"
+  },
+  "original_triangles": 29340,
+  "ready_model_triangles": 28972,
+  "geometry_decimated": false,
+  "bounds": {
+    "min": [
+      -0.526266,
+      0.0,
+      -0.4475
+    ],
+    "max": [
+      0.526266,
+      2.114,
+      0.4475
+    ]
+  },
+  "dimensions": [
+    1.052532,
+    2.114,
+    0.895
+  ],
+  "origin_in_source_coordinates": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "materials": [
+    {
+      "name": "popcorn-machine_body_pbr",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image": "popcorn-machine_body_basecolor.jpg",
+      "palette_rgb_srgb": [
+        255,
+        255,
+        255
+      ],
+      "palette_uv": [
+        0.03125,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_bulb_glow_x",
+      "color": [
+        1.0,
+        0.651406,
+        0.254152
+      ],
+      "opacity": 1.0,
+      "emission": [
+        1.4,
+        0.911968,
+        0.355813
+      ],
+      "palette_rgb_srgb": [
+        255,
+        211,
+        138
+      ],
+      "palette_uv": [
+        0.09375,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_glass_clear_x",
+      "color": [
+        0.723055,
+        0.879622,
+        0.904661
+      ],
+      "opacity": 0.16,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        221,
+        241,
+        244
+      ],
+      "palette_uv": [
+        0.15625,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_hub_gold_x",
+      "color": [
+        0.863157,
+        0.545724,
+        0.102242
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        239,
+        195,
+        90
+      ],
+      "palette_uv": [
+        0.21875,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_hub_gold_x.001",
+      "color": [
+        0.863157,
+        0.545724,
+        0.102242
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        239,
+        195,
+        90
+      ],
+      "palette_uv": [
+        0.28125,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_lid_pbr",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image": "popcorn-machine_lid_basecolor.jpg",
+      "palette_rgb_srgb": [
+        255,
+        255,
+        255
+      ],
+      "palette_uv": [
+        0.34375,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_tire_x",
+      "color": [
+        0.045186,
+        0.049707,
+        0.068478
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        60,
+        63,
+        74
+      ],
+      "palette_uv": [
+        0.40625,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_tire_x.001",
+      "color": [
+        0.045186,
+        0.049707,
+        0.068478
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        60,
+        63,
+        74
+      ],
+      "palette_uv": [
+        0.46875,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_wheel_red_x",
+      "color": [
+        0.768151,
+        0.147027,
+        0.111932
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        227,
+        107,
+        94
+      ],
+      "palette_uv": [
+        0.53125,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_wheel_red_x.001",
+      "color": [
+        0.768151,
+        0.147027,
+        0.111932
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        227,
+        107,
+        94
+      ],
+      "palette_uv": [
+        0.59375,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_wheel_yellow_x",
+      "color": [
+        0.887923,
+        0.584078,
+        0.072272
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        242,
+        201,
+        76
+      ],
+      "palette_uv": [
+        0.65625,
+        0.5
+      ]
+    },
+    {
+      "name": "popcorn-machine_wheel_yellow_x.001",
+      "color": [
+        0.887923,
+        0.584078,
+        0.072272
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "palette_rgb_srgb": [
+        242,
+        201,
+        76
+      ],
+      "palette_uv": [
+        0.71875,
+        0.5
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "file": "model.obj",
+      "triangles": 28972,
+      "material_meshes": 11,
+      "origin_in_source_coordinates": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "body.obj",
+      "triangles": 28012,
+      "material_meshes": 10,
+      "origin_in_source_coordinates": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "lid.obj",
+      "triangles": 960,
+      "material_meshes": 1,
+      "origin_in_source_coordinates": [
+        0.0,
+        1.290222,
+        -0.103134
+      ]
+    },
+    {
+      "file": "glass.obj",
+      "triangles": 368,
+      "material_meshes": 1,
+      "origin_in_source_coordinates": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "file": "body.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Fixed cart including wheels and bulbs"
+    },
+    {
+      "file": "lid.obj",
+      "position": [
+        0.0,
+        1.290222,
+        -0.103134
+      ],
+      "role": "Movable lid; suggested rear hinge; rotate about local X or translate upward"
+    },
+    {
+      "file": "glass.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Optional original glass, opacity 0.16; excluded from model.obj because current renderer is opaque"
+    }
+  ],
+  "notes": "model.obj contains all opaque source geometry. The 368 glass triangles are preserved separately in glass.obj; real transparency is pending Member 3 shader/render-pass work.",
+  "image_note": "Original diffuse JPGs are referenced without modification. Non-textured material colors are converted from source linear RGB values to a small sRGB palette image.",
+  "validation": {
+    "date": "2026-12-09",
+    "source_files_unchanged": true,
+    "retained_source_geometry_preserved_in_exports": true,
+    "textured_source_uvs_preserved": true,
+    "unit_normals_and_finite_vertices": true,
+    "all_external_diffuse_images_readable": true,
+    "gpu_triangles": 28972,
+    "fallback_texture_draws": 0,
+    "opengl_errors": 0,
+    "four_view_part_reassembly_changed_pixels_percent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

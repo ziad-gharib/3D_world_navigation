@@ -1,0 +1,59 @@
+{
+  "source": "source/combined_test_export.fbx",
+  "source_sha256": "67127dafc24230056b0481542db4e562c15d76f4479504b5047a19ba82f3fe9e",
+  "source_url": "https://sketchfab.com/3d-models/amusement-park-game-attractions-pack-1fc28a3b9b674450b8dc9bc9c34217f2",
+  "author": "assetfactory",
+  "license": "Sketchfab Free Standard",
+  "units": "metres",
+  "up_axis": "Y",
+  "rides": [
+    {
+      "id": "ferris_wheel",
+      "model": "ferris_wheel/model.obj",
+      "metadata": "ferris_wheel/parts.json",
+      "triangles": 20084,
+      "parts": 18,
+      "dimensions_metres": [
+        43.0750096321106,
+        44.748967141350214,
+        21.81286297168395
+      ]
+    },
+    {
+      "id": "sky_drop",
+      "model": "sky_drop/model.obj",
+      "metadata": "sky_drop/parts.json",
+      "triangles": 18522,
+      "parts": 2,
+      "dimensions_metres": [
+        18.432005080384265,
+        30.489466742364996,
+        17.374253792523316
+      ]
+    },
+    {
+      "id": "flying_swings",
+      "model": "flying_swings/model.obj",
+      "metadata": "flying_swings/parts.json",
+      "triangles": 15642,
+      "parts": 2,
+      "dimensions_metres": [
+        14.306637367849,
+        16.56579198828038,
+        14.306637947886122
+      ]
+    },
+    {
+      "id": "bumper_cars",
+      "model": "bumper_cars/model.obj",
+      "metadata": "bumper_cars/parts.json",
+      "triangles": 19350,
+      "parts": 2,
+      "dimensions_metres": [
+        31.604566689492337,
+        15.81176552182055,
+        28.66251329703311
+      ]
+    }
+  ]
+}

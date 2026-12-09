@@ -16,7 +16,8 @@ struct Vertex {
 class Mesh {
 public:
     Mesh() = default;
-    Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, GLuint diffuseTexture);
+    Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, GLuint diffuseTexture,
+        float opacity = 1.0f, glm::vec3 emission = glm::vec3(0.0f));
     ~Mesh();
 
     Mesh(const Mesh&) = delete;
@@ -25,6 +26,8 @@ public:
     Mesh& operator=(Mesh&& other) noexcept;
 
     void draw(const Shader& shader) const;
+    bool isTransparent() const { return m_opacity < 0.999f; }
+    glm::vec3 getCenter() const { return m_center; }
 
     static Mesh createUnitCube(GLuint diffuseTexture);
     static Mesh createGroundPlane(float size, float tileRepeat, GLuint diffuseTexture);
@@ -36,6 +39,9 @@ private:
     std::vector<Vertex> m_vertices;
     std::vector<unsigned int> m_indices;
     GLuint m_diffuseTexture = 0;
+    float m_opacity = 1.0f;
+    glm::vec3 m_emission{0.0f};
+    glm::vec3 m_center{0.0f};
 
     GLuint m_vao = 0;
     GLuint m_vbo = 0;

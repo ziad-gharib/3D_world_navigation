@@ -1,0 +1,32 @@
+{
+  "parts": [
+    {
+      "file": "body.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Fixed cart including wheels and bulbs"
+    },
+    {
+      "file": "lid.obj",
+      "position": [
+        0.0,
+        1.290222,
+        -0.103134
+      ],
+      "role": "Movable lid; suggested rear hinge; rotate about local X or translate upward"
+    },
+    {
+      "file": "glass.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Optional original glass, opacity 0.16; excluded from model.obj because current renderer is opaque"
+    }
+  ],
+  "coordinates": "Positions are relative to the assembled model origin; use the same parent transform and scale for every part."
+}

@@ -37,6 +37,10 @@ in vec2 TexCoord;
 uniform sampler2D uDiffuseMap;
 uniform vec3 uColorTint;
 uniform vec3 uViewPos;
+uniform float uOpacity;
+uniform vec3 uEmission;
+uniform vec3 uAmbientColor;
+uniform float uAmbientStrength;
 
 uniform DirLight uDirLight;
 uniform PointLight uPointLight;
@@ -60,9 +64,11 @@ void main()
 {
     vec3 norm = normalize(Normal);
     vec3 viewDir = normalize(uViewPos - FragPos);
-    vec3 albedo = texture(uDiffuseMap, TexCoord).rgb * uColorTint;
+    vec4 sampledColor = texture(uDiffuseMap, TexCoord);
+    if (sampledColor.a < 0.1) discard;
+    vec3 albedo = sampledColor.rgb * uColorTint;
 
-    vec3 result = 0.08 * albedo;
+    vec3 result = uAmbientStrength * uAmbientColor * albedo;
 
     if (uDirLight.enabled) {
         vec3 lightDir = normalize(-uDirLight.direction);
@@ -88,5 +94,6 @@ void main()
         result += calcBlinnPhong(lightDir, viewDir, norm, albedo, uSpotLight.color, uSpotLight.intensity) * attenuation * spotFactor;
     }
 
-    FragColor = vec4(result, 1.0);
+    result += uEmission * albedo;
+    FragColor = vec4(result, sampledColor.a * uOpacity);
 }

@@ -3,7 +3,7 @@
 #include "Shared/Scene.h"
 
 namespace Scene1Builder {
-    // Builds Scene 1 with starter textured ground + placeholder objects + starter interactables.
-    // TODO (Member 1): Replace placeholder cubes with 8+ unique imported textured models.
+    // Builds the indoor room, imported windows/door, eight amusement models and modern fence.
+    // Ride interactions are connected by Member 4 after placement.
     Scene build();
 }

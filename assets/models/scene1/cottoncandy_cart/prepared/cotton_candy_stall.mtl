@@ -1,0 +1,7 @@
+newmtl material_palette
+Kd 1 1 1
+map_Kd ../../../../textures/scene1/reference/cotton_material_palette.png
+
+newmtl sign_image
+Kd 1 1 1
+map_Kd ../../../../textures/scene1/reference/cotton_sign_cotton_candy_sign.png

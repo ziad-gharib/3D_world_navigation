@@ -1,0 +1,4 @@
+newmtl daylight
+Kd 1 1 1
+Ke 0.55 0.55 0.55
+map_Kd daylight.png

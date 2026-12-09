@@ -4,11 +4,23 @@
 #include <cstddef>
 #include <utility>
 
-Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, GLuint diffuseTexture)
+Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, GLuint diffuseTexture,
+    float opacity, glm::vec3 emission)
     : m_vertices(std::move(vertices))
     , m_indices(std::move(indices))
     , m_diffuseTexture(diffuseTexture)
+    , m_opacity(opacity)
+    , m_emission(emission)
 {
+    if (!m_vertices.empty()) {
+        glm::vec3 low = m_vertices[0].position;
+        glm::vec3 high = low;
+        for (unsigned int i = 1; i < m_vertices.size(); i++) {
+            low = glm::min(low, m_vertices[i].position);
+            high = glm::max(high, m_vertices[i].position);
+        }
+        m_center = (low + high) * 0.5f;
+    }
     setupMesh();
 }
 
@@ -21,6 +33,9 @@ Mesh::Mesh(Mesh&& other) noexcept
     : m_vertices(std::move(other.m_vertices))
     , m_indices(std::move(other.m_indices))
     , m_diffuseTexture(other.m_diffuseTexture)
+    , m_opacity(other.m_opacity)
+    , m_emission(other.m_emission)
+    , m_center(other.m_center)
     , m_vao(other.m_vao)
     , m_vbo(other.m_vbo)
     , m_ebo(other.m_ebo)
@@ -38,6 +53,9 @@ Mesh& Mesh::operator=(Mesh&& other) noexcept
         m_vertices = std::move(other.m_vertices);
         m_indices = std::move(other.m_indices);
         m_diffuseTexture = other.m_diffuseTexture;
+        m_opacity = other.m_opacity;
+        m_emission = other.m_emission;
+        m_center = other.m_center;
         m_vao = other.m_vao;
         m_vbo = other.m_vbo;
         m_ebo = other.m_ebo;
@@ -103,6 +121,8 @@ void Mesh::draw(const Shader& shader) const
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, m_diffuseTexture);
     shader.setInt("uDiffuseMap", 0);
+    shader.setFloat("uOpacity", m_opacity);
+    shader.setVec3("uEmission", m_emission);
 
     glBindVertexArray(m_vao);
     glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(m_indices.size()), GL_UNSIGNED_INT, nullptr);

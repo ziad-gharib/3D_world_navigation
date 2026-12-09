@@ -1,0 +1,176 @@
+{
+  "palette": {
+    "burgundy": [
+      132,
+      44,
+      49
+    ],
+    "forest": [
+      36,
+      94,
+      65
+    ],
+    "navy": [
+      29,
+      72,
+      116
+    ],
+    "gold": [
+      211,
+      173,
+      93
+    ],
+    "ivory": [
+      239,
+      225,
+      192
+    ]
+  },
+  "derived_textures": [
+    {
+      "source": "assets/models/scene1/game_pack/textures/palletes.png",
+      "source_sha256": "38f27901c79ffd4f33582d1e48f09b0385094f0e174426c1d06fce35b490b563",
+      "derived": "assets/textures/scene1/reference/ferris_wheel_palletes.png",
+      "context": "ferris_wheel"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/decals_ferris_wheel_diffuse.png",
+      "source_sha256": "d55d1fd841273e5e3826d556188ffb7731ef7778461f437463a1a093b143ba9b",
+      "derived": "assets/textures/scene1/reference/ferris_wheel_decals_ferris_wheel_diffuse.png",
+      "context": "ferris_wheel"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/materials_generic_diffuse.png",
+      "source_sha256": "01e9ea8d08c5057c6ce231c67c314e6b95d3e946d3aafa45e71d00499df315a9",
+      "derived": "assets/textures/scene1/reference/ferris_generic_materials_generic_diffuse.png",
+      "context": "ferris_generic"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/palletes.png",
+      "source_sha256": "38f27901c79ffd4f33582d1e48f09b0385094f0e174426c1d06fce35b490b563",
+      "derived": "assets/textures/scene1/reference/sky_drop_palletes.png",
+      "context": "sky_drop"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/materials_generic_diffuse.png",
+      "source_sha256": "01e9ea8d08c5057c6ce231c67c314e6b95d3e946d3aafa45e71d00499df315a9",
+      "derived": "assets/textures/scene1/reference/sky_drop_materials_generic_diffuse.png",
+      "context": "sky_drop"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/decals_skydrop_diffuse.png",
+      "source_sha256": "34f0eb447ac763a189edd9e9f653b3745f999938fb52761569b55d71a6dd5809",
+      "derived": "assets/textures/scene1/reference/sky_drop_decals_skydrop_diffuse.png",
+      "context": "sky_drop"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/palletes.png",
+      "source_sha256": "38f27901c79ffd4f33582d1e48f09b0385094f0e174426c1d06fce35b490b563",
+      "derived": "assets/textures/scene1/reference/flying_swings_palletes.png",
+      "context": "flying_swings"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/materials_generic_diffuse.png",
+      "source_sha256": "01e9ea8d08c5057c6ce231c67c314e6b95d3e946d3aafa45e71d00499df315a9",
+      "derived": "assets/textures/scene1/reference/flying_swings_materials_generic_diffuse.png",
+      "context": "flying_swings"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/logo_and_decals.png",
+      "source_sha256": "0201a53bc01bfa6377e169d7a9c0bd7fe31f0f4d1ad7321102b04981bab3ec03",
+      "derived": "assets/textures/scene1/reference/flying_swings_logo_and_decals.png",
+      "context": "flying_swings"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/palletes.png",
+      "source_sha256": "38f27901c79ffd4f33582d1e48f09b0385094f0e174426c1d06fce35b490b563",
+      "derived": "assets/textures/scene1/reference/bumper_cars_palletes.png",
+      "context": "bumper_cars"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/materials_generic_diffuse.png",
+      "source_sha256": "01e9ea8d08c5057c6ce231c67c314e6b95d3e946d3aafa45e71d00499df315a9",
+      "derived": "assets/textures/scene1/reference/bumper_cars_materials_generic_diffuse.png",
+      "context": "bumper_cars"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/logo_1.png",
+      "source_sha256": "bd61169c3c1bcfea708fb7454f6b84f5cfa61bf47c59430903e1137cc398bd73",
+      "derived": "assets/textures/scene1/reference/bumper_cars_logo_1.png",
+      "context": "bumper_cars"
+    },
+    {
+      "source": "assets/models/scene1/game_pack/textures/bumpercar_diffuse_bake_x2048.png",
+      "source_sha256": "2828d83804db273565e4d188c587246e53f659ede3fd41588242006034c90f9c",
+      "derived": "assets/textures/scene1/reference/bumper_cars_bumpercar_diffuse_bake_x2048.png",
+      "context": "bumper_cars"
+    },
+    {
+      "source": "assets/models/scene1/popcorn_cart/popcorn-machine_body_basecolor.jpg",
+      "source_sha256": "3b6067efeb15f1077e72872f3731c8937eedbd82f233bab58310126c42bbc647",
+      "derived": "assets/textures/scene1/reference/popcorn_popcorn-machine_body_basecolor.png",
+      "context": "popcorn"
+    },
+    {
+      "source": "assets/models/scene1/popcorn_cart/prepared/textures/material_palette.png",
+      "source_sha256": "170d4d7f77c63456c39569656b60c079d7e43fd1770b50c3303b53b1efe55887",
+      "derived": "assets/textures/scene1/reference/popcorn_material_palette.png",
+      "context": "popcorn"
+    },
+    {
+      "source": "assets/models/scene1/popcorn_cart/popcorn-machine_lid_basecolor.jpg",
+      "source_sha256": "8e3f2fce568de69ccf263d9f5ab92d99c117a39cd5d0a445c7ab23054a99d332",
+      "derived": "assets/textures/scene1/reference/popcorn_popcorn-machine_lid_basecolor.png",
+      "context": "popcorn"
+    },
+    {
+      "source": "assets/models/scene1/park_entrance/theme-park-entrance_body_basecolor.jpg",
+      "source_sha256": "71ea86411f3e4b95db885394580384277a2769820477fad3a5efa0ed3e97a92e",
+      "derived": "assets/textures/scene1/reference/entrance_theme-park-entrance_body_basecolor.png",
+      "context": "entrance"
+    },
+    {
+      "source": "assets/models/scene1/park_entrance/prepared/textures/material_palette.png",
+      "source_sha256": "1235ca80551696ac4e095528644b9d79f81cd91cee65e2c499a195bbbeea5420",
+      "derived": "assets/textures/scene1/reference/entrance_material_palette.png",
+      "context": "entrance"
+    },
+    {
+      "source": "assets/models/scene1/cottoncandy_cart/prepared/textures/cotton_candy_sign.jpg",
+      "source_sha256": "37240cb513fb82dc630a04eec491131cef1b5b7165306028b5596184e0d7e864",
+      "derived": "assets/textures/scene1/reference/cotton_sign_cotton_candy_sign.png",
+      "context": "cotton_sign"
+    },
+    {
+      "source": "assets/models/scene1/door/door_body_basecolor.jpg",
+      "source_sha256": "8e010400f26999023ecada78b3c883b2a180a2e1e59f330229eb223d7aa24480",
+      "derived": "assets/textures/scene1/reference/door_door_body_basecolor.png",
+      "context": "door"
+    },
+    {
+      "source": "assets/models/scene1/door/door_leaf_basecolor.jpg",
+      "source_sha256": "a6dc314f59b9814e9f2423310d13e0ec6d03908d560189e48013188c857a63b4",
+      "derived": "assets/textures/scene1/reference/door_door_leaf_basecolor.png",
+      "context": "door"
+    },
+    {
+      "source": "assets/models/scene1/ticket_booth/textures/materials_generic_diffuse.png",
+      "source_sha256": "01e9ea8d08c5057c6ce231c67c314e6b95d3e946d3aafa45e71d00499df315a9",
+      "derived": "assets/textures/scene1/reference/ticket_materials_generic_diffuse.png",
+      "context": "ticket"
+    },
+    {
+      "source": "assets/models/scene1/ticket_booth/textures/palletes.png",
+      "source_sha256": "38f27901c79ffd4f33582d1e48f09b0385094f0e174426c1d06fce35b490b563",
+      "derived": "assets/textures/scene1/reference/ticket_palletes.png",
+      "context": "ticket"
+    },
+    {
+      "source": "assets/models/scene1/window/textures/BaseColor.png",
+      "source_sha256": "591df4e5c223077bb0cc4cb421dd4a77360cf5cbf2cbfc49a5f6690814afb76b",
+      "derived": "assets/textures/scene1/reference/window_BaseColor.png",
+      "context": "window"
+    }
+  ],
+  "notes": "Reference-colored derivatives; downloaded source images and FBXs are retained. Prepared MTL bindings are updated. The raised second-window sash is closed in the prepared OBJ."
+}

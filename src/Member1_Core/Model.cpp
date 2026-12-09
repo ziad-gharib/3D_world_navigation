@@ -8,8 +8,8 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
-#include <iostream>
 #include <filesystem>
+#include <iostream>
 
 Model::~Model()
 {
@@ -79,7 +79,7 @@ std::shared_ptr<Model> Model::loadFromFile(const std::string& path)
 
     GLuint texture = createCheckerboardTexture({255, 255, 255}, {255, 255, 255});
     model->m_ownedTextures.push_back(texture);
-        std::filesystem::path modelFile(path);
+    std::filesystem::path modelFile(path);
     std::filesystem::path directory = modelFile.parent_path();
 
     for (unsigned int i = 0; i < scene->mNumMaterials; i++)
@@ -129,13 +129,14 @@ std::shared_ptr<Model> Model::loadFromFile(const std::string& path)
     }
 
     return model;
-    #else
+#else
     std::cerr << "[Model] Assimp is disabled. Cannot load: " << path << "\n";
     return nullptr;
 #endif
 }
+
 #ifdef WORLDNAV_HAS_ASSIMP
-void Model::processNode(aiNode* node, const aiScene* scene,const aiMatrix4x4& parentTransform, GLuint texture)
+void Model::processNode(aiNode* node, const aiScene* scene, const aiMatrix4x4& parentTransform, GLuint texture)
 {
     aiMatrix4x4 transform = parentTransform * node->mTransformation;
 
@@ -150,9 +151,7 @@ void Model::processNode(aiNode* node, const aiScene* scene,const aiMatrix4x4& pa
         processNode(node->mChildren[i], scene, transform, texture);
     }
 }
-#endif
 
-#ifdef WORLDNAV_HAS_ASSIMP
 void Model::processMesh(aiMesh* mesh, const aiMatrix4x4& transform, GLuint texture)
 {
     std::vector<Vertex> vertices;
@@ -241,6 +240,7 @@ std::shared_ptr<Model> Model::createGroundPlane(
     model->m_meshes.push_back(Mesh::createGroundPlane(size, tileRepeat, tex));
     return model;
 }
+
 std::shared_ptr<Model> Model::createTexturedGroundPlane(float size, float tileRepeat, const std::string& texturePath)
 {
     std::shared_ptr<Model> model = std::make_shared<Model>();
@@ -261,7 +261,7 @@ std::shared_ptr<Model> Model::createTexturedGroundPlane(float size, float tileRe
 GLuint Model::loadTextureFromFile(const std::string& path)
 {
     stbi_set_flip_vertically_on_load(1);
-        int width = 0;
+    int width = 0;
     int height = 0;
     int channels = 0;
 
@@ -276,7 +276,7 @@ GLuint Model::loadTextureFromFile(const std::string& path)
     GLuint textureId = 0;
     glGenTextures(1, &textureId);
     glBindTexture(GL_TEXTURE_2D, textureId);
-
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
     glGenerateMipmap(GL_TEXTURE_2D);
 
@@ -289,7 +289,6 @@ GLuint Model::loadTextureFromFile(const std::string& path)
     glBindTexture(GL_TEXTURE_2D, 0);
     return textureId;
 }
-
 
 GLuint Model::createCheckerboardTexture(
     const std::array<unsigned char, 3>& colorA,

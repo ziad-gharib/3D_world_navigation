@@ -62,6 +62,33 @@
             },
             "dependsOn": "Build WorldNav3D (Debug x64)",
             "problemMatcher": []
+        },
+        {
+            "label": "Validate Scene 2 Assets",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/tools/validate_scene2_assets.ps1"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Fix & Validate Scene 2 Assets",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/tools/validate_scene2_assets.ps1",
+                "-FixPaths"
+            ],
+            "problemMatcher": []
         }
     ]
 }

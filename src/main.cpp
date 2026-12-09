@@ -57,7 +57,7 @@ int main()
     audioManager.initialize();
 
     std::cout << "[Main] WorldNav3D initialized.\n"
-              << "  Controls: WASD = Move | Arrows = Look | E = Interact | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | P = Print Cam\n";
+              << "  Controls: WASD = Move | Arrows = Look | E = Interact | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | M = Mute | P = Print Cam\n";
 
     while (!window.shouldClose()) {
         window.updateTiming();
@@ -95,19 +95,25 @@ int main()
             std::cout << "[Main] Horror Mode: " << (horrorController.isActive() ? "ON" : "OFF") << "\n";
         }
 
+        // Toggle audio mute via M
+        if (input.isKeyJustPressed(GLFW_KEY_M)) {
+            audioManager.toggleMute();
+        }
+
         // Camera view buttons (1 = Top, 2 = Front, 3 = Side, 4 = Toggle Perspective)
-        if (ui.update(input, camera)) {
+        // Guarded while an interaction focus camera is active so 1-4 cannot corrupt m_savedNonFocusMode.
+        if (!interactionSystem.isInteracting() && ui.update(input, camera)) {
             audioManager.playCameraSwitch();
         }
 
         // Update player movement (allowed in all non-focus views)
+        const glm::vec3 prevPlayerPos = player.getPosition();
         const bool hitBoundary = player.update(input, dt, activeScene.bounds, interactionSystem.isInteracting());
         if (hitBoundary) {
             audioManager.playBoundaryHit();
         }
-        if (!interactionSystem.isInteracting() &&
-            (input.isKeyDown(GLFW_KEY_W) || input.isKeyDown(GLFW_KEY_S) ||
-             input.isKeyDown(GLFW_KEY_A) || input.isKeyDown(GLFW_KEY_D))) {
+        const float movedDist = glm::length(player.getPosition() - prevPlayerPos);
+        if (!interactionSystem.isInteracting() && movedDist > 0.001f) {
             audioManager.playFootstep();
         }
 
@@ -192,10 +198,12 @@ int main()
         glDepthMask(GL_TRUE);
         glDisable(GL_BLEND);
 
+        const bool showInteractPrompt = !interactionSystem.isInteracting() &&
+                                        interactionSystem.hasValidTarget(activeScene, player);
         ui.render(window.getFramebufferWidth(),
                   window.getFramebufferHeight(),
                   camera.getMode(),
-                  interactionSystem.hasValidTarget(activeScene, player),
+                  showInteractPrompt,
                   horrorState.active);
 
         window.swapBuffers();

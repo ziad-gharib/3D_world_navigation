@@ -1,0 +1,309 @@
+{
+  "date": "2026-12-09",
+  "objects": [
+    {
+      "id": "s1_ferris_wheel",
+      "model": "assets/models/scene1/game_pack/prepared/ferris_wheel/model.obj",
+      "position": [
+        -5.25,
+        0.0,
+        -5.8
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "world_bounds": {
+        "min": [
+          -7.8345,
+          0,
+          -7.10877
+        ],
+        "max": [
+          -2.6655,
+          5.36988,
+          -4.49123
+        ]
+      },
+      "triangles": 20084,
+      "meshes": 37
+    },
+    {
+      "id": "s1_sky_drop",
+      "model": "assets/models/scene1/game_pack/prepared/sky_drop/model.obj",
+      "position": [
+        -0.65,
+        0.0,
+        -6.3
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.16,
+        0.16
+      ],
+      "world_bounds": {
+        "min": [
+          -2.12456,
+          0,
+          -7.68994
+        ],
+        "max": [
+          0.82456,
+          4.87831,
+          -4.91006
+        ]
+      },
+      "triangles": 18522,
+      "meshes": 6
+    },
+    {
+      "id": "s1_flying_swings",
+      "model": "assets/models/scene1/game_pack/prepared/flying_swings/model.obj",
+      "position": [
+        5.25,
+        0.0,
+        -5.75
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.28,
+        0.28,
+        0.28
+      ],
+      "world_bounds": {
+        "min": [
+          3.24707,
+          0,
+          -7.75293
+        ],
+        "max": [
+          7.25293,
+          4.63842,
+          -3.74707
+        ]
+      },
+      "triangles": 15642,
+      "meshes": 3
+    },
+    {
+      "id": "s1_bumper_cars",
+      "model": "assets/models/scene1/game_pack/prepared/bumper_cars/model.obj",
+      "position": [
+        5.1,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17,
+        0.17,
+        0.17
+      ],
+      "world_bounds": {
+        "min": [
+          2.41361,
+          0,
+          -2.43631
+        ],
+        "max": [
+          7.78639,
+          2.688,
+          2.43631
+        ]
+      },
+      "triangles": 19350,
+      "meshes": 4
+    },
+    {
+      "id": "s1_popcorn_cart",
+      "model": "assets/models/scene1/popcorn_cart/prepared/model.obj",
+      "position": [
+        -5.8,
+        0.0,
+        0.8
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "world_bounds": {
+        "min": [
+          -6.43152,
+          0,
+          0.263
+        ],
+        "max": [
+          -5.16848,
+          2.5368,
+          1.337
+        ]
+      },
+      "triangles": 28972,
+      "meshes": 11
+    },
+    {
+      "id": "s1_cotton_candy",
+      "model": "assets/models/scene1/cottoncandy_cart/prepared/cotton_candy_stall.obj",
+      "position": [
+        -2.8,
+        0.0,
+        2.1
+      ],
+      "rotation_degrees": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "scale": [
+        0.38,
+        0.38,
+        0.38
+      ],
+      "world_bounds": {
+        "min": [
+          -3.94444,
+          0,
+          1.63222
+        ],
+        "max": [
+          -1.65556,
+          2.20518,
+          2.56778
+        ]
+      },
+      "triangles": 107551,
+      "meshes": 2
+    },
+    {
+      "id": "s1_entrance_arch",
+      "model": "assets/models/scene1/park_entrance/prepared/model.obj",
+      "position": [
+        0.0,
+        0.0,
+        6.4
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "world_bounds": {
+        "min": [
+          -2.3565,
+          0,
+          5.675
+        ],
+        "max": [
+          2.3565,
+          3.47655,
+          7.125
+        ]
+      },
+      "triangles": 26476,
+      "meshes": 2
+    },
+    {
+      "id": "s1_ticket_booth",
+      "model": "assets/models/scene1/ticket_booth/source/ticket_booth_2_4.fbx",
+      "position": [
+        4.8,
+        0.19,
+        4.8
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "world_bounds": {
+        "min": [
+          3.4991,
+          0.00782131,
+          3.59395
+        ],
+        "max": [
+          5.9858,
+          3.16388,
+          6.00605
+        ]
+      },
+      "triangles": 3123,
+      "meshes": 2
+    }
+  ],
+  "reference": "docs/references/scene1-approved.png",
+  "adaptation": "Reference arrangement with the agreed sky drop, flying swings and bumper-car attraction replacing earlier reference props.",
+  "route_xz": [
+    [
+      0.0,
+      7.5
+    ],
+    [
+      0.0,
+      5.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.6,
+      -3.0
+    ],
+    [
+      1.6,
+      -7.75
+    ],
+    [
+      1.5,
+      -8.0
+    ]
+  ],
+  "route_checked_width": 1.0,
+  "checks": {
+    "no_pairwise_amusement_model_aabb_overlap": true,
+    "all_models_below_ceiling": true,
+    "all_model_bases_on_floor": true,
+    "clear_route_at_base_pose": true,
+    "entrance_gap_clear_to_1_8m": true,
+    "all_imported_mesh_textures_present": true,
+    "opengl_errors": 0
+  },
+  "scope": "Static placement and geometry clearance. Collision response, ride interactions, door transition and horror-mode clearance remain team integration work.",
+  "preview_note": "The cutaway preview hides only the front wall and ceiling in the verification renderer. The game keeps both."
+}

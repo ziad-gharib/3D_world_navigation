@@ -1,0 +1,98 @@
+{
+  "id": "bumper_cars",
+  "model": "model.obj",
+  "triangle_count": 19350,
+  "source_nodes": [
+    "panel_1.005",
+    "bumpercar"
+  ],
+  "source_origin_metres": [
+    45.65306722908106,
+    -2.8212959098837187e-06,
+    9.171779348037356
+  ],
+  "bounds": {
+    "min": [
+      -15.802283344746172,
+      0.0,
+      -14.331256648516558
+    ],
+    "max": [
+      15.802283344746165,
+      15.81176552182055,
+      14.331256648516556
+    ]
+  },
+  "parts": [
+    {
+      "id": "arena",
+      "model": "arena.obj",
+      "triangle_count": 13122,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -15.802283344746172,
+          0.0,
+          -14.331256648516558
+        ],
+        "max": [
+          15.802283344746165,
+          15.81176552182055,
+          14.331256648516556
+        ]
+      },
+      "source_nodes": [
+        "panel_1.005"
+      ]
+    },
+    {
+      "id": "car",
+      "model": "car.obj",
+      "triangle_count": 6228,
+      "position": [
+        0.7326603099814406,
+        1.158509214728527,
+        -4.3713633934475125
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.064398441739705,
+          -0.0003950750207923903,
+          -1.3203456284175505
+        ],
+        "max": [
+          1.1016012296688942,
+          7.29883073893841,
+          1.4846665118508433
+        ]
+      },
+      "rotation_axis": [
+        0,
+        1,
+        0
+      ],
+      "source_nodes": [
+        "bumpercar"
+      ],
+      "motion_note": "Move in the horizontal XZ plane; arena stays fixed."
+    }
+  ],
+  "excluded_source_nodes": [
+    "bumpercar.001"
+  ],
+  "exclusion_reason": "Second copy of the same bumper car is not included in the assembled export."
+}

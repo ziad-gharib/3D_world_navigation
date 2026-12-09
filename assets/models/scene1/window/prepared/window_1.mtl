@@ -1,0 +1,8 @@
+newmtl wood
+Kd 1 1 1
+map_Kd ../../../../textures/scene1/reference/window_BaseColor.png
+
+newmtl glass
+Kd 1 1 1
+d 0.16
+map_Kd glass_color.png

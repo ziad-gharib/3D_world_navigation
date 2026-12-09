@@ -4,6 +4,15 @@ OpenGL 3.3 Core Profile 3D world navigation project built with **VS Code + CMake
 
 ---
 
+## Approved Scene 1 Reference
+
+The approved Scene 1 design is an indoor amusement room ([visual reference](docs/references/scene1-approved.png)):
+- Simple rectangular room with plain walls, flat ivory ceiling, rich blue walls, warm wood floor, modern fence, windows, and a reachable door marked **Scene 2** on the back wall.
+- Eight unique amusement models: Ferris wheel, sky drop, flying swings, bumper-car attraction, ticket booth, popcorn cart, cotton-candy stall, and entrance arch (see [MODELS.md](MODELS.md) for prepared paths and status).
+- Member 1's prioritized implementation steps and completion checks are in the [Member 1 roadmap](docs/member1-roadmap.md).
+
+---
+
 ## 1. Teammate Onboarding & Toolchain Setup (VS Code + CMake + MSVC)
 
 1. Install **Visual Studio 2022 / 2026 Build Tools (or Community)** with the **Desktop development with C++** workload (MSVC x64).
@@ -25,10 +34,19 @@ OpenGL 3.3 Core Profile 3D world navigation project built with **VS Code + CMake
 
 Or from a terminal:
 ```powershell
-cmake -S . -B build/cmake -G "Visual Studio 18 2026" -A x64
+cmake -S . -B build/cmake -G "Visual Studio 18 2026" -A x64 -DWORLDNAV_USE_ASSIMP=ON
 cmake --build build/cmake --config Debug
 .\build\cmake\Debug\WorldNav3D.exe
 ```
+
+### Assimp Dependency
+Assimp is enabled by default with `WORLDNAV_USE_ASSIMP=ON` (Windows x64 files bundled from the course's model-loading lab):
+- Headers: `External/include/assimp/` (included via `External/include`).
+- Import library: `External/lib/assimp-vc143-mt.lib`.
+- Runtime library: `External/bin/assimp-vc143-mt.dll` (CMake copies it beside `WorldNav3D.exe` post-build).
+- License & source note: `External/ASSIMP-LICENSE.txt` and `External/ASSIMP-README.md`.
+
+> **Note:** Existing CMake caches created before Assimp was enabled must reconfigure once with `-DWORLDNAV_USE_ASSIMP=ON`.
 
 ---
 
@@ -54,9 +72,9 @@ cmake --build build/cmake --config Debug
 
 | Branch | Purpose | Rule |
 | :--- | :--- | :--- |
-| `main` | Stable checkpoints & release | Always compiles with 0 errors; merged from `dev` only at checkpoints. |
-| `dev` | Integration branch | All feature branches branch from and PR/merge into `dev`. |
-| `feat/loader-scene1` | **Member 1** | `src/Member1_Core/` (Window, Shader, Mesh/Model loader, `Scene1Builder`). |
+| `main` | Stable checkpoints & release | Always compiles with 0 errors; merged at checkpoints. |
+| `dev` | Integration branch | Feature branches merge into `dev` / `main`. |
+| `Core` / `feat/loader-scene1` | **Member 1** | `src/Member1_Core/` (Window, Shader, Mesh/Model Assimp loader, `Scene1Builder`). |
 | `feat/camera-ui` | **Member 2** | `src/Member2_NavigationUI/` (InputManager, Player, Camera, UIManager). |
 | `feat/lighting-horror` | **Member 3** | `shaders/`, `src/Member3_LightingHorror/` (`LightManager`, `HorrorController`). |
 | `scene2` | **Member 4** | `src/Member4_InteractionsScene2/` (`InteractionSystem`, `Scene2Builder`), `src/Audio/` (`AudioManager`). |
@@ -79,13 +97,3 @@ To prevent state corruption and merge conflicts between subsystems, each field o
 | `Interactable::targetOffset` | **M1** / **M4** (Scene builders) | `InteractionSystem` | Offset from `baseTransform.position` to the model's visual center when a mesh pivot sits at the floor. |
 | `Camera::enterFocusMode` / `exitFocusMode` | **M2** (`Camera`) | **M4** (`InteractionSystem`) | Saves prior `CameraMode`, focuses on `(focusCamPos, focusCamTarget)`, and restores prior mode on exit. |
 | `AudioManager::play*` | **M4** (`AudioManager`) | `src/main.cpp` | Passive event hooks; missing audio files must degrade gracefully without crashing. |
-
----
-
-## 5. Stage 0 Team Kickoff Checklist (Confirm Before Feature Freeze)
-
-- [ ] **Theme & 2 Room Names**: Lock unified theme + Scene 1 & Scene 2 names in [MODELS.md](MODELS.md).
-- [ ] **Model Registry**: Reserve 8+ unique models for Scene 1, 8+ unique models for Scene 2, and 1 player model in [MODELS.md](MODELS.md) (**0 duplicates, 0 untextured models**).
-- [ ] **TA Clarification**: Confirm whether *"Four objects must be interactive"* means **4 total (2 per scene)** or **4 per scene (8 total)** (`InteractionSystem` is data-driven and supports either).
-- [ ] **Asset Loader Convention (M1 ↔ M4)**: Confirm supported mesh format (`.obj` + `.mtl` vs. `.fbx` via Assimp) and `stbi_set_flip_vertically_on_load(true/false)` setting.
-- [ ] **Clean Build Verification**: All 4 teammates clone, configure, build (`0 errors`), and launch `WorldNav3D.exe`.

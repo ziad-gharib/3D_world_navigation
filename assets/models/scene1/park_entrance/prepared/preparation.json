@@ -1,0 +1,853 @@
+{
+  "source": "../theme-park-entrance.obj",
+  "source_mtl": "../theme-park-entrance.mtl",
+  "source_url": "https://grab3d.com/models/buildings/theme-park-entrance/",
+  "license": "CC0 1.0 Universal; original LICENSE.txt retained and copied",
+  "source_files_sha256": {
+    "LICENSE.txt": "01908a56d6cada52704b20c5094c2aa16c9d8be6f124349c986764067abfd921",
+    "theme-park-entrance.mtl": "e4bb04b76545fb8cad3a7ac830f2235b94a3d49105ea08edadd83697dc2a9668",
+    "theme-park-entrance.obj": "13a80adfb146e08724343a7db189bd3ad0646c3c99324984e95543e6ee70ca63",
+    "theme-park-entrance_body_basecolor.jpg": "71ea86411f3e4b95db885394580384277a2769820477fad3a5efa0ed3e97a92e",
+    "theme-park-entrance_body_metallic-theme-park-entrance_body_roughness_metallic.jpg": "95c8d5a06007f6856115d1737294fc39e1af32f2ea9781045a71aac8e484035d",
+    "theme-park-entrance_body_metallic-theme-park-entrance_body_roughness_roughness.jpg": "77b157914963798535f9c623d9f984b6c714fad08a371926aa931702b998b3c3",
+    "theme-park-entrance_body_normal.jpg": "717a435f734589e67c1aa8d97bcff95462e6b7e191727cebf1a1d3376fbb1cfc"
+  },
+  "original_triangles": 33296,
+  "ready_model_triangles": 26476,
+  "geometry_decimated": false,
+  "bounds": {
+    "min": [
+      -4.713,
+      0.0,
+      -1.45
+    ],
+    "max": [
+      4.713,
+      6.953103,
+      1.45
+    ]
+  },
+  "dimensions": [
+    9.426,
+    6.953103,
+    2.9
+  ],
+  "origin_in_source_coordinates": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "materials": [
+    {
+      "name": "theme-park-entrance_body_pbr",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "opacity": 1.0,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image": "theme-park-entrance_body_basecolor.jpg",
+      "palette_rgb_srgb": [
+        255,
+        255,
+        255
+      ],
+      "palette_uv": [
+        0.03125,
+        0.5
+      ]
+    },
+    {
+      "name": "theme-park-entrance_bulb_glow_x",
+      "color": [
+        1.0,
+        0.651406,
+        0.254152
+      ],
+      "opacity": 1.0,
+      "emission": [
+        1.4,
+        0.911968,
+        0.355813
+      ],
+      "palette_rgb_srgb": [
+        255,
+        211,
+        138
+      ],
+      "palette_uv": [
+        0.09375,
+        0.5
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "file": "model.obj",
+      "triangles": 26476,
+      "material_meshes": 2,
+      "origin_in_source_coordinates": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "body.obj",
+      "triangles": 21184,
+      "material_meshes": 1,
+      "origin_in_source_coordinates": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "bulbs.obj",
+      "triangles": 5292,
+      "material_meshes": 1,
+      "origin_in_source_coordinates": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "file": "body.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Entrance structure"
+    },
+    {
+      "file": "bulbs.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "role": "Bulbs, separated for Member 3 lighting/glow work"
+    }
+  ],
+  "notes": "Central turnstile boxes, arms, posts and queue rails removed; platform, towers, overhead arch and bulbs retained. Original material colors and texture UVs retained; emission/glow still pending.",
+  "image_note": "Original diffuse JPGs are referenced without modification. Non-textured material colors are converted from source linear RGB values to a small sRGB palette image.",
+  "barrier_removal": {
+    "description": "Central turnstile boxes, arms, posts and queue rails removed; platform, towers, overhead arch and bulbs retained.",
+    "components": 49,
+    "triangles": 6820,
+    "removed_components": [
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          -2.25,
+          0.079,
+          0.15
+        ],
+        "max": [
+          -1.95,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          -2.28,
+          0.919,
+          0.12
+        ],
+        "max": [
+          -1.92,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 156,
+        "min": [
+          -2.171481,
+          0.557934,
+          0.95
+        ],
+        "max": [
+          -2.028519,
+          0.693899,
+          0.958
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 40,
+        "min": [
+          -2.002403,
+          0.928055,
+          0.5
+        ],
+        "max": [
+          -1.871739,
+          1.057803,
+          0.6
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 420,
+        "min": [
+          -1.975459,
+          0.934541,
+          0.468654
+        ],
+        "max": [
+          -1.795147,
+          1.114853,
+          0.631346
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 240,
+        "min": [
+          -2.06132,
+          0.67166,
+          0.091223
+        ],
+        "max": [
+          -1.479233,
+          1.253977,
+          1.008777
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          -2.13,
+          0.08,
+          0.13
+        ],
+        "max": [
+          -2.07,
+          1.11,
+          0.19
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          -2.151,
+          1.047,
+          0.109
+        ],
+        "max": [
+          -2.049,
+          1.149,
+          0.211
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          -2.13,
+          0.08,
+          -0.6
+        ],
+        "max": [
+          -2.07,
+          1.11,
+          -0.54
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          -2.13,
+          0.08,
+          -1.33
+        ],
+        "max": [
+          -2.07,
+          1.11,
+          -1.27
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          -2.151,
+          1.047,
+          -1.351
+        ],
+        "max": [
+          -2.049,
+          1.149,
+          -1.249
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          -2.125,
+          0.555,
+          -1.325
+        ],
+        "max": [
+          -2.075,
+          0.605,
+          0.185
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          -2.125,
+          1.03,
+          -1.325
+        ],
+        "max": [
+          -2.075,
+          1.08,
+          0.185
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          -0.85,
+          0.079,
+          0.15
+        ],
+        "max": [
+          -0.55,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          -0.88,
+          0.919,
+          0.12
+        ],
+        "max": [
+          -0.52,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 156,
+        "min": [
+          -0.771481,
+          0.557934,
+          0.95
+        ],
+        "max": [
+          -0.628519,
+          0.693899,
+          0.958
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 40,
+        "min": [
+          -0.602403,
+          0.928055,
+          0.5
+        ],
+        "max": [
+          -0.471739,
+          1.057803,
+          0.6
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 420,
+        "min": [
+          -0.575459,
+          0.934541,
+          0.468654
+        ],
+        "max": [
+          -0.395147,
+          1.114853,
+          0.631346
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 240,
+        "min": [
+          -0.66132,
+          0.67166,
+          0.091223
+        ],
+        "max": [
+          -0.079233,
+          1.253977,
+          1.008777
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          -0.73,
+          0.08,
+          0.13
+        ],
+        "max": [
+          -0.67,
+          1.11,
+          0.19
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          -0.751,
+          1.047,
+          0.109
+        ],
+        "max": [
+          -0.649,
+          1.149,
+          0.211
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          -0.73,
+          0.08,
+          -0.6
+        ],
+        "max": [
+          -0.67,
+          1.11,
+          -0.54
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          -0.73,
+          0.08,
+          -1.33
+        ],
+        "max": [
+          -0.67,
+          1.11,
+          -1.27
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          -0.751,
+          1.047,
+          -1.351
+        ],
+        "max": [
+          -0.649,
+          1.149,
+          -1.249
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          -0.725,
+          0.555,
+          -1.325
+        ],
+        "max": [
+          -0.675,
+          0.605,
+          0.185
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          -0.725,
+          1.03,
+          -1.325
+        ],
+        "max": [
+          -0.675,
+          1.08,
+          0.185
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          0.55,
+          0.079,
+          0.15
+        ],
+        "max": [
+          0.85,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          0.52,
+          0.919,
+          0.12
+        ],
+        "max": [
+          0.88,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 156,
+        "min": [
+          0.628519,
+          0.557934,
+          0.95
+        ],
+        "max": [
+          0.771481,
+          0.693899,
+          0.958
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 40,
+        "min": [
+          0.797597,
+          0.928055,
+          0.5
+        ],
+        "max": [
+          0.928261,
+          1.057803,
+          0.6
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 420,
+        "min": [
+          0.824541,
+          0.934541,
+          0.468654
+        ],
+        "max": [
+          1.004853,
+          1.114853,
+          0.631346
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 240,
+        "min": [
+          0.73868,
+          0.67166,
+          0.091223
+        ],
+        "max": [
+          1.320767,
+          1.253977,
+          1.008777
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          0.67,
+          0.08,
+          0.13
+        ],
+        "max": [
+          0.73,
+          1.11,
+          0.19
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          0.649,
+          1.047,
+          0.109
+        ],
+        "max": [
+          0.751,
+          1.149,
+          0.211
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          0.67,
+          0.08,
+          -0.6
+        ],
+        "max": [
+          0.73,
+          1.11,
+          -0.54
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          0.67,
+          0.08,
+          -1.33
+        ],
+        "max": [
+          0.73,
+          1.11,
+          -1.27
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          0.649,
+          1.047,
+          -1.351
+        ],
+        "max": [
+          0.751,
+          1.149,
+          -1.249
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          0.675,
+          0.555,
+          -1.325
+        ],
+        "max": [
+          0.725,
+          0.605,
+          0.185
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          0.675,
+          1.03,
+          -1.325
+        ],
+        "max": [
+          0.725,
+          1.08,
+          0.185
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          1.95,
+          0.079,
+          0.15
+        ],
+        "max": [
+          2.25,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 92,
+        "min": [
+          1.92,
+          0.919,
+          0.12
+        ],
+        "max": [
+          2.28,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 156,
+        "min": [
+          2.028519,
+          0.557934,
+          0.95
+        ],
+        "max": [
+          2.171481,
+          0.693899,
+          0.958
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          2.07,
+          0.08,
+          0.13
+        ],
+        "max": [
+          2.13,
+          1.11,
+          0.19
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          2.049,
+          1.047,
+          0.109
+        ],
+        "max": [
+          2.151,
+          1.149,
+          0.211
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          2.07,
+          0.08,
+          -0.6
+        ],
+        "max": [
+          2.13,
+          1.11,
+          -0.54
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 72,
+        "min": [
+          2.07,
+          0.08,
+          -1.33
+        ],
+        "max": [
+          2.13,
+          1.11,
+          -1.27
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 120,
+        "min": [
+          2.049,
+          1.047,
+          -1.351
+        ],
+        "max": [
+          2.151,
+          1.149,
+          -1.249
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          2.075,
+          0.555,
+          -1.325
+        ],
+        "max": [
+          2.125,
+          0.605,
+          0.185
+        ]
+      },
+      {
+        "material": "theme-park-entrance_body_pbr",
+        "triangles": 192,
+        "min": [
+          2.075,
+          1.03,
+          -1.325
+        ],
+        "max": [
+          2.125,
+          1.08,
+          0.185
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "date": "2026-12-09",
+    "source_files_unchanged": true,
+    "retained_source_geometry_preserved_in_exports": true,
+    "textured_source_uvs_preserved": true,
+    "unit_normals_and_finite_vertices": true,
+    "all_external_diffuse_images_readable": true,
+    "gpu_triangles": 26476,
+    "fallback_texture_draws": 0,
+    "opengl_errors": 0,
+    "four_view_part_reassembly_changed_pixels_percent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

@@ -13,10 +13,11 @@
                 "_DEBUG",
                 "UNICODE",
                 "_UNICODE",
-                "NOMINMAX"
+                "NOMINMAX",
+                "WORLDNAV_HAS_ASSIMP=1"
             ],
             "windowsSdkVersion": "10.0.26100.0",
-            "compilerPath": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe",
+            "compilerPath": "D:/VisualStudio/Insiders/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
             "cStandard": "c11",
             "cppStandard": "c++17",
             "intelliSenseMode": "windows-msvc-x64"

@@ -1,0 +1,94 @@
+{
+  "id": "flying_swings",
+  "model": "model.obj",
+  "triangle_count": 15642,
+  "source_nodes": [
+    "flying_swings"
+  ],
+  "source_origin_metres": [
+    -35.778907212411156,
+    -1.3113723404368019e-06,
+    3.543958190779372
+  ],
+  "bounds": {
+    "min": [
+      -7.153318683924503,
+      0.0,
+      -7.153318973943062
+    ],
+    "max": [
+      7.153318683924496,
+      16.56579198828038,
+      7.153318973943061
+    ]
+  },
+  "parts": [
+    {
+      "id": "base",
+      "model": "base.obj",
+      "triangle_count": 3584,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -7.153318683924503,
+          0.0,
+          -7.153318973943062
+        ],
+        "max": [
+          7.153318683924496,
+          6.433389388964978,
+          7.153318973943061
+        ]
+      },
+      "source_nodes": [
+        "flying_swings"
+      ]
+    },
+    {
+      "id": "rotor",
+      "model": "rotor.obj",
+      "triangle_count": 12058,
+      "position": [
+        -1.4789950952831532e-06,
+        2.8610931045969583e-06,
+        -2.502302809404e-06
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -5.703250385295149,
+          1.9993726543366757,
+          -5.7032542994484885
+        ],
+        "max": [
+          5.703257081864912,
+          16.565789127187276,
+          5.703252229046012
+        ]
+      },
+      "rotation_axis": [
+        0,
+        1,
+        0
+      ],
+      "source_nodes": [
+        "flying_swings"
+      ],
+      "motion_note": "Rotate canopy, chains and seats as one rigid group around Y; base and pedestal stay fixed."
+    }
+  ],
+  "separation_note": "Whole connected components were assigned to the base or rotor; no triangles were cut. The lower platforms and central pedestal are stationary."
+}

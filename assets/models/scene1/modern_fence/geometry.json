@@ -1,0 +1,21 @@
+{
+  "triangles": 2208,
+  "pieces": 184,
+  "materials": 3,
+  "design": "Project-authored vertical timber slats, slim navy rails/posts, small brass caps. Open back and central front gateway.",
+  "side_x": [
+    -8.25,
+    8.25
+  ],
+  "side_z": [
+    -7.6,
+    6.4
+  ],
+  "front_z": 6.4,
+  "gateway_posts_x": [
+    -2.6,
+    2.6
+  ],
+  "maximum_height": 1.15,
+  "collision_implemented": false
+}

@@ -18,9 +18,11 @@
 
 #include <array>
 #include <iostream>
+#include <vector>
 
 int main()
 {
+    // Created first, so the window is destroyed after the models and shaders.
     WindowManager window;
     if (!window.initialize(1280, 720, "WorldNav3D - Starter Skeleton")) {
         return -1;
@@ -166,6 +168,36 @@ int main()
 
         player.render(litShader, camera.isFirstPerson());
 
+        // Draw glass after every opaque object, from farthest to nearest.
+        std::vector<int> glassObjects;
+        for (unsigned int i = 0; i < activeScene.objects.size(); i++) {
+            if (activeScene.objects[i].model && activeScene.objects[i].model->hasTransparentMeshes()) {
+                glassObjects.push_back(static_cast<int>(i));
+            }
+        }
+        for (unsigned int i = 0; i < glassObjects.size(); i++) {
+            for (unsigned int j = i + 1; j < glassObjects.size(); j++) {
+                glm::vec3 first = activeScene.objects[glassObjects[i]].baseTransform.position;
+                glm::vec3 second = activeScene.objects[glassObjects[j]].baseTransform.position;
+                if (glm::distance(camPos, second) > glm::distance(camPos, first)) {
+                    int temporary = glassObjects[i];
+                    glassObjects[i] = glassObjects[j];
+                    glassObjects[j] = temporary;
+                }
+            }
+        }
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glDepthMask(GL_FALSE);
+        for (unsigned int i = 0; i < glassObjects.size(); i++) {
+            const SceneObject& object = activeScene.objects[glassObjects[i]];
+            litShader.setMat4("uModel", object.getFinalModelMatrix());
+            litShader.setVec3("uColorTint", object.colorTint);
+            object.model->drawTransparent(litShader, object.getFinalModelMatrix(), camPos);
+        }
+        glDepthMask(GL_TRUE);
+        glDisable(GL_BLEND);
+
         const bool showInteractPrompt = !interactionSystem.isInteracting() &&
                                         interactionSystem.hasValidTarget(activeScene, player);
         ui.render(window.getFramebufferWidth(),
@@ -179,7 +211,6 @@ int main()
 
     audioManager.shutdown();
     ui.shutdown();
-    litShader.cleanup();
-    window.shutdown();
+    // Local objects are destroyed in reverse order. Keep OpenGL alive until then.
     return 0;
 }

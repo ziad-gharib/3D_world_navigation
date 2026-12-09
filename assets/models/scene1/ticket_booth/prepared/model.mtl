@@ -1,0 +1,8 @@
+newmtl material_0
+Kd 1 1 1
+map_Kd ../../../../textures/scene1/reference/ticket_materials_generic_diffuse.png
+
+newmtl material_1
+Kd 1 1 1
+map_Kd ../../../../textures/scene1/reference/ticket_palletes.png
+

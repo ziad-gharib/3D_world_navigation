@@ -1,0 +1,11 @@
+newmtl wood
+Kd 1 1 1
+map_Kd ../../../textures/scene1/textures/wood_floor_diff_4k.jpg
+
+newmtl navy
+Kd 1 1 1
+map_Kd palette.png
+
+newmtl brass
+Kd 1 1 1
+map_Kd palette.png

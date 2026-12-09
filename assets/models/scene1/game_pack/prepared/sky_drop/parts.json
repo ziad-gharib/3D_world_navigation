@@ -1,0 +1,94 @@
+{
+  "id": "sky_drop",
+  "model": "model.obj",
+  "triangle_count": 18522,
+  "source_nodes": [
+    "panel_1.002",
+    "meter_square_ref.010"
+  ],
+  "source_origin_metres": [
+    -53.91833677713642,
+    -3.037219835653679e-06,
+    11.98170979492083
+  ],
+  "bounds": {
+    "min": [
+      -9.216002540192136,
+      0.0,
+      -8.687126896261658
+    ],
+    "max": [
+      9.216002540192129,
+      30.489466742364996,
+      8.687126896261658
+    ]
+  },
+  "parts": [
+    {
+      "id": "tower",
+      "model": "tower.obj",
+      "triangle_count": 5690,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -9.216002540192136,
+          0.0,
+          -8.687126896261658
+        ],
+        "max": [
+          9.216002540192129,
+          30.489466742364996,
+          8.687126896261658
+        ]
+      },
+      "source_nodes": [
+        "panel_1.002"
+      ]
+    },
+    {
+      "id": "seat",
+      "model": "seat.obj",
+      "triangle_count": 12832,
+      "position": [
+        -1.2130645900510828,
+        2.9170779273565546,
+        -1.757509355467704
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -4.733198174149074,
+          -1.0927246943883064,
+          -1.177699029927842
+        ],
+        "max": [
+          5.547986872654725,
+          1.0927247037636048,
+          3.3249614465919635
+        ]
+      },
+      "source_nodes": [
+        "meter_square_ref.010"
+      ],
+      "translation_axis": [
+        0,
+        1,
+        0
+      ],
+      "motion_note": "Translate vertically; choose travel distance after fitting the ride into the room."
+    }
+  ]
+}

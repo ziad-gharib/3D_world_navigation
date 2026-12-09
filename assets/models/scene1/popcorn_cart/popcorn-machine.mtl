@@ -1,0 +1,184 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl popcorn-machine_body_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd popcorn-machine_body_basecolor.jpg
+map_Pm popcorn-machine_body_metallic-popcorn-machine_body_roughness_metallic.jpg
+map_Pr popcorn-machine_body_metallic-popcorn-machine_body_roughness_roughness.jpg
+map_Bump -bm 1.000000 popcorn-machine_body_normal.jpg
+
+newmtl popcorn-machine_bulb_glow_x
+Kd 1.000000 0.651406 0.254152
+Ks 0.500000 0.500000 0.500000
+Ke 1.400000 0.911968 0.355813
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.300000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_glass_clear_x
+Kd 0.723055 0.879622 0.904661
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 0.160000
+illum 9
+Pr 0.040000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_hub_gold_x
+Kd 0.863157 0.545724 0.102242
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+Pr 0.330000
+Pm 0.350000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_hub_gold_x.001
+Kd 0.863157 0.545724 0.102242
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+Pr 0.330000
+Pm 0.350000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_lid_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd popcorn-machine_lid_basecolor.jpg
+map_Pm popcorn-machine_lid_metallic-popcorn-machine_lid_roughness_metallic.jpg
+map_Pr popcorn-machine_lid_metallic-popcorn-machine_lid_roughness_roughness.jpg
+map_Bump -bm 1.000000 popcorn-machine_lid_normal.jpg
+
+newmtl popcorn-machine_tire_x
+Kd 0.045186 0.049707 0.068478
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.800000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_tire_x.001
+Kd 0.045186 0.049707 0.068478
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.800000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_wheel_red_x
+Kd 0.768151 0.147027 0.111932
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+Pr 0.420000
+Pm 0.050000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_wheel_red_x.001
+Kd 0.768151 0.147027 0.111932
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+Pr 0.420000
+Pm 0.050000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_wheel_yellow_x
+Kd 0.887923 0.584078 0.072272
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.420000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl popcorn-machine_wheel_yellow_x.001
+Kd 0.887923 0.584078 0.072272
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.420000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000

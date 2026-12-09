@@ -13,7 +13,8 @@
                 "_DEBUG",
                 "UNICODE",
                 "_UNICODE",
-                "NOMINMAX"
+                "NOMINMAX",
+                "WORLDNAV_HAS_ASSIMP=1"
             ],
             "windowsSdkVersion": "10.0.26100.0",
             "compilerPath": "D:/VisualStudio/Insiders/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",

@@ -8,8 +8,8 @@ The approved design is an indoor amusement room. Use [this image](docs/reference
 
 - Simple rectangular room with plain walls, a flat ivory ceiling, rich blue walls, and a warm wood floor.
 - Coordinated burgundy, forest green, blue, ivory, walnut, and restrained gold details across the attractions and fence; avoid the previous monochrome and neon/pastel schemes.
-- Eight main models: Ferris wheel, carousel, teacup ride, ticket booth, popcorn cart, cotton-candy machine/counter, balloon stand, and entrance arch.
-- Follow the reference arrangement, with open walking space and a reachable door marked **Scene 2** on the back wall. The door transition supplements the existing anytime scene-switch key.
+- Current eight-model plan: Ferris wheel, sky drop, flying swings, bumper-car attraction, ticket booth, popcorn cart, cotton-candy stall, and entrance arch. The balloon stand is omitted. The four rides come from assetfactory's attractions pack; see [MODELS.md](MODELS.md) for prepared asset paths and current status.
+- Use the reference for the room and palette, adapting the arrangement for the selected rides. Keep open walking space and a reachable door marked **Scene 2** on the back wall. The door transition supplements the existing anytime scene-switch key.
 - Player appearance reference: olive jacket, tan backpack, and indigo trousers.
 
 This is the approved visual target. Model sourcing, textures, and implementation are still pending; track assets in [MODELS.md](MODELS.md). Scene 2's visual design has not been selected.

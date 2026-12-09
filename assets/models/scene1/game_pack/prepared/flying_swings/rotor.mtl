@@ -1,0 +1,19 @@
+# Original assetfactory image textures; source license remains applicable.
+newmtl material_0
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 32
+d 1
+illum 2
+map_Kd ../../../../../textures/scene1/reference/flying_swings_palletes.png
+
+newmtl material_6
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 32
+d 1
+illum 2
+map_Kd ../../../../../textures/scene1/reference/flying_swings_logo_and_decals.png
+

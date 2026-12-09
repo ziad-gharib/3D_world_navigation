@@ -1,0 +1,10 @@
+# Original base colors baked to external images; opacity and emission retained as metadata.
+
+newmtl popcorn-machine_glass_clear_x
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 0.16
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png

@@ -1,0 +1,765 @@
+{
+  "id": "ferris_wheel",
+  "model": "model.obj",
+  "triangle_count": 20084,
+  "source_nodes": [
+    "panel_1.001",
+    "wheel",
+    "car_baked.014",
+    "car_baked.013",
+    "car_baked.012",
+    "car_baked.011",
+    "car_baked.010",
+    "car_baked.015",
+    "car_baked.016",
+    "car_baked.017",
+    "car_baked.002",
+    "car_baked.003",
+    "car_baked.004",
+    "car_baked.005",
+    "car_baked.006",
+    "car_baked.007",
+    "car_baked.008",
+    "car_baked.009"
+  ],
+  "source_origin_metres": [
+    0.0025482177734375,
+    -0.016622880544670617,
+    1.7261170418068277
+  ],
+  "bounds": {
+    "min": [
+      -21.5375048160553,
+      0.0,
+      -10.906431485841974
+    ],
+    "max": [
+      21.5375048160553,
+      44.748967141350214,
+      10.906431485841974
+    ]
+  },
+  "parts": [
+    {
+      "id": "frame",
+      "model": "frame.obj",
+      "triangle_count": 3590,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -19.88380129216018,
+          0.0,
+          -10.906431485841974
+        ],
+        "max": [
+          19.88379937333678,
+          29.218531230123386,
+          10.906431485841974
+        ]
+      },
+      "source_nodes": [
+        "panel_1.001"
+      ]
+    },
+    {
+      "id": "wheel",
+      "model": "wheel.obj",
+      "triangle_count": 6030,
+      "position": [
+        0.0,
+        24.91246272429467,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -19.836467742919922,
+          -19.836431937810406,
+          -2.826176633564488
+        ],
+        "max": [
+          19.836467742919922,
+          19.83650441705554,
+          2.882295341325569
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "wheel"
+      ]
+    },
+    {
+      "id": "cabin_05",
+      "model": "cabin_05.obj",
+      "triangle_count": 654,
+      "position": [
+        19.644461059570315,
+        24.912499345388422,
+        -1.7261171014114725
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508215,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876029886,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.014"
+      ],
+      "wheel_relative_position": [
+        19.644461059570315,
+        3.662109375213163e-05,
+        -5.960464477539063e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_04",
+      "model": "cabin_04.obj",
+      "triangle_count": 654,
+      "position": [
+        18.100259399414064,
+        17.26730891570092,
+        -1.7261171312137948
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.736341842950816,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030242,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.013"
+      ],
+      "wheel_relative_position": [
+        18.100259399414064,
+        -7.645153808593751,
+        -8.940696716308594e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_03",
+      "model": "cabin_03.obj",
+      "triangle_count": 654,
+      "position": [
+        13.889555053710938,
+        11.022942460622795,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.736341842950817,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030064,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.012"
+      ],
+      "wheel_relative_position": [
+        13.889555053710938,
+        -13.889520263671875,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_02",
+      "model": "cabin_02.obj",
+      "triangle_count": 654,
+      "position": [
+        7.645187988281251,
+        6.812239335622796,
+        -1.72611707160915
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849862,
+          -3.736341842950818,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030064,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.011"
+      ],
+      "wheel_relative_position": [
+        7.645187988281251,
+        -18.100223388671875,
+        -2.9802322387695312e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_01",
+      "model": "cabin_01.obj",
+      "triangle_count": 654,
+      "position": [
+        0.0,
+        5.2680382858181085,
+        -1.7261171014114725
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.736341842950818,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030064,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.010"
+      ],
+      "wheel_relative_position": [
+        0.0,
+        -19.644424438476562,
+        -5.960464477539063e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_06",
+      "model": "cabin_06.obj",
+      "triangle_count": 654,
+      "position": [
+        18.100261840820313,
+        32.557687333669676,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508215,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.1536216787602953,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.015"
+      ],
+      "wheel_relative_position": [
+        18.100261840820313,
+        7.645224609375003,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_07",
+      "model": "cabin_07.obj",
+      "triangle_count": 654,
+      "position": [
+        13.889556274414062,
+        38.80205256804467,
+        -1.7261171312137948
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508144,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849871,
+          0.15362167876030242,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.016"
+      ],
+      "wheel_relative_position": [
+        13.889556274414062,
+        13.889589843749999,
+        -8.940696716308594e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_08",
+      "model": "cabin_08.obj",
+      "triangle_count": 654,
+      "position": [
+        7.645188598632813,
+        43.012755693044674,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508215,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849845,
+          0.15362167876030242,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.017"
+      ],
+      "wheel_relative_position": [
+        7.645188598632813,
+        18.10029296875,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_09",
+      "model": "cabin_09.obj",
+      "triangle_count": 654,
+      "position": [
+        0.0,
+        44.556959794607174,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508215,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030242,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.002"
+      ],
+      "wheel_relative_position": [
+        0.0,
+        19.6444970703125,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_10",
+      "model": "cabin_10.obj",
+      "triangle_count": 654,
+      "position": [
+        -7.645187988281251,
+        43.01276057585717,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508144,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849862,
+          0.15362167876030242,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.003"
+      ],
+      "wheel_relative_position": [
+        -7.645187988281251,
+        18.100297851562498,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_11",
+      "model": "cabin_11.obj",
+      "triangle_count": 654,
+      "position": [
+        -14.002548217773438,
+        39.01662288054467,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508215,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030242,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.004"
+      ],
+      "wheel_relative_position": [
+        -14.002548217773438,
+        14.10416015625,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_12",
+      "model": "cabin_12.obj",
+      "triangle_count": 654,
+      "position": [
+        -18.100259399414064,
+        32.557687333669676,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508215,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.1536216787602953,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.005"
+      ],
+      "wheel_relative_position": [
+        -18.100259399414064,
+        7.645224609375003,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_13",
+      "model": "cabin_13.obj",
+      "triangle_count": 654,
+      "position": [
+        -19.644461059570315,
+        24.912499345388422,
+        -1.726116982202183
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.7363418429508215,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876029886,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.006"
+      ],
+      "wheel_relative_position": [
+        -19.644461059570315,
+        3.662109375213163e-05,
+        5.960464477539063e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_14",
+      "model": "cabin_14.obj",
+      "triangle_count": 654,
+      "position": [
+        -18.100261840820313,
+        17.267315019216547,
+        -1.7261171312137948
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.736341842950818,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876029886,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.007"
+      ],
+      "wheel_relative_position": [
+        -18.100261840820313,
+        -7.645147705078124,
+        -8.940696716308594e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_15",
+      "model": "cabin_15.obj",
+      "triangle_count": 654,
+      "position": [
+        -13.889557495117188,
+        11.02294368132592,
+        -1.7261170418068277
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849854,
+          -3.736341842950817,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030064,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.008"
+      ],
+      "wheel_relative_position": [
+        -13.889557495117188,
+        -13.88951904296875,
+        0.0
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    },
+    {
+      "id": "cabin_16",
+      "model": "cabin_16.obj",
+      "triangle_count": 654,
+      "position": [
+        -7.645188598632813,
+        6.812239335622796,
+        -1.7261170120045053
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "bounds_local": {
+        "min": [
+          -1.8930437564849845,
+          -3.736341842950818,
+          -2.489947810872787
+        ],
+        "max": [
+          1.8930437564849854,
+          0.15362167876030064,
+          2.4899478095554746
+        ]
+      },
+      "rotation_axis": [
+        0,
+        0,
+        1
+      ],
+      "source_nodes": [
+        "car_baked.009"
+      ],
+      "wheel_relative_position": [
+        -7.645188598632813,
+        -18.100223388671875,
+        2.9802322387695312e-08
+      ],
+      "motion_note": "Orbit around wheel.position, keeping the cabin upright. Do not simply rotate the cabin in place."
+    }
+  ]
+}

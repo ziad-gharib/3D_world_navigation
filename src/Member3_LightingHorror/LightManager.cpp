@@ -39,6 +39,14 @@ void LightManager::update(float dt, const InputManager& input, Scene& scene, con
 void LightManager::applyToShader(const Shader& shader, const Scene& scene, const HorrorState& horrorState) const
 {
     const float dim = horrorState.active ? horrorState.lightDimFactor : 1.0f;
+    float ambientStrength = 0.08f;
+    glm::vec3 ambientColor(1.0f);
+    if (scene.name == "Scene 1 (Indoor Amusement Room)") {
+        ambientStrength = 0.32f;
+        ambientColor = glm::vec3(1.0f, 0.97f, 0.91f);
+    }
+    shader.setVec3("uAmbientColor", ambientColor);
+    shader.setFloat("uAmbientStrength", ambientStrength * dim);
 
     shader.setBool("uDirLight.enabled", scene.dirLight.enabled);
     shader.setVec3("uDirLight.direction", scene.dirLight.direction);

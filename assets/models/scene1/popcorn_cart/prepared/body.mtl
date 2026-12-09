@@ -1,0 +1,91 @@
+# Original base colors baked to external images; opacity and emission retained as metadata.
+
+newmtl popcorn-machine_body_pbr
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_popcorn-machine_body_basecolor.png
+
+newmtl popcorn-machine_bulb_glow_x
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 1.4 0.911968 0.355813
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_tire_x
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_wheel_red_x
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_wheel_yellow_x
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_hub_gold_x
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_tire_x.001
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_wheel_red_x.001
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_wheel_yellow_x.001
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+
+newmtl popcorn-machine_hub_gold_x.001
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.5 0.5 0.5
+Ke 0.0 0.0 0.0
+d 1.0
+illum 2
+map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png

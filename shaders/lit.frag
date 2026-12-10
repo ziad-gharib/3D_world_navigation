@@ -48,16 +48,29 @@ uniform SpotLight uSpotLight;
 
 out vec4 FragColor;
 
-vec3 calcBlinnPhong(vec3 lightDir, vec3 viewDir, vec3 norm, vec3 albedo, vec3 lightColor, float intensity)
+vec3 calcBlinnPhong(
+    vec3 lightDir,
+    vec3 viewDir,
+    vec3 norm,
+    vec3 albedo,
+    vec3 lightColor,
+    float intensity)
 {
-    float diff = max(dot(norm, lightDir), 0.0);
-    vec3 halfDir = normalize(lightDir + viewDir);
-    float spec = pow(max(dot(norm, halfDir), 0.0), 32.0);
+    float diffuseFactor = max(dot(norm, lightDir), 0.0);
+    vec3 halfVector = lightDir + viewDir;
+    float halfLengthSquared = dot(halfVector, halfVector);
+    vec3 halfDir = norm;
+    if (halfLengthSquared > 0.000001) {
+        halfDir = halfVector * inversesqrt(halfLengthSquared);
+    }
+    float specularFactor = 0.0;
+    if (diffuseFactor > 0.0) {
+        specularFactor = pow(max(dot(norm, halfDir), 0.0), 40.0);
+    }
 
-    vec3 ambient  = 0.12 * lightColor * albedo;
-    vec3 diffuse  = diff * lightColor * albedo;
-    vec3 specular = 0.25 * spec * lightColor;
-    return (ambient + diffuse + specular) * intensity;
+    vec3 diffuse = diffuseFactor * lightColor * albedo;
+    vec3 specular = 0.28 * specularFactor * lightColor;
+    return (diffuse + specular) * max(intensity, 0.0);
 }
 
 void main()
@@ -65,9 +78,15 @@ void main()
     vec3 norm = normalize(Normal);
     vec3 viewDir = normalize(uViewPos - FragPos);
     vec4 sampledColor = texture(uDiffuseMap, TexCoord);
-    if (sampledColor.a < 0.1) discard;
-    vec3 albedo = sampledColor.rgb * uColorTint;
+    float finalAlpha = sampledColor.a * clamp(uOpacity, 0.0, 1.0);
+    if (finalAlpha < 0.05) {
+        discard;
+    }
+    vec3 albedo = max(sampledColor.rgb * uColorTint, vec3(0.0));
 
+    // Ambient is evaluated exactly once. Each explicit light contributes only
+    // diffuse and specular energy, preventing the scene from becoming brighter
+    // merely because another light is enabled.
     vec3 result = uAmbientStrength * uAmbientColor * albedo;
 
     if (uDirLight.enabled) {
@@ -79,7 +98,10 @@ void main()
         vec3 toLight = uPointLight.position - FragPos;
         float dist = length(toLight);
         vec3 lightDir = toLight / max(dist, 0.0001);
-        float attenuation = 1.0 / (uPointLight.constant + uPointLight.linear * dist + uPointLight.quadratic * dist * dist);
+        float attenuationDenominator = max(
+            uPointLight.constant + uPointLight.linear * dist + uPointLight.quadratic * dist * dist,
+            0.0001);
+        float attenuation = 1.0 / attenuationDenominator;
         result += calcBlinnPhong(lightDir, viewDir, norm, albedo, uPointLight.color, uPointLight.intensity) * attenuation;
     }
 
@@ -90,10 +112,14 @@ void main()
         float theta = dot(lightDir, normalize(-uSpotLight.direction));
         float epsilon = max(uSpotLight.innerCutoffCos - uSpotLight.outerCutoffCos, 0.0001);
         float spotFactor = clamp((theta - uSpotLight.outerCutoffCos) / epsilon, 0.0, 1.0);
-        float attenuation = 1.0 / (uSpotLight.constant + uSpotLight.linear * dist + uSpotLight.quadratic * dist * dist);
+        float attenuationDenominator = max(
+            uSpotLight.constant + uSpotLight.linear * dist + uSpotLight.quadratic * dist * dist,
+            0.0001);
+        float attenuation = 1.0 / attenuationDenominator;
         result += calcBlinnPhong(lightDir, viewDir, norm, albedo, uSpotLight.color, uSpotLight.intensity) * attenuation * spotFactor;
     }
 
+    // Material emission remains visible when Horror Mode dims scene lighting.
     result += uEmission * albedo;
-    FragColor = vec4(result, sampledColor.a * uOpacity);
+    FragColor = vec4(max(result, vec3(0.0)), finalAlpha);
 }

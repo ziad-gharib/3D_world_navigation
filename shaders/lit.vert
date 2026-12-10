@@ -16,7 +16,10 @@ void main()
 {
     vec4 worldPos = uModel * vec4(aPos, 1.0);
     FragPos = worldPos.xyz;
-    Normal = mat3(transpose(inverse(uModel))) * aNormal;
+    // Correct for non-uniform model scaling. Normalization is repeated after
+    // interpolation in the fragment shader.
+    mat3 normalMatrix = transpose(inverse(mat3(uModel)));
+    Normal = normalMatrix * aNormal;
     TexCoord = aTexCoord;
 
     gl_Position = uProjection * uView * worldPos;

@@ -2,6 +2,8 @@
 
 #include "Shared/Types.h"
 
+#include <unordered_map>
+
 class InputManager;
 class Player;
 class Shader;
@@ -13,6 +15,20 @@ public:
     void applyToShader(const Shader& shader, const Scene& scene, const HorrorState& horrorState) const;
 
 private:
-    float m_timeAccum = 0.0f;
-    int m_lightPreset = 0;
+    struct SceneLightingRuntime {
+        bool initialized = false;
+        int presetIndex = 0;
+        float elapsedTime = 0.0f;
+        DirectionalLight baseDirectional;
+        PointLight basePoint;
+        SpotLight baseSpot;
+    };
+
+    SceneLightingRuntime& runtimeFor(Scene& scene);
+    static const char* presetName(int presetIndex);
+
+    // Each scene retains its own preset and immutable builder-authored baseline.
+    // Scene instances live for the full application lifetime, so their addresses
+    // are stable keys here.
+    std::unordered_map<const Scene*, SceneLightingRuntime> m_sceneRuntime;
 };

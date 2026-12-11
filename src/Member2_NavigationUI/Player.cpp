@@ -13,6 +13,23 @@
 void Player::setModel(std::shared_ptr<Model> model)
 {
     m_model = std::move(model);
+    m_hasCharacter = false;
+    m_parts.fill(nullptr);
+}
+
+bool Player::loadCharacter()
+{
+    // One character assembled from joint-local, textured OBJ parts (Lab 4).
+    const char* names[] = {"torso", "head", "upper_arm", "forearm", "thigh", "shin", "shoe"};
+    std::array<std::shared_ptr<Model>, 7> parts;
+    for (size_t i = 0; i < parts.size(); ++i) {
+        parts[i] = Model::loadFromFile(std::string("assets/models/player/simple_visitor/") + names[i] + ".obj");
+        if (!parts[i]) return false;
+    }
+    m_parts = std::move(parts);
+    m_model = m_parts[0];
+    m_hasCharacter = true;
+    return true;
 }
 
 void Player::resetToSpawn(const glm::vec3& spawnPos, float yawDeg)
@@ -21,11 +38,14 @@ void Player::resetToSpawn(const glm::vec3& spawnPos, float yawDeg)
     m_yawDeg = yawDeg;
     m_pitchDeg = 0.0f;
     m_wasClampedLastFrame = false;
+    m_walkPhase = m_walkWeight = 0.0f;
+    m_walkDirection = {0.0f, 1.0f};
 }
 
 bool Player::update(const InputManager& input, float dt, const SceneBounds& bounds, bool movementLocked)
 {
     if (movementLocked) {
+        updateWalk(glm::vec3(0.0f), dt);
         return false;
     }
 
@@ -45,20 +65,42 @@ bool Player::update(const InputManager& input, float dt, const SceneBounds& boun
     if (input.isKeyDown(GLFW_KEY_D)) moveDir += flatRight;
     if (input.isKeyDown(GLFW_KEY_A)) moveDir -= flatRight;
 
+    const glm::vec3 previousPosition = m_position;
     if (glm::length(moveDir) > 0.001f) {
         moveDir = glm::normalize(moveDir);
         m_position += moveDir * m_moveSpeed * dt;
     }
 
-    const float clampedX = std::clamp(m_position.x, bounds.minX, bounds.maxX);
-    const float clampedZ = std::clamp(m_position.z, bounds.minZ, bounds.maxZ);
+    // The compact character's shoulders, hands and stepping feet stay inside.
+    const float radius = m_hasCharacter ? 0.45f : 0.35f;
+    const float insetX = std::min(radius, (bounds.maxX - bounds.minX) * 0.5f);
+    const float insetZ = std::min(radius, (bounds.maxZ - bounds.minZ) * 0.5f);
+    const float clampedX = std::clamp(m_position.x, bounds.minX + insetX, bounds.maxX - insetX);
+    const float clampedZ = std::clamp(m_position.z, bounds.minZ + insetZ, bounds.maxZ - insetZ);
     const bool clampedNow = (clampedX != m_position.x) || (clampedZ != m_position.z);
     m_position.x = clampedX;
     m_position.z = clampedZ;
+    updateWalk(m_position - previousPosition, dt);
 
     const bool hitBoundaryEdge = clampedNow && !m_wasClampedLastFrame;
     m_wasClampedLastFrame = clampedNow;
     return hitBoundaryEdge;
+}
+
+void Player::updateWalk(const glm::vec3& displacement, float dt)
+{
+    if (dt <= 0.0f) return;
+    const float distance = glm::length(displacement);
+    const float target = std::clamp(distance / (m_moveSpeed * dt), 0.0f, 1.0f);
+    // Exponential blending has the same settling time at different frame rates.
+    m_walkWeight += (target - m_walkWeight) * (1.0f - std::exp(-14.0f * dt));
+    if (distance > 0.00001f) {
+        m_walkPhase = std::fmod(m_walkPhase + distance * 6.2831853f / 2.2f, 6.2831853f);
+        const glm::vec3 forward = getFlatForwardVector();
+        const glm::vec3 right = glm::cross(forward, glm::vec3(0, 1, 0));
+        m_walkDirection = glm::vec2(glm::dot(displacement, right), glm::dot(displacement, forward)) / distance;
+    }
+    if (m_walkWeight < 0.001f) { m_walkWeight = 0.0f; m_walkPhase = 0.0f; }
 }
 
 void Player::render(const Shader& shader, bool isFirstPerson) const
@@ -67,10 +109,69 @@ void Player::render(const Shader& shader, bool isFirstPerson) const
         return;
     }
 
-    // Starter representation (Member 2 / Member 1 will swap in the full themed player model)
+    shader.setVec3("uColorTint", glm::vec3(1.0f));
+    if (m_hasCharacter) {
+        // Lab-style hierarchical transforms: root -> shoulder/hip -> elbow/knee.
+        const float weight = m_walkWeight;
+        const float bob = weight * (-0.04f + 0.012f * (1.0f - std::cos(2.0f * m_walkPhase)));
+        glm::mat4 root = glm::translate(glm::mat4(1), m_position + glm::vec3(0, bob, 0));
+        root = glm::rotate(root, glm::radians(90.0f - m_yawDeg), glm::vec3(0, 1, 0));
+        const auto draw = [&](int part, const glm::mat4& transform) {
+            shader.setMat4("uModel", transform);
+            m_parts[part]->draw(shader);
+        };
+        draw(0, root);
+        draw(1, root);
+        const glm::vec3 stepDirection(m_walkDirection.x, 0, m_walkDirection.y);
+        const auto legBone = [&](const glm::vec3& start, const glm::vec3& end) {
+            const glm::vec3 down(0, -1, 0);
+            const glm::vec3 direction = glm::normalize(end - start);
+            const glm::vec3 axis = glm::cross(down, direction);
+            glm::mat4 transform = glm::translate(root, start);
+            if (glm::length(axis) > 0.00001f) {
+                transform = glm::rotate(transform, std::acos(std::clamp(glm::dot(down, direction), -1.0f, 1.0f)), glm::normalize(axis));
+            }
+            return transform;
+        };
+        for (int side = 0; side < 2; ++side) {
+            const float sign = side == 0 ? -1.0f : 1.0f;
+            const float phase = m_walkPhase + (side == 0 ? 0.0f : 3.14159265f);
+            const float stride = std::cos(phase) * weight;
+            const float lift = std::max(0.0f, std::sin(phase)) * 0.11f * weight;
+
+            glm::mat4 arm = glm::translate(root, glm::vec3(sign * 0.285f, 1.29f, 0));
+            arm = glm::rotate(arm, sign * 0.08f, glm::vec3(0, 0, 1));
+            arm = glm::rotate(arm, stride * 0.48f * m_walkDirection.y, glm::vec3(1, 0, 0));
+            arm = glm::rotate(arm, -stride * 0.30f * m_walkDirection.x, glm::vec3(0, 0, 1));
+            draw(2, arm);
+            glm::mat4 forearm = glm::translate(arm, glm::vec3(0, -0.27f, 0));
+            forearm = glm::rotate(forearm, -0.10f - 0.22f * weight, glm::vec3(1, 0, 0));
+            draw(3, forearm);
+
+            // Two equal 0.34-unit leg segments. Their knee is on the circle
+            // halfway between hip and ankle, always bent toward the character's
+            // front (including backward walking and strafing).
+            const float horizontal = 0.22f * stride;
+            const glm::vec3 hip(sign * 0.115f, 0.80f, 0);
+            glm::vec3 ankle = hip + stepDirection * horizontal;
+            ankle.y = 0.12f + lift - bob;
+            const glm::vec3 legDirection = glm::normalize(ankle - hip);
+            const glm::vec3 front(0, 0, 1);
+            const glm::vec3 kneeDirection = glm::normalize(front - legDirection * glm::dot(front, legDirection));
+            const float halfReach = glm::length(ankle - hip) * 0.5f;
+            const float kneeOffset = std::sqrt(std::max(0.0f, 0.34f * 0.34f - halfReach * halfReach));
+            const glm::vec3 knee = (hip + ankle) * 0.5f + kneeDirection * kneeOffset;
+            draw(4, legBone(hip, knee));
+            draw(5, legBone(knee, ankle));
+            draw(6, glm::translate(root, ankle));
+        }
+        return;
+    }
+
+    // Preserve the existing fallback for builds without the character assets.
     glm::mat4 modelMat(1.0f);
     modelMat = glm::translate(modelMat, m_position + glm::vec3(0.0f, 0.85f, 0.0f));
-    modelMat = glm::rotate(modelMat, glm::radians(-m_yawDeg - 90.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+    modelMat = glm::rotate(modelMat, glm::radians(90.0f - m_yawDeg), glm::vec3(0.0f, 1.0f, 0.0f));
     modelMat = glm::scale(modelMat, glm::vec3(0.65f, 1.7f, 0.45f));
 
     shader.setMat4("uModel", modelMat);

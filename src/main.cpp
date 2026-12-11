@@ -43,10 +43,14 @@ int main()
 
     InputManager input;
     Player player;
-    player.setModel(Model::createPlaceholderCube({220, 90, 90}, {150, 50, 50}));
+    if (!player.loadCharacter()) {
+        std::cerr << "[Player] Character could not load; using fallback model.\n";
+        player.setModel(Model::createPlaceholderCube({220, 90, 90}, {150, 50, 50}));
+    }
     player.resetToSpawn(scenes[activeSceneIdx].playerSpawn, scenes[activeSceneIdx].playerYawDeg);
 
     Camera camera;
+    camera.update(0.0f, player, scenes[activeSceneIdx].bounds, window.getAspectRatio());
     UIManager ui;
     ui.initialize();
 
@@ -82,6 +86,7 @@ int main()
             activeSceneIdx = 1 - activeSceneIdx;
             Scene& nextScene = scenes[static_cast<size_t>(activeSceneIdx)];
             player.resetToSpawn(nextScene.playerSpawn, nextScene.playerYawDeg);
+            camera.resetForScene();
             audioManager.playSceneSwitch();
             std::cout << "[Main] Switched to " << nextScene.name << "\n";
         }
@@ -102,7 +107,7 @@ int main()
 
         // Camera view buttons (1 = Top, 2 = Front, 3 = Side, 4 = Toggle Perspective)
         // Guarded while an interaction focus camera is active so 1-4 cannot corrupt m_savedNonFocusMode.
-        if (!interactionSystem.isInteracting() && ui.update(input, camera)) {
+        if (ui.update(input, camera)) {
             audioManager.playCameraSwitch();
         }
 
@@ -124,6 +129,7 @@ int main()
             }
         }
         interactionSystem.update(dt, activeScene, camera);
+        camera.update(dt, player, activeScene.bounds, window.getAspectRatio());
 
         // Dev helper: print current camera pose for configuring focusCamPos / focusCamTarget
         if (input.isKeyJustPressed(GLFW_KEY_P)) {
@@ -158,7 +164,7 @@ int main()
         lightManager.applyToShader(litShader, activeScene, horrorState);
 
         for (const SceneObject& obj : activeScene.objects) {
-            if (!obj.model) {
+            if (!obj.model || !camera.shouldRenderObject(obj.id)) {
                 continue;
             }
             litShader.setMat4("uModel", obj.getFinalModelMatrix());
@@ -172,7 +178,8 @@ int main()
         // Draw glass after every opaque object, from farthest to nearest.
         std::vector<int> glassObjects;
         for (unsigned int i = 0; i < activeScene.objects.size(); i++) {
-            if (activeScene.objects[i].model && activeScene.objects[i].model->hasTransparentMeshes()) {
+            if (activeScene.objects[i].model && camera.shouldRenderObject(activeScene.objects[i].id) &&
+                activeScene.objects[i].model->hasTransparentMeshes()) {
                 glassObjects.push_back(static_cast<int>(i));
             }
         }

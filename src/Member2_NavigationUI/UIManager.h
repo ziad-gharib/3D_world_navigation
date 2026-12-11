@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Shared/Types.h"
+#include "Member1_Core/Shader.h"
+#include <vector>
 
 class Camera;
 class InputManager;
@@ -13,7 +15,16 @@ public:
     // Returns true if the camera view changed via keyboard or mouse button click.
     bool update(const InputManager& input, Camera& camera);
 
-    // TODO (Member 2): Render 4 visible on-screen buttons (Top, Front, Side, Perspective)
-    // using an orthographic 2D quad/font pass or Dear ImGui overlay.
     void render(int framebufferWidth, int framebufferHeight, CameraMode activeMode, bool canInteract, bool horrorActive);
+
+private:
+    struct Rect { float x, y, w, h; };
+    struct Vertex { glm::vec2 position; glm::vec3 color; };
+    static Rect buttonRect(int index, int width);
+    void rectangle(Rect r, const glm::vec3& color);
+    void text(float x, float y, const char* label, float size, const glm::vec3& color);
+    Shader m_shader;
+    unsigned int m_vao = 0, m_vbo = 0;
+    std::vector<Vertex> m_vertices;
+    int m_hovered = -1;
 };

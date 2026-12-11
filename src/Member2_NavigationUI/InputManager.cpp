@@ -6,10 +6,28 @@
 void InputManager::update(GLFWwindow* window)
 {
     m_previousKeys = m_currentKeys;
+    m_previousMouseDown = m_mouseDown;
+    m_mouseDown = false;
     if (!window) {
         m_currentKeys.fill(false);
         return;
     }
+
+    // GLFW cursor coordinates are window pixels; rendering uses framebuffer pixels.
+    // Convert explicitly so clicks stay aligned on high-DPI displays.
+    int width = 0, height = 0;
+    glfwGetWindowSize(window, &width, &height);
+    glfwGetFramebufferSize(window, &m_width, &m_height);
+    glfwGetCursorPos(window, &m_mouseX, &m_mouseY);
+    if (width > 0 && height > 0) {
+        m_mouseX *= static_cast<double>(m_width) / width;
+        m_mouseY *= static_cast<double>(m_height) / height;
+    }
+    if (!glfwGetWindowAttrib(window, GLFW_FOCUSED)) {
+        m_currentKeys.fill(false);
+        return;
+    }
+    m_mouseDown = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
 
     for (int key = 0; key < MAX_KEYS; ++key) {
         m_currentKeys[key] = (glfwGetKey(window, key) == GLFW_PRESS);

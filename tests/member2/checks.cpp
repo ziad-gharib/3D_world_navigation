@@ -1,0 +1,261 @@
+// Native regression checks: real OpenGL, assets and teammate integration.
+// Test-only access lets us feed deterministic key/mouse snapshots without
+// changing the production input API or sending input to the user's desktop.
+#include <array>
+#include "Shared/Types.h"
+#define private public
+#include "Member2_NavigationUI/InputManager.h"
+#include "Member2_NavigationUI/Player.h"
+#undef private
+#include "Member2_NavigationUI/Camera.h"
+#include "Member2_NavigationUI/UIManager.h"
+#include "Member1_Core/Scene1Builder.h"
+#include "Member1_Core/Shader.h"
+#include "Member1_Core/Model.h"
+#include "Member3_LightingHorror/LightManager.h"
+#include "Member3_LightingHorror/HorrorController.h"
+#include "Member4_InteractionsScene2/Scene2Builder.h"
+#include "Member4_InteractionsScene2/InteractionSystem.h"
+#include "Shared/Scene.h"
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+int checks = 0;
+void require(bool condition, const char* message) {
+    if (!condition) throw std::runtime_error(message);
+    ++checks;
+}
+bool near(glm::vec3 a, glm::vec3 b, float tolerance=0.002f) { return glm::length(a-b)<tolerance; }
+void settle(Camera& c, Player& p, const SceneBounds& b, float aspect=16.0f/9.0f) { c.update(1.0f,p,b,aspect); }
+void capture(const std::string& name, int width, int height) {
+    std::vector<unsigned char> pixels(width*height*3);
+    glPixelStorei(GL_PACK_ALIGNMENT,1);
+    glReadPixels(0,0,width,height,GL_RGB,GL_UNSIGNED_BYTE,pixels.data());
+    std::ofstream out("build/member2-review/"+name+".ppm",std::ios::binary);
+    out << "P6\n" << width << " " << height << "\n255\n";
+    for (int y=height-1;y>=0;--y) out.write(reinterpret_cast<char*>(pixels.data()+y*width*3),width*3);
+}
+void runChecks() {
+    std::filesystem::create_directories("build/member2-review");
+    const SceneBounds bounds{-8,8,-8,8};
+    HorrorState horror;
+    InputManager input;
+    for (int fps : {30,60,144}) {
+        Player p;
+        p.resetToSpawn({0,0,0},-90);
+        input = InputManager{}; input.m_currentKeys[GLFW_KEY_W]=true;
+        for(int i=0;i<fps;++i) p.update(input,1.0f/fps,bounds,false);
+        require(near(p.getPosition(),{0,0,-5}),"time-based forward speed");
+        p.resetToSpawn({0,0,0},-90); input.m_currentKeys[GLFW_KEY_D]=true;
+        for(int i=0;i<fps;++i) p.update(input,1.0f/fps,bounds,false);
+        require(std::abs(glm::length(p.getPosition())-5)<0.002f,"diagonal speed normalization");
+        p.resetToSpawn({0,0,0},-90); input=InputManager{}; input.m_currentKeys[GLFW_KEY_RIGHT]=true;
+        for(int i=0;i<fps;++i) p.update(input,1.0f/fps,bounds,false);
+        require(std::abs(p.getYawDeg()-5)<0.002f,"time-based arrow turning");
+    }
+    Player player; require(player.loadCharacter(),"existing textured character loads");
+    input=InputManager{}; input.m_currentKeys[GLFW_KEY_W]=true;
+    for(float yaw : {-90.0f,0.0f,90.0f,180.0f}) {
+        player.resetToSpawn({0,0,0},yaw);
+        for(int i=0;i<200;++i) player.update(input,0.02f,bounds,false);
+        const auto pos=player.getPosition();
+        require(std::abs(pos.x)<=7.551f && std::abs(pos.z)<=7.551f,"character stays within all boundaries");
+        require(!player.update(input,0.02f,bounds,false),"boundary sound fires on edge only");
+    }
+    auto lockedPos=player.getPosition(); player.update(input,1,bounds,true);
+    require(near(lockedPos,player.getPosition()),"interaction locks player");
+    player.resetToSpawn({0,0,5},-90);
+    Camera camera; camera.update(0,player,bounds,16.0f/9.0f);
+    const CameraMode modes[]={CameraMode::FirstPerson,CameraMode::ThirdPerson,CameraMode::Top,CameraMode::Front,CameraMode::Side};
+    for(auto mode:modes) {
+        camera.setViewMode(mode); settle(camera,player,bounds);
+        for(int fps : {30,60,144}) {
+            const auto start=camera.getPosition(player,bounds,horror);
+            camera.enterFocusMode({2,3,1},{0,1,-4});
+            require(near(start,camera.getPosition(player,bounds,horror)),"focus transition starts without a jump");
+            camera.setViewMode(CameraMode::Top);
+            require(camera.isInFocusMode(),"view keys cannot override interaction focus");
+            camera.update(0.1f,player,bounds,16.0f/9.0f);
+            require(!near(camera.getPosition(player,bounds,horror),start),"focus camera moves during transition");
+            for(int i=0;i<fps;++i) camera.update(1.0f/fps,player,bounds,16.0f/9.0f);
+            require(near(camera.getPosition(player,bounds,horror),{2,3,1}),"focus reaches exact requested position");
+            camera.exitFocusMode(); settle(camera,player,bounds);
+            require(camera.getMode()==mode,"returns to previous camera mode");
+            require(near(camera.getPosition(player,bounds,horror),start),"returns to previous camera position");
+        }
+    }
+    for(float aspect:{16.0f/9.0f,1.0f,0.5625f,3.0f}) {
+        for(auto mode:{CameraMode::Top,CameraMode::Front,CameraMode::Side}) {
+            camera.setViewMode(mode); settle(camera,player,bounds,aspect);
+            auto vp=camera.getProjectionMatrix(aspect)*camera.getViewMatrix(player,bounds,horror);
+            for(float x:{-10.0f,10.0f}) for(float y:{0.0f,7.0f}) for(float z:{-10.0f,10.0f}) {
+                auto q=vp*glm::vec4(x,y,z,1); q/=q.w;
+                require(std::abs(q.x)<1 && std::abs(q.y)<1 && std::abs(q.z)<1,"overview frames whole room at every aspect ratio");
+            }
+            require(!camera.shouldRenderObject("s1_ceiling"),"overview removes opaque ceiling");
+            require(camera.shouldRenderObject("s1_ferris_wheel"),"overview retains rides");
+        }
+    }
+    camera.setViewMode(CameraMode::FirstPerson); settle(camera,player,bounds);
+    require(camera.shouldRenderObject("s1_ceiling"),"navigation restores room shell");
+    horror.cameraShakeOffset={0.1f,0.2f,-0.1f};
+    require(near(camera.getPosition(player,bounds,horror),player.getEyePosition()+horror.cameraShakeOffset),"M3 shake is applied without accumulation");
+    horror={};
+    UIManager ui; ui.initialize();
+    input=InputManager{};
+    for(int key=0;key<4;++key) {
+        input.m_currentKeys.fill(false); input.m_currentKeys[GLFW_KEY_1+key]=true;
+        require(ui.update(input,camera),"all four UI shortcuts work");
+    }
+    require(camera.getMode()==CameraMode::FirstPerson,"overview returns to preferred perspective");
+    input.m_currentKeys.fill(false); input.m_currentKeys[GLFW_KEY_4]=true;
+    require(ui.update(input,camera) && camera.getMode()==CameraMode::ThirdPerson,"perspective toggles first/third");
+    for(int width:{1280,600}) {
+        input=InputManager{}; input.m_width=width;
+        const int columns=width<760?2:4;
+        const float w=std::min(190.0f,(width-32.0f-(columns-1)*8.0f)/columns);
+        for(int i=0;i<4;++i) {
+            input.m_mouseX=24+(i%columns)*(w+8); input.m_mouseY=30+(i/columns)*52;
+            input.m_mouseDown=true; input.m_previousMouseDown=false;
+            ui.update(input,camera);
+            const auto expected=i==0?CameraMode::Top:i==1?CameraMode::Front:i==2?CameraMode::Side:CameraMode::ThirdPerson;
+            require(camera.getMode()==expected,"mouse button hit testing at wide/narrow sizes");
+        }
+    }
+    camera.enterFocusMode({1,2,3},{0,1,0});
+    require(!ui.update(input,camera),"UI ignores clicks while interacting");
+    camera.resetForScene(); player.resetToSpawn({0,0,6},-90); settle(camera,player,bounds);
+    require(!camera.isInFocusMode() && !camera.isTransitioning(),"scene reset clears focus and transition");
+    Shader shader; require(shader.loadFromFiles("shaders/lit.vert","shaders/lit.frag"),"lighting shader loads");
+    std::array<Scene,2> scenes={Scene1Builder::build(),Scene2Builder::build()};
+    LightManager lights;
+    for(int sceneIndex=0;sceneIndex<2;++sceneIndex) {
+        Scene& scene=scenes[sceneIndex];
+        player.resetToSpawn(scene.playerSpawn,scene.playerYawDeg);
+        for(auto mode:modes) {
+            camera.setViewMode(mode); settle(camera,player,scene.bounds);
+            glViewport(0,0,1280,720); glEnable(GL_DEPTH_TEST); glClearColor(0.11f,0.14f,0.18f,1);
+            glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+            shader.use(); shader.setMat4("uView",camera.getViewMatrix(player,scene.bounds,horror));
+            shader.setMat4("uProjection",camera.getProjectionMatrix(16.0f/9.0f));
+            shader.setVec3("uViewPos",camera.getPosition(player,scene.bounds,horror));
+            lights.applyToShader(shader,scene,horror);
+            for(const auto& object:scene.objects) if(object.model && camera.shouldRenderObject(object.id)) {
+                shader.setMat4("uModel",object.getFinalModelMatrix()); shader.setVec3("uColorTint",object.colorTint);
+                object.model->draw(shader);
+            }
+            player.render(shader,camera.isFirstPerson());
+            ui.render(1280,720,mode,false,false);
+            GLint program; glGetIntegerv(GL_CURRENT_PROGRAM,&program);
+            require(program==static_cast<GLint>(shader.getProgramID()) && glIsEnabled(GL_DEPTH_TEST),"UI restores scene rendering state");
+            require(glGetError()==GL_NO_ERROR,"render completes without OpenGL errors");
+            capture("scene"+std::to_string(sceneIndex+1)+"-view"+std::to_string(static_cast<int>(mode)),1280,720);
+        }
+        // Real Member 4 interaction: all previous camera modes survive cancellation.
+        for(auto mode:modes) {
+            player.resetToSpawn(sceneIndex==0?glm::vec3(-0.84f,0,-4):glm::vec3(0,0,-2.5f),-90);
+            camera.setViewMode(mode); settle(camera,player,scene.bounds);
+            InteractionSystem interactions;
+            require(interactions.tryInteract(scene,player,camera),"real scene interaction triggers");
+            camera.update(0.2f,player,scene.bounds,16.0f/9.0f);
+            interactions.cancelActiveInteraction(scene,camera);
+            require(camera.getMode()==mode,"Member 4 cancellation restores previous view");
+        }
+        for(int fps : {30,60,144}) {
+            player.resetToSpawn(sceneIndex==0?glm::vec3(-0.84f,0,-4):glm::vec3(0,0,-2.5f),-90);
+            camera.setViewMode(CameraMode::FirstPerson); settle(camera,player,scene.bounds);
+            InteractionSystem interactions;
+            require(interactions.tryInteract(scene,player,camera),"completion test starts real interaction");
+            for(int frame=0;frame<8*fps;++frame) {
+                interactions.update(1.0f/fps,scene,camera);
+                camera.update(1.0f/fps,player,scene.bounds,16.0f/9.0f);
+            }
+            require(!interactions.isInteracting() && camera.isFirstPerson() && !camera.isTransitioning(),
+                    "real interaction completes and smoothly returns at 30/60/144 FPS");
+            for(const auto& object:scene.objects) {
+                require(near(object.interactionOffset.position,glm::vec3(0)) &&
+                        near(object.interactionOffset.rotationDeg,glm::vec3(0)) &&
+                        near(object.interactionOffset.scale,glm::vec3(1)),"interaction transforms reset after completion");
+            }
+        }
+    }
+    glViewport(0,0,600,720); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+    ui.render(600,720,CameraMode::Top,true,true); capture("ui-narrow",600,720);
+    glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+    ui.render(600,720,CameraMode::InteractionFocus,false,false); capture("ui-focus",600,720);
+
+    // Walking follows actual displacement, not held keys or frame count.
+    const SceneBounds walkBounds{-100,100,-100,100};
+    for(int fps:{30,60,144}) {
+        player.resetToSpawn({0,0,0},90);
+        input=InputManager{}; input.m_currentKeys[GLFW_KEY_W]=true;
+        for(int frame=0;frame<fps;++frame) player.update(input,1.0f/fps,walkBounds,false);
+        const float expectedPhase=std::fmod(5.0f*6.2831853f/2.2f,6.2831853f);
+        require(std::abs(player.m_walkPhase-expectedPhase)<0.001f,"walk cycle is distance based at 30/60/144 FPS");
+        require(player.m_walkWeight>0.99f,"walking blends in");
+        input.m_currentKeys.fill(false);
+        for(int frame=0;frame<fps;++frame) player.update(input,1.0f/fps,walkBounds,false);
+        require(player.m_walkWeight==0 && player.m_walkPhase==0,"release settles into neutral stance");
+        input.m_currentKeys[GLFW_KEY_W]=true;
+        player.update(input,.1f,walkBounds,false);
+        for(int frame=0;frame<fps;++frame) player.update(input,1.0f/fps,walkBounds,true);
+        require(player.m_walkWeight==0,"interaction lock settles walking");
+    }
+    for(int key:{GLFW_KEY_W,GLFW_KEY_S,GLFW_KEY_A,GLFW_KEY_D}) {
+        player.resetToSpawn({0,0,0},-90); input=InputManager{};
+        input.m_currentKeys[key]=true;
+        for(int frame=0;frame<240;++frame) player.update(input,1.0f/60,bounds,false);
+        require(player.m_walkWeight==0,"holding movement against a boundary does not walk in place");
+    }
+    player.resetToSpawn({0,0,0},90);
+    require(player.m_walkWeight==0 && player.m_walkPhase==0,"scene spawn resets gait");
+    auto floor=Model::createGroundPlane(8,8,{102,118,126},{94,110,118});
+    const auto renderCharacter=[&](const std::string& name,glm::vec3 offset) {
+        glViewport(0,0,720,720); glEnable(GL_DEPTH_TEST);
+        glClearColor(.14f,.18f,.23f,1); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+        const glm::vec3 pos=player.getPosition();
+        shader.use();
+        shader.setMat4("uView",glm::lookAt(pos+offset,pos+glm::vec3(0,.95f,0),glm::vec3(0,1,0)));
+        shader.setMat4("uProjection",glm::perspective(glm::radians(40.0f),1.0f,.1f,30.0f));
+        shader.setVec3("uViewPos",pos+offset);
+        shader.setVec3("uAmbientColor",glm::vec3(1)); shader.setFloat("uAmbientStrength",.55f);
+        shader.setBool("uDirLight.enabled",true); shader.setVec3("uDirLight.direction",glm::vec3(-.4f,-1,-.6f));
+        shader.setVec3("uDirLight.color",glm::vec3(1)); shader.setFloat("uDirLight.intensity",.65f);
+        shader.setBool("uPointLight.enabled",false); shader.setBool("uSpotLight.enabled",false);
+        shader.setMat4("uModel",glm::translate(glm::mat4(1),pos)); shader.setVec3("uColorTint",glm::vec3(1));
+        floor->draw(shader); player.render(shader,false);
+        require(glGetError()==GL_NO_ERROR,"animated character renders cleanly");
+        capture(name,720,720);
+    };
+    renderCharacter("visitor-front",{.5f,1.5f,3.6f});
+    renderCharacter("visitor-back",{-.5f,1.5f,-3.6f});
+    renderCharacter("visitor-side",{3.6f,1.5f,.2f});
+    input=InputManager{}; input.m_currentKeys[GLFW_KEY_W]=true;
+    for(int frame=0;frame<60;++frame) {
+        player.update(input,1.0f/60,walkBounds,false);
+        if(frame%3==0) renderCharacter("visitor-walk-"+std::to_string(frame),{2.5f,1.7f,3.0f});
+    }
+    ui.shutdown();
+    require(glGetError()==GL_NO_ERROR,"UI cleanup has no OpenGL errors");
+    std::cout << "PASS: " << checks << " Member 2 checks\n";
+}
+int main() {
+    if(!glfwInit()) return 2;
+    glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,3); glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE,GLFW_OPENGL_CORE_PROFILE);
+    GLFWwindow* window=glfwCreateWindow(1280,720,"Member 2 checks",nullptr,nullptr);
+    if(!window) { glfwTerminate(); return 2; }
+    glfwMakeContextCurrent(window);
+    if(!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) return 2;
+    int result=0;
+    try { runChecks(); } catch(const std::exception& e) { std::cerr << "FAIL: " << e.what() << '\n'; result=1; }
+    glfwDestroyWindow(window); glfwTerminate();
+    return result;
+}

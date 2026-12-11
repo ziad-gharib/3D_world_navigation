@@ -18,13 +18,21 @@ public:
     void render(int framebufferWidth, int framebufferHeight, CameraMode activeMode, bool canInteract, bool horrorActive);
 
 private:
-    struct Rect { float x, y, w, h; };
-    struct Vertex { glm::vec2 position; glm::vec3 color; };
+    struct Rect {
+        float x, y, width, height;
+    };
+    struct Vertex {
+        glm::vec2 position;
+        glm::vec3 color;
+    };
     static Rect buttonRect(int index, int width);
+    void drawButtons(int width, CameraMode mode);
+    void drawStatus(int width, int height, CameraMode mode, bool canInteract, bool horrorActive);
     void rectangle(Rect r, const glm::vec3& color);
     void text(float x, float y, const char* label, float size, const glm::vec3& color);
     Shader m_shader;
-    unsigned int m_vao = 0, m_vbo = 0;
+    unsigned int m_vao = 0;
+    unsigned int m_vbo = 0;
     std::vector<Vertex> m_vertices;
     int m_hovered = -1;
 };

@@ -48,19 +48,19 @@ void Camera::exitFocusMode()
     }
 }
 
-glm::vec3 Camera::desiredPosition(const Player& player, const SceneBounds& bounds) const
+float Camera::overviewDistance(const SceneBounds& bounds) const
 {
-    const glm::vec3 center(
-        0.5f * (bounds.minX + bounds.maxX),
-        3.5f,
-        0.5f * (bounds.minZ + bounds.maxZ));
     const float spanX = bounds.maxX - bounds.minX;
     const float spanZ = bounds.maxZ - bounds.minZ;
     // Fit all eight room-envelope corners using the lab's perspective frustum.
     // Unlike a fixed camera distance, this also works for portrait windows.
     glm::vec3 outward(0.0f, 1.0f, 0.0f);
-    if (m_mode == CameraMode::Front) outward = glm::normalize(glm::vec3(0, 0.35f, 1));
-    if (m_mode == CameraMode::Side) outward = glm::normalize(glm::vec3(1, 0.35f, 0));
+    if (m_mode == CameraMode::Front) {
+        outward = glm::normalize(glm::vec3(0, 0.35f, 1));
+    }
+    if (m_mode == CameraMode::Side) {
+        outward = glm::normalize(glm::vec3(1, 0.35f, 0));
+    }
     const glm::vec3 forward = -outward;
     const glm::vec3 worldUp = m_mode == CameraMode::Top ? glm::vec3(0, 0, -1) : glm::vec3(0, 1, 0);
     // Only overview modes need this calculation (the other modes can face up).
@@ -70,13 +70,28 @@ glm::vec3 Camera::desiredPosition(const Player& player, const SceneBounds& bound
         const glm::vec3 up = glm::cross(right, forward);
         const float tanY = std::tan(glm::radians(27.5f)) * 0.85f;
         const float tanX = tanY * m_aspectRatio;
-        for (float x : {-1.0f, 1.0f}) for (float y : {-1.0f, 1.0f}) for (float z : {-1.0f, 1.0f}) {
-            const glm::vec3 corner(x * (spanX * 0.5f + 2), y * 3.5f, z * (spanZ * 0.5f + 2));
-            const float depth = glm::dot(corner, forward);
-            distance = std::max(distance, std::abs(glm::dot(corner, right)) / tanX - depth);
-            distance = std::max(distance, std::abs(glm::dot(corner, up)) / tanY - depth);
+        for (float x : {-1.0f, 1.0f}) {
+            for (float y : {-1.0f, 1.0f}) {
+                for (float z : {-1.0f, 1.0f}) {
+                    const glm::vec3 corner(x * (spanX * 0.5f + 2), y * 3.5f, z * (spanZ * 0.5f + 2));
+                    const float depth = glm::dot(corner, forward);
+                    distance = std::max(distance, std::abs(glm::dot(corner, right)) / tanX - depth);
+                    distance = std::max(distance, std::abs(glm::dot(corner, up)) / tanY - depth);
+                }
+            }
         }
     }
+
+    return distance;
+}
+
+glm::vec3 Camera::desiredPosition(const Player& player, const SceneBounds& bounds) const
+{
+    const glm::vec3 center(
+        0.5f * (bounds.minX + bounds.maxX),
+        3.5f,
+        0.5f * (bounds.minZ + bounds.maxZ));
+    const float distance = overviewDistance(bounds);
 
     glm::vec3 pos(0.0f);
     switch (m_mode) {
@@ -145,7 +160,9 @@ void Camera::beginTransition()
 void Camera::resetForScene()
 {
     // Tab cancels focus through Member 4 first. Never fly across two rooms.
-    if (isInFocusMode()) m_mode = m_savedNonFocusMode;
+    if (isInFocusMode()) {
+        m_mode = m_savedNonFocusMode;
+    }
     m_initialized = false;
     m_transitionTime = TRANSITION_SECONDS;
     m_cutawayDuringTransition = false;
@@ -166,21 +183,30 @@ void Camera::update(float dt, const Player& player, const SceneBounds& bounds, f
         m_initialized = true;
     }
     m_transitionTime = std::min(m_transitionTime + std::max(dt, 0.0f), TRANSITION_SECONDS);
-    float t = m_transitionTime / TRANSITION_SECONDS;
-    t = t * t * (3.0f - 2.0f * t);
-    m_position = glm::mix(m_startPosition, endPosition, t);
-    m_orientation = glm::normalize(glm::slerp(m_startOrientation, endOrientation, t));
-    if (!isTransitioning()) m_cutawayDuringTransition = false;
+    float progress = m_transitionTime / TRANSITION_SECONDS;
+    // Smoothstep starts and ends the camera movement gently.
+    progress = progress * progress * (3.0f - 2.0f * progress);
+    m_position = glm::mix(m_startPosition, endPosition, progress);
+    m_orientation = glm::normalize(glm::slerp(m_startOrientation, endOrientation, progress));
+    if (!isTransitioning()) {
+        m_cutawayDuringTransition = false;
+    }
 }
 
 glm::vec3 Camera::getPosition(const Player& player, const SceneBounds& bounds, const HorrorState& horrorState) const
 {
-    return (m_initialized ? m_position : desiredPosition(player, bounds)) + horrorState.cameraShakeOffset;
+    if (m_initialized) {
+        return m_position + horrorState.cameraShakeOffset;
+    }
+    return desiredPosition(player, bounds) + horrorState.cameraShakeOffset;
 }
 
 glm::vec3 Camera::getTarget(const Player& player, const SceneBounds& bounds) const
 {
-    return m_initialized ? m_position + m_orientation * glm::vec3(0, 0, -1) : desiredTarget(player, bounds);
+    if (m_initialized) {
+        return m_position + m_orientation * glm::vec3(0, 0, -1);
+    }
+    return desiredTarget(player, bounds);
 }
 
 glm::mat4 Camera::getViewMatrix(const Player& player, const SceneBounds& bounds, const HorrorState& horrorState) const
@@ -201,7 +227,9 @@ glm::mat4 Camera::getProjectionMatrix(float aspectRatio) const
 
 bool Camera::shouldRenderObject(const std::string& id) const
 {
-    if (!isOverview(m_mode) && !m_cutawayDuringTransition) return true;
+    if (!isOverview(m_mode) && !m_cutawayDuringTransition) {
+        return true;
+    }
     // View-only dollhouse cutaway: never modify Member 1's scene objects.
     return id != "s1_ceiling" && id != "s1_ceiling_lights" &&
            id.find("s1_back_wall") != 0 && id != "s1_front_wall" &&

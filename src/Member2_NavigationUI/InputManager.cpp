@@ -5,6 +5,7 @@
 
 void InputManager::update(GLFWwindow* window)
 {
+    // Remember the last frame so a held key is not treated as a new press.
     m_previousKeys = m_currentKeys;
     m_previousMouseDown = m_mouseDown;
     m_mouseDown = false;
@@ -15,13 +16,14 @@ void InputManager::update(GLFWwindow* window)
 
     // GLFW cursor coordinates are window pixels; rendering uses framebuffer pixels.
     // Convert explicitly so clicks stay aligned on high-DPI displays.
-    int width = 0, height = 0;
-    glfwGetWindowSize(window, &width, &height);
+    int windowWidth = 0;
+    int windowHeight = 0;
+    glfwGetWindowSize(window, &windowWidth, &windowHeight);
     glfwGetFramebufferSize(window, &m_width, &m_height);
     glfwGetCursorPos(window, &m_mouseX, &m_mouseY);
-    if (width > 0 && height > 0) {
-        m_mouseX *= static_cast<double>(m_width) / width;
-        m_mouseY *= static_cast<double>(m_height) / height;
+    if (windowWidth > 0 && windowHeight > 0) {
+        m_mouseX *= static_cast<double>(m_width) / windowWidth;
+        m_mouseY *= static_cast<double>(m_height) / windowHeight;
     }
     if (!glfwGetWindowAttrib(window, GLFW_FOCUSED)) {
         m_currentKeys.fill(false);

@@ -11,7 +11,7 @@
 | `shutter_palette.png` | Diffuse image palette for cream, navy and brass | - |
 | `shutter_parts.json` | Part offsets, source units and animation note | - |
 
-These files use centimetres to match the prepared booth. Apply the same 0.01 parent scale. The fixed frame uses the original booth origin; the panel's top pivot is at offset (-4, 223, 96.5). The runtime booth has -90-degree yaw, facing the central aisle. Rotate this offset with the booth: the panel position is (3.835, 2.42, 4.76), and both panel and frame inherit the same yaw. Scaling only Y from 1 to 0.025 retracts the panel beneath the housing; reversing it closes the window. This simple transform avoids sending a full-height panel through the roof.
+These files use centimetres to match the prepared booth. Apply the same 0.01 parent scale. The fixed frame uses the original booth origin; the panel's top pivot is at offset (-4, 223, 96.5). The runtime booth has -90-degree yaw, facing the central aisle. Rotate this offset with the booth: the panel position is (5.735, 2.42, 6.06), and both panel and frame inherit the same yaw. Scaling only Y from 1 to 0.025 retracts the panel beneath the housing; reversing it closes the window. This simple transform avoids sending a full-height panel through the roof.
 
 The whole assembly has 3,399 triangles: the original booth's 3,123 plus 276 added triangles. It remains one unique ticket-booth object. The new shutter is project-authored geometry, not another downloaded model. See [Scene 1 interactions](../../../../../docs/scene1-interactions.md) for controls, timings, cameras and verification.
 

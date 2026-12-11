@@ -1,3 +1,5 @@
+Current Scene 1 is the [family entertainment hall](../family_hall/README.md), using the approved December 11 concept. The older room notes below describe the previous layout. Current placements are in `layout.json`.
+
 # Imported room assets
 
 Scene 1 uses the user-provided door and window assets in `src/Member1_Core/Scene1Builder.cpp`, together with the eight amusement models and the requested modern fence. The earlier cube-built windows/door, generated Scene 2 sign and textured-cube helper remain removed. The wood floor, blue walls and ivory ceiling remain.

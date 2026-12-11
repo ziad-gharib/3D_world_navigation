@@ -1,0 +1,3 @@
+newmtl plaster
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/ivory_plaster.png

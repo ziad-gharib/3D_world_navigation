@@ -5,8 +5,8 @@ All imported 3D models must be **unique** (zero repeated models within a scene o
 ---
 
 ## World & Asset Conventions
-- **Theme:** **Amusement Park** (Children's Amusement Park)
-- **Scene 1 Name (Member 1):** *Indoor Amusement Room* — [Approved Scene 1 visual reference](docs/references/scene1-approved.png)
+- **Theme:** **Family Entertainment Center** (children's rides hall and adjoining arcade)
+- **Scene 1 Name (Member 1):** *Family Entertainment Hall* — [Approved Scene 1 visual reference](docs/references/family-center-approved.png)
 - **Scene 2 Name (Member 4):** *Carnival Arcade & Lounge Pavilion* (arcade cabinets, claw machines, lounge, trophy display)
 - **Scale Convention:** `1.0 OpenGL unit = 1 meter` (Player eye height = `1.6m`, Scene 2 walkable bounds = `[-7.5, +7.5]`)
 - **Texture / UV Convention:** `stbi_set_flip_vertically_on_load(1)` (set in `src/Member1_Core/Model.cpp`; GLB-converted Scene 2 models have V flipped to OpenGL bottom-left origin)
@@ -24,9 +24,9 @@ All imported 3D models must be **unique** (zero repeated models within a scene o
 
 ---
 
-## Scene 1 Models — Indoor Amusement Room (Owner: Member 1 — 8 Unique Verified)
+## Scene 1 Models — Family Entertainment Hall (Owner: Member 1 — 8 Unique Verified)
 
-**Approved Scene 1 visual reference:** [Indoor amusement room](docs/references/scene1-approved.png). The ride selection uses all four attractions from assetfactory's pack (Ferris wheel, sky drop, flying swings, and bumper cars) plus ticket booth, popcorn cart, cotton-candy stall, and entrance arch. Room surfaces, fence, windows, and the Scene 2 transition door are additional environment elements.
+**Approved Scene 1 visual reference:** [Family entertainment hall](docs/references/family-center-approved.png). The ride selection uses all four attractions from assetfactory's pack (Ferris wheel, sky drop, flying swings, and bumper cars) plus ticket booth, popcorn cart, cotton-candy stall, and entrance arch. Room surfaces, fence, windows, and the Scene 2 transition door are additional environment elements.
 
 | # | Owner | Model Name | File Path | Diffuse Texture(s) | Interactive? (Anim Type) | Status |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -49,7 +49,7 @@ Seven Scene 1 interactions are now implemented: Ferris wheel, sky drop, flying s
 - Popcorn source: [Grab3D Popcorn Machine](https://grab3d.com/models/props/popcorn-machine/), CC0 ([Popcorn preparation guide](assets/models/scene1/popcorn_cart/prepared/README.md)).
 - Entrance source: [Grab3D Theme Park Entrance](https://grab3d.com/models/buildings/theme-park-entrance/), CC0 ([Entrance preparation guide](assets/models/scene1/park_entrance/prepared/README.md)).
 - Cotton-candy source: [Cotton Candy Stall](https://sketchfab.com/3d-models/cotton-candy-stall-b2b8525e3fec4dbe91d7f74e259e85c6), hdyeah ([prepared cotton-candy guide](assets/models/scene1/cottoncandy_cart/prepared/README.md)).
-- Room environment: Blue walls, ivory ceiling, wood floor (`Scene1Builder.cpp`), door (`assets/models/scene1/door/door.obj`), windows (`assets/models/scene1/window/prepared/window_1.obj` & `window_2.obj`), and modern fence (`assets/models/scene1/modern_fence/model.obj`). Placement details: [Imported room assets guide](assets/models/scene1/room/README.md).
+- Room environment: 24-by-24 family hall with an 8-unit ceiling, cream tiles/plaster, green wall panels, columns, beams, nine lights and ARCADE sign. The imported door/windows and existing fence design are retained. Current environment: [Family hall guide](assets/models/scene1/family_hall/README.md). Placement: [layout.json](assets/models/scene1/room/layout.json).
 - Part files are components of their respective ride and do not count as additional unique scene models. **Zero overlap verified with Scene 2 below.**
 
 ---

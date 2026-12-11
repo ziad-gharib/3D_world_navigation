@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "objects": [
     {
       "id": "s1_ferris_wheel",
       "model": "assets/models/scene1/game_pack/prepared/ferris_wheel/model.obj",
       "position": [
-        -5.25,
-        0.0,
-        -5.8
+        -7,
+        0,
+        -7.5
       ],
       "rotation_degrees": [
         0,
@@ -21,14 +21,14 @@
       ],
       "world_bounds": {
         "min": [
-          -7.8345,
+          -9.5845,
           0,
-          -7.10877
+          -8.80877
         ],
         "max": [
-          -2.6655,
+          -4.4155,
           5.36988,
-          -4.49123
+          -6.19123
         ]
       },
       "triangles": 20084,
@@ -39,8 +39,8 @@
       "model": "assets/models/scene1/game_pack/prepared/sky_drop/model.obj",
       "position": [
         -0.65,
-        0.0,
-        -6.3
+        0,
+        -8
       ],
       "rotation_degrees": [
         0,
@@ -56,12 +56,12 @@
         "min": [
           -2.12456,
           0,
-          -7.68994
+          -9.38994
         ],
         "max": [
           0.82456,
           4.87831,
-          -4.91006
+          -6.61006
         ]
       },
       "triangles": 18522,
@@ -71,9 +71,9 @@
       "id": "s1_flying_swings",
       "model": "assets/models/scene1/game_pack/prepared/flying_swings/model.obj",
       "position": [
-        5.25,
-        0.0,
-        -5.75
+        7,
+        0,
+        -7.5
       ],
       "rotation_degrees": [
         0,
@@ -87,26 +87,26 @@
       ],
       "world_bounds": {
         "min": [
-          3.24707,
+          4.99707,
           0,
-          -7.75293
+          -9.50293
         ],
         "max": [
-          7.25293,
+          9.00293,
           4.63842,
-          -3.74707
+          -5.49707
         ]
       },
       "triangles": 15642,
-      "meshes": 3
+      "meshes": 4
     },
     {
       "id": "s1_bumper_cars",
       "model": "assets/models/scene1/game_pack/prepared/bumper_cars/model.obj",
       "position": [
-        5.1,
-        0.0,
-        0.0
+        6.6,
+        0,
+        0.5
       ],
       "rotation_degrees": [
         0,
@@ -120,14 +120,14 @@
       ],
       "world_bounds": {
         "min": [
-          2.8436079402707977,
-          0.0,
-          -2.6897943961284483
+          4.34361,
+          0,
+          -2.18979
         ],
         "max": [
-          7.475926112857878,
-          2.6880001384,
-          2.584971613881016
+          8.97593,
+          2.688,
+          3.08497
         ]
       },
       "triangles": 19350,
@@ -137,9 +137,9 @@
       "id": "s1_popcorn_cart",
       "model": "assets/models/scene1/popcorn_cart/prepared/model.obj",
       "position": [
-        -5.8,
-        0.0,
-        0.8
+        -7.6,
+        0,
+        1.2
       ],
       "rotation_degrees": [
         0,
@@ -153,14 +153,14 @@
       ],
       "world_bounds": {
         "min": [
-          -6.43152,
+          -8.23152,
           0,
-          0.263
+          0.663
         ],
         "max": [
-          -5.16848,
+          -6.96848,
           2.5368,
-          1.337
+          1.737
         ]
       },
       "triangles": 28972,
@@ -170,9 +170,9 @@
       "id": "s1_cotton_candy",
       "model": "assets/models/scene1/cottoncandy_cart/prepared/cotton_candy_stall.obj",
       "position": [
-        -2.8,
-        0.0,
-        2.1
+        -7.6,
+        0,
+        5.5
       ],
       "rotation_degrees": [
         0.0,
@@ -186,26 +186,26 @@
       ],
       "world_bounds": {
         "min": [
-          -3.94444,
+          -8.74444,
           0,
-          1.63222
+          5.03222
         ],
         "max": [
-          -1.65556,
+          -6.45556,
           2.20518,
-          2.56778
+          5.96778
         ]
       },
       "triangles": 107551,
-      "meshes": 2
+      "meshes": 4
     },
     {
       "id": "s1_entrance_arch",
       "model": "assets/models/scene1/park_entrance/prepared/model.obj",
       "position": [
-        0.0,
-        0.0,
-        6.4
+        0,
+        0,
+        8.5
       ],
       "rotation_degrees": [
         0,
@@ -221,12 +221,12 @@
         "min": [
           -2.3565,
           0,
-          5.675
+          7.775
         ],
         "max": [
           2.3565,
           3.47655,
-          7.125
+          9.225
         ]
       },
       "triangles": 26476,
@@ -236,9 +236,9 @@
       "id": "s1_ticket_booth",
       "model": "assets/models/scene1/ticket_booth/source/ticket_booth_2_4.fbx",
       "position": [
-        4.8,
+        6.7,
         0.19,
-        4.8
+        6.1
       ],
       "rotation_degrees": [
         0,
@@ -252,48 +252,44 @@
       ],
       "world_bounds": {
         "min": [
-          3.5939512131999996,
-          0.00782131413999998,
-          3.4991008520099998
+          5.49395,
+          0.00782134,
+          4.7991
         ],
         "max": [
-          6.00604890569,
-          3.1638766447099997,
-          5.98580079079
+          7.90605,
+          3.16388,
+          7.2858
         ]
       },
       "triangles": 3399,
-      "meshes": 2,
+      "meshes": 7,
       "source_booth_triangles": 3123,
       "shutter_addition_triangles": 276
     }
   ],
-  "reference": "docs/references/scene1-approved.png",
-  "adaptation": "Reference arrangement with the agreed sky drop, flying swings and bumper-car attraction replacing earlier reference props.",
+  "reference": "docs/references/family-center-approved.png",
+  "adaptation": "Approved family entertainment center: imported attractions retained with larger hall, higher ceiling, public architectural details and matching arcade entrance.",
   "route_xz": [
     [
-      0.0,
-      7.5
+      0,
+      10.3
     ],
     [
-      0.0,
-      5.0
+      0,
+      8.1
     ],
     [
-      0.0,
-      0.0
-    ],
-    [
-      1.6,
-      -3.0
-    ],
-    [
-      1.6,
-      -7.75
+      0,
+      0
     ],
     [
       1.5,
-      -8.0
+      -4
+    ],
+    [
+      1.5,
+      -11
     ]
   ],
   "route_checked_width": 1.0,
@@ -306,8 +302,8 @@
     "all_imported_mesh_textures_present": true,
     "opengl_errors": 0
   },
-  "scope": "Static placement and geometry clearance, with runtime part grouping added December 11, 2026. Seven Scene 1 interactions are implemented; collision response, door transition and horror-mode clearance remain team integration work.",
-  "preview_note": "The cutaway preview hides only the front wall and ceiling in the verification renderer. The game keeps both.",
+  "scope": "Family hall rest-pose layout and runtime part grouping. All eight amusement assemblies retain their triangles; seven interactions are retained with moved focus cameras. Collision response, external-camera wall avoidance and automatic door transition remain team integration work.",
+  "preview_note": "The cutaway verification view omits wall/panel/column shells and ceiling only for inspection. The game retains the full hall.",
   "runtime_assembly_note": "objects records describe the complete ride assemblies at rest. The Ferris wheel runtime object now uses the axle pivot; use the group anchor and parts metadata when assembling its components.",
   "runtime_assemblies": {
     "s1_ferris_wheel": {
@@ -367,5 +363,21 @@
       "parent_yaw_degrees": -90
     }
   },
-  "interactions_documentation": "docs/scene1-interactions.md"
+  "interactions_documentation": "docs/scene1-interactions.md",
+  "hall_dimensions": [
+    24,
+    8,
+    24
+  ],
+  "player_bounds": [
+    -11.1,
+    11.1,
+    -11.1,
+    11.1
+  ],
+  "player_spawn": [
+    0,
+    0,
+    8.1
+  ]
 }

@@ -2,6 +2,8 @@
 
 Implemented December 11, 2026, at the user's request. Scene 1 now has seven interactive amusement objects. Interaction logic remains Member 4's module; the prepared models and Scene 1 setup remain Member 1's. Camera, player, shared types, and Scene 2 contracts are unchanged by these additions.
 
+The December 11 family-center rebuild moves whole ride assemblies and their spectator cameras together. Timings and interaction behavior below are unchanged.
+
 ## Starting and finishing
 
 Walk near an object, face it, and press **E**. The existing distance and viewing-angle checks select one object. Approaching alone does not start an animation. E cannot restart an active interaction. Movement pauses, and each object uses its own spectator camera with the player visible. Completion restores the original pose and previous camera mode. Tab cancels and resets linked moving parts before changing scenes.
@@ -10,12 +12,12 @@ Suggested approaches (yaw is the player's horizontal facing angle):
 
 | Object | Player position | Suggested yaw | Max eye-to-target distance | Viewing angle | Duration |
 | --- | --- | --- | --- | --- | --- |
-| Ferris wheel | (-5.25, 0, -3.2) | -90 degrees | 3.2 | 40 degrees | 10 seconds |
-| Popcorn cart | (-5.8, 0, 2.7) | -90 degrees | 2.8 | 40 degrees | 4.5 seconds |
-| Cotton candy | (-5.8, 0, 5.9) | -90 degrees | 2.6 | 40 degrees | 6 seconds |
-| Flying swings | (4.1, 0, -2.8) | -72 degrees | 3.2 | 40 degrees | 8 seconds |
-| Bumper cars | (2.8, 0, 2.8) | -65 degrees | 3.0 | 40 degrees | 8 seconds |
-| Ticket shutter | (2.2, 0, 4.7) | 0 degrees | 2.6 | 40 degrees | 4.5 seconds |
+| Ferris wheel | (-7.0, 0, -4.9) | -90 degrees | 3.2 | 40 degrees | 10 seconds |
+| Popcorn cart | (-7.6, 0, 3.1) | -90 degrees | 2.8 | 40 degrees | 4.5 seconds |
+| Cotton candy | (-7.6, 0, 7.2) | -90 degrees | 2.6 | 40 degrees | 6 seconds |
+| Flying swings | (5.85, 0, -4.55) | -72 degrees | 3.2 | 40 degrees | 8 seconds |
+| Bumper cars | (4.3, 0, 3.3) | -65 degrees | 3.0 | 40 degrees | 8 seconds |
+| Ticket shutter | (4.1, 0, 6.0) | 0 degrees | 2.6 | 40 degrees | 4.5 seconds |
 
 The existing [sky-drop interaction](sky-drop-interaction.md) is the seventh object in this list, using translation. Scene 1 uses translation, rotation, and scaling.
 
@@ -25,7 +27,7 @@ The existing [sky-drop interaction](sky-drop-interaction.md) is the seventh obje
 
 The wheel rotates 360 degrees around its local Z axle over ten seconds, easing into and out of the movement. Its support frame stays still. In `InteractionSystem.cpp`, a simple indexed loop moves each cabin suspension point around the same axle using sine and cosine. Cabin orientation stays unchanged, so the cabins hang upright. Completion and cancellation reset all cabin offsets as well as the wheel angle.
 
-Camera: position (-1.7, 3.3, 1.0), target (-5.25, 2.5, -5.5). Prompt: **Start the Ferris Wheel**. Runtime wheel ID: `s1_ferris_wheel`; frame ID: `s1_ferris_frame`; cabin prefix: `s1_ferris_cabin_`.
+Camera: position (-3.45, 3.3, -0.7), target (-7.0, 2.5, -7.2). Prompt: **Start the Ferris Wheel**. Runtime wheel ID: `s1_ferris_wheel`; frame ID: `s1_ferris_frame`; cabin prefix: `s1_ferris_cabin_`.
 
 ## Popcorn cart
 
@@ -33,7 +35,7 @@ The existing `body.obj` and `lid.obj` replace the assembled `model.obj` at runti
 
 The lid rotates -65 degrees around local X, opening for 1.8 seconds, staying open for 1.44 seconds, and closing for 1.26 seconds. This reuses the existing partial-rotation animation curve. The body and hinge position stay fixed.
 
-Camera: position (-2.5, 2.5, 4.2), target (-5.8, 1.35, 1.1). Prompt: **Open the Popcorn Kettle**. IDs: `s1_popcorn_cart` and `s1_popcorn_lid`.
+Camera: position (-4.3, 2.5, 4.6), target (-7.6, 1.35, 1.5). Prompt: **Open the Popcorn Kettle**. IDs: `s1_popcorn_cart` and `s1_popcorn_lid`.
 
 ## Cotton-candy cart
 
@@ -41,13 +43,13 @@ New `body.obj`, `head.obj`, and `candy.obj` exports partition the current prepar
 
 The gold display puff shrinks to 15% over 0.9 seconds, then grows smoothly back to its original size over 3.9 seconds and remains full-size for the final 1.2 seconds. Its pivot is at the stick tip, so the cart and stick stay still. The machine head spins four full turns about local Y over the same six-second cycle. The bowl, canopy, cart body, and other candy displays stay still. This is a transform animation of the prepared parts; no particles are added.
 
-Camera: position (-8.0, 2.5, 6.3), target (-5.8, 0.85, 4.6), looking down into the machine bowl from inside the fence. Prompt: **Make Cotton Candy**. IDs: `s1_cotton_candy`, `s1_cotton_candy_head`, and `s1_cotton_candy_floss`.
+Camera: position (-9.8, 2.5, 7.6), target (-7.6, 0.85, 5.9), looking down into the machine bowl from inside the fence. Prompt: **Make Cotton Candy**. IDs: `s1_cotton_candy`, `s1_cotton_candy_head`, and `s1_cotton_candy_floss`.
 
 ## Flying swings
 
 `base.obj` stays fixed; `rotor.obj` contains the canopy, chains, and seats. The existing parts metadata supplies the rotor offset. Rotation about local Y makes two full turns over eight seconds, easing into and out of the motion. All 15,642 original triangles and their existing textures remain. The chains and seats rotate as a rigid group; this does not simulate outward seat swing or chain physics.
 
-Camera: position (-1.0, 3.0, -1.8), target (5.25, 1.8, -5.75). Prompt: **Start the Flying Swings**. IDs: `s1_flying_swings` (fixed base) and `s1_flying_swings_rotor` (moving).
+Camera: position (0.75, 3.0, -3.55), target (7.0, 1.8, -7.5). Prompt: **Start the Flying Swings**. IDs: `s1_flying_swings` (fixed base) and `s1_flying_swings_rotor` (moving).
 
 ## Bumper cars
 
@@ -55,7 +57,7 @@ The entire attraction is rotated -45 degrees about Y, so the logo side faces dia
 
 `arena.obj` stays fixed; `car.obj` turns 90 degrees over 0.96 seconds, drives a small circuit over 6.08 seconds, and turns back to its original orientation over 0.96 seconds. The circuit has 0.55-unit radii in the arena's local XZ plane and returns to the starting point. World-space movement offsets rotate with the arena. The car's heading follows the circuit; its height stays unchanged. Source geometry retains all 19,350 triangles, with no duplicate car added.
 
-Camera: position (-0.7, 4.2, 4.8), target (5.0, 1.0, 0.0). Prompt: **Drive the Bumper Car**. IDs: `s1_bumper_cars` (fixed arena) and `s1_bumper_car` (moving). The interaction target is a fixed control point near the inward-facing front, rather than the car's low floor pivot.
+Camera: position (0.8, 4.2, 5.3), target (6.5, 1.0, 0.5). Prompt: **Drive the Bumper Car**. IDs: `s1_bumper_cars` (fixed arena) and `s1_bumper_car` (moving). The interaction target is the centre of the visible BUMPER CARS logo, at approximately (4.7655, 1.7105, 1.3174), with the source logo offset rotated and scaled with the arena. Approach the logo side and face it before pressing E. The existing 3-unit distance limit and 40-degree facing requirement remain in place for this interaction; other interactions keep their existing rules.
 
 ## Ticket-booth shutter
 
@@ -65,7 +67,7 @@ The shutter uses a pivot at the top of the front service opening: source offset 
 
 The booth, frame and shutter are rotated -90 degrees about Y so the shutter faces the central aisle (-X), as requested. The shutter assembly offset is rotated with the booth.
 
-Camera: position (-0.4, 2.6, 1.8), target (4.0, 1.5, 4.8). Prompt: **Open the Ticket Shutter**. IDs: `s1_ticket_booth`, `s1_ticket_shutter_frame`, and `s1_ticket_shutter`.
+Camera: position (1.5, 2.6, 3.1), target (5.9, 1.5, 6.1). Prompt: **Open the Ticket Shutter**. IDs: `s1_ticket_booth`, `s1_ticket_shutter_frame`, and `s1_ticket_shutter`.
 
 All components of these interactive assemblies have horror motion disabled to keep their pivots and fixed bodies aligned. The entrance arch retains its existing horror setting.
 
@@ -82,3 +84,5 @@ Local native checks use the actual Scene 1 builder, importer, mesh renderer, lig
 - Reassembled bumper-car renders match the rotated original exactly; swing-part assembly has maximum summed RGB difference 3 per pixel. GPU triangle totals match the original rides and the booth plus its added shutter parts.
 - Checked the full car mesh against the actual four arena-floor edges over 241 circuit samples, plus stationary turn samples; the minimum circuit clearance exceeds 0.26 units. The rotated arena stays inside the room and separate from the swings and booth.
 - Final Debug build and native room-fit checks passed. The earlier Ferris-wheel, popcorn and cotton-candy interaction checks also passed. Full-app cleanup reported zero OpenGL errors and released all 640 buffers, 320 VAOs, 191 textures and one shader program before context destruction.
+
+The family-hall rebuild was checked again at the new placements: all seven interactions passed, including distance/angle gates, timing at 30/60/144 FPS, resets and spectator-camera framing. Native room-fit and whole-application cleanup passed with zero OpenGL errors; current architecture, texture credits and the actual game preview are in `assets/models/scene1/family_hall/README.md`.

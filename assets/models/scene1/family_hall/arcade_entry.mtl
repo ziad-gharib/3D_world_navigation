@@ -1,0 +1,15 @@
+newmtl brass
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+
+newmtl navy
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+
+newmtl ivory
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+
+newmtl sign
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/arcade_sign.png

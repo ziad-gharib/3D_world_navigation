@@ -1,0 +1,45 @@
+{
+  "hall_dimensions": [
+    24,
+    8,
+    24
+  ],
+  "models": {
+    "walls": {
+      "boxes": 12,
+      "triangles": 144
+    },
+    "ceiling": {
+      "boxes": 1,
+      "triangles": 12
+    },
+    "wall_panels": {
+      "boxes": 19,
+      "triangles": 228
+    },
+    "columns_beams": {
+      "boxes": 41,
+      "triangles": 492
+    },
+    "ceiling_lights": {
+      "boxes": 36,
+      "triangles": 432
+    },
+    "floor_borders": {
+      "boxes": 2,
+      "triangles": 24
+    },
+    "arcade_entry": {
+      "boxes": 5,
+      "triangles": 62
+    },
+    "daylight": {
+      "boxes": 0,
+      "triangles": 2
+    },
+    "fence": {
+      "boxes": 246,
+      "triangles": 2952
+    }
+  }
+}

@@ -1,0 +1,3 @@
+newmtl brass
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png

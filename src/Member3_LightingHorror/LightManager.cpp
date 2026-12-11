@@ -145,6 +145,10 @@ void LightManager::applyToShader(const Shader& shader, const Scene& scene, const
     if (scene.name == "Scene 1 (Indoor Amusement Room)") {
         ambientStrength = 0.32f;
         ambientColor = glm::vec3(1.0f, 0.97f, 0.91f);
+    } else if (scene.name == "Scene 1 (Family Entertainment Hall)") {
+        // Broad indoor light bounce keeps the larger ivory hall readable.
+        ambientStrength = 0.65f;
+        ambientColor = glm::vec3(1.0f, 0.97f, 0.91f);
     }
     if (horrorState.active) {
         ambientColor = glm::mix(ambientColor, glm::vec3(0.34f, 0.08f, 0.16f), 0.58f);

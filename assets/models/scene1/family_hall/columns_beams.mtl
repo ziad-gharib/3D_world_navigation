@@ -1,0 +1,15 @@
+newmtl plaster
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/ivory_plaster.png
+
+newmtl forest
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+
+newmtl brass
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+
+newmtl ivory
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png

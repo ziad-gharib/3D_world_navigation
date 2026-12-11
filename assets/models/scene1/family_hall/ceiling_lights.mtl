@@ -1,0 +1,12 @@
+newmtl brass
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+
+newmtl navy
+Kd 1 1 1
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+
+newmtl light
+Kd 1 1 1
+Ke 0.8 0.75 0.62
+map_Kd ../../../textures/scene1/family_hall/hall_palette.png

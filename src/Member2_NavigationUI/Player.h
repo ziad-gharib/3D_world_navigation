@@ -29,8 +29,15 @@ public:
     float getPitchDeg() const { return m_pitchDeg; }
 
 private:
+    enum BodyPart { Torso, Head, UpperArm, Forearm, Thigh, Shin, Shoe, PartCount };
+
     void updateWalk(const glm::vec3& displacement, float dt);
-    std::array<std::shared_ptr<Model>, 7> m_parts{};
+    void renderCharacter(const Shader& shader) const;
+    void drawPart(const Shader& shader, BodyPart part, const glm::mat4& transform) const;
+    static glm::mat4 legTransform(const glm::mat4& root, const glm::vec3& start, const glm::vec3& end);
+
+    std::array<std::shared_ptr<Model>, PartCount> m_parts{};
+    // Phase is the position in the step cycle; weight blends between idle and walking.
     float m_walkPhase = 0.0f;
     float m_walkWeight = 0.0f;
     glm::vec2 m_walkDirection{0.0f, 1.0f};

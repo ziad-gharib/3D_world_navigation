@@ -28,6 +28,7 @@ public:
     glm::vec3 getTarget(const Player& player, const SceneBounds& bounds) const;
 
 private:
+    float overviewDistance(const SceneBounds& bounds) const;
     glm::vec3 desiredPosition(const Player& player, const SceneBounds& bounds) const;
     glm::vec3 desiredTarget(const Player& player, const SceneBounds& bounds) const;
     void beginTransition();
@@ -37,7 +38,8 @@ private:
     float m_transitionTime = TRANSITION_SECONDS;
     bool m_initialized = false;
     bool m_cutawayDuringTransition = false;
-    glm::vec3 m_position{0.0f}, m_startPosition{0.0f};
+    glm::vec3 m_position{0.0f};
+    glm::vec3 m_startPosition{0.0f};
     glm::quat m_orientation{1.0f, 0.0f, 0.0f, 0.0f};
     glm::quat m_startOrientation{1.0f, 0.0f, 0.0f, 0.0f};
     CameraMode m_mode = CameraMode::ThirdPerson;

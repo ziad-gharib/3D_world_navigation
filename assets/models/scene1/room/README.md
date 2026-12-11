@@ -50,7 +50,7 @@ The FBX contains an animation, which remains in the original source. The current
 - Both windows and the door have `allowHorrorMotion = false`.
 - Lighting and glass behavior remain with Member 3; external camera visibility remains with Member 2. Shared contracts are unchanged.
 - The modern fence is present as `s1_modern_fence`, with horror motion disabled. Collision remains Member 2's integration work.
-- Starter cubes and their two example interactions were removed. The eight amusement models are currently assembled static models; Member 4 can use the prepared part files and apply the same parent transforms when adding actual ride interactions.
+- Starter cubes and their two example interactions were removed. Seven amusement objects now have interactions: Ferris wheel, sky drop, popcorn kettle lid, cotton candy, flying swings, bumper cars and the ticket shutter. The bumper arena now has a -45-degree yaw so its logo faces diagonally inward. Their runtime moving parts, pivots, spectator cameras and reset behavior are documented in `docs/scene1-interactions.md`. Ownership remains unchanged.
 
 ## Verification — December 9, 2026
 

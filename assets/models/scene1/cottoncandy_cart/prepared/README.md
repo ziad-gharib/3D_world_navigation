@@ -19,7 +19,7 @@ Use `cotton_candy_stall.obj` with the existing `Model::loadFromFile` importer. K
 
 - Original: **294,080 triangles**. Prepared: **107,551 triangles**, a **63.43% reduction**.
 - Reduction is selective: 14 dense components are simplified; the other 56 source components retain their geometry. This preserves the panels, canopy, sign, wheels, trim and small details.
-- The OBJ combines the components into two material meshes for drawing. It is a static assembled prop, without separate interaction parts.
+- The assembled OBJ combines the components into two material meshes. The game now uses the separate interaction parts below.
 - Node transforms are baked. Y is up. The origin is centered under the original bounds at ground height; the front sign faces approximately +X.
 - Source bounds measure approximately **2.462 wide × 5.803 high × 6.023 deep** in exported units. These are source dimensions, not a room-sized placement. Uniform scale about **0.431** gives a 2.5-unit height; choose final placement when building the room.
 - Geometry reduction changes surface detail. An earlier, more aggressive reduction was rejected after visual inspection because it damaged trim and panel shading.
@@ -40,6 +40,14 @@ The current game shader displays diffuse textures with its existing lighting. It
 - Checked finite positions, unit normals, UVs, valid indices, all 70 component records, all 14 colors, readable texture files and relative texture paths.
 - Verified the original GLB hash and extracted JPEG hash are unchanged. The reduced GLB has matching geometry counts and preserved material values.
 - Verification helpers and comparison images are under the local ignored `build/core-verification` folder. No production C++, shaders, CMake configuration or Scene 1 placement was changed for this preparation.
+
+## Interaction parts — December 11, 2026
+
+The runtime assembly uses `body.obj` (94,564 triangles), `head.obj` (4,220), and `candy.obj` (8,767), with matching MTL files. Together they retain all 107,551 triangles. They were split from the current prepared OBJ, preserving its approved-palette UVs and normals; the original assembled OBJ and source GLB are unchanged.
+
+`parts.json` records source nodes, local bounds, assembly offsets and the input hash. Apply the parent yaw (-90 degrees) to each offset before applying it in world space. The head rotates around local Y; the gold cotton puff scales about its stick tip. The body, bowl, and two other display puffs stay fixed. See [Scene 1 interactions](../../../../../docs/scene1-interactions.md) for timings, cameras, reset behavior and validation.
+
+At rest, the reassembled runtime parts match the assembled OBJ with a maximum summed RGB difference of 1 per pixel in the checked view, and exact matching GPU triangle totals.
 
 ## Source and preparation
 

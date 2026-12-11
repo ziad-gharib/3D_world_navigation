@@ -110,7 +110,7 @@
       ],
       "rotation_degrees": [
         0,
-        0,
+        -45,
         0
       ],
       "scale": [
@@ -120,14 +120,14 @@
       ],
       "world_bounds": {
         "min": [
-          2.41361,
-          0,
-          -2.43631
+          2.8436079402707977,
+          0.0,
+          -2.6897943961284483
         ],
         "max": [
-          7.78639,
-          2.688,
-          2.43631
+          7.475926112857878,
+          2.6880001384,
+          2.584971613881016
         ]
       },
       "triangles": 19350,
@@ -242,7 +242,7 @@
       ],
       "rotation_degrees": [
         0,
-        0,
+        -90,
         0
       ],
       "scale": [
@@ -252,18 +252,20 @@
       ],
       "world_bounds": {
         "min": [
-          3.4991,
-          0.00782131,
-          3.59395
+          3.5939512131999996,
+          0.00782131413999998,
+          3.4991008520099998
         ],
         "max": [
-          5.9858,
-          3.16388,
-          6.00605
+          6.00604890569,
+          3.1638766447099997,
+          5.98580079079
         ]
       },
-      "triangles": 3123,
-      "meshes": 2
+      "triangles": 3399,
+      "meshes": 2,
+      "source_booth_triangles": 3123,
+      "shutter_addition_triangles": 276
     }
   ],
   "reference": "docs/references/scene1-approved.png",
@@ -304,6 +306,66 @@
     "all_imported_mesh_textures_present": true,
     "opengl_errors": 0
   },
-  "scope": "Static placement and geometry clearance. Collision response, ride interactions, door transition and horror-mode clearance remain team integration work.",
-  "preview_note": "The cutaway preview hides only the front wall and ceiling in the verification renderer. The game keeps both."
+  "scope": "Static placement and geometry clearance, with runtime part grouping added December 11, 2026. Seven Scene 1 interactions are implemented; collision response, door transition and horror-mode clearance remain team integration work.",
+  "preview_note": "The cutaway preview hides only the front wall and ceiling in the verification renderer. The game keeps both.",
+  "runtime_assembly_note": "objects records describe the complete ride assemblies at rest. The Ferris wheel runtime object now uses the axle pivot; use the group anchor and parts metadata when assembling its components.",
+  "runtime_assemblies": {
+    "s1_ferris_wheel": {
+      "anchor_id": "s1_ferris_frame",
+      "parts_metadata": "../game_pack/prepared/ferris_wheel/parts.json",
+      "moving_ids": [
+        "s1_ferris_wheel",
+        "s1_ferris_cabin_01 through s1_ferris_cabin_16"
+      ]
+    },
+    "s1_sky_drop": {
+      "anchor_id": "s1_sky_drop",
+      "parts_metadata": "../game_pack/prepared/sky_drop/parts.json",
+      "moving_ids": [
+        "s1_sky_drop_seat"
+      ]
+    },
+    "s1_popcorn_cart": {
+      "anchor_id": "s1_popcorn_cart",
+      "parts_metadata": "../popcorn_cart/prepared/parts.json",
+      "moving_ids": [
+        "s1_popcorn_lid"
+      ]
+    },
+    "s1_cotton_candy": {
+      "anchor_id": "s1_cotton_candy",
+      "parts_metadata": "../cottoncandy_cart/prepared/parts.json",
+      "moving_ids": [
+        "s1_cotton_candy_head",
+        "s1_cotton_candy_floss"
+      ]
+    },
+    "s1_flying_swings": {
+      "anchor_id": "s1_flying_swings",
+      "parts_metadata": "../game_pack/prepared/flying_swings/parts.json",
+      "moving_ids": [
+        "s1_flying_swings_rotor"
+      ]
+    },
+    "s1_bumper_cars": {
+      "anchor_id": "s1_bumper_cars",
+      "parts_metadata": "../game_pack/prepared/bumper_cars/parts.json",
+      "moving_ids": [
+        "s1_bumper_car"
+      ],
+      "parent_yaw_degrees": -45
+    },
+    "s1_ticket_booth": {
+      "anchor_id": "s1_ticket_booth",
+      "parts_metadata": "../ticket_booth/prepared/shutter_parts.json",
+      "moving_ids": [
+        "s1_ticket_shutter"
+      ],
+      "fixed_additions": [
+        "s1_ticket_shutter_frame"
+      ],
+      "parent_yaw_degrees": -90
+    }
+  },
+  "interactions_documentation": "docs/scene1-interactions.md"
 }

@@ -1,0 +1,28 @@
+{
+  "author": "Project-authored addition to the imported ticket booth",
+  "units": "Centimetres, matching the prepared booth; apply its 0.01 runtime scale.",
+  "parts": [
+    {
+      "id": "shutter_frame",
+      "model": "shutter_frame.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 60
+    },
+    {
+      "id": "shutter",
+      "model": "shutter.obj",
+      "position": [
+        -4,
+        223,
+        96.5
+      ],
+      "triangles": 216
+    }
+  ],
+  "animation": "Scale Y from 1 to 0.025 about the fixed upper edge, hold, then return to 1. The retracted panel is hidden behind the fixed roller housing.",
+  "source_booth_modified": false
+}

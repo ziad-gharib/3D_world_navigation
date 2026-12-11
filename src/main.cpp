@@ -166,6 +166,7 @@ int main()
             obj.model->draw(litShader);
         }
 
+        // Interaction focus is a spectator view, so the player stays visible.
         player.render(litShader, camera.isFirstPerson());
 
         // Draw glass after every opaque object, from farthest to nearest.

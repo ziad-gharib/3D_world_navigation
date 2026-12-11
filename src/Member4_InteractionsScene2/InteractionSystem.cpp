@@ -192,14 +192,62 @@ void InteractionSystem::update(float dt, Scene& scene, Camera& camera)
     resetObjectInteractionState(obj);
 
     switch (item.animType) {
-    case AnimationType::Translate:
-        obj.interactionOffset.position = item.animTarget * envelope;
+    case AnimationType::Translate: {
+        float movement = envelope;
+        if (obj.id == "s1_sky_drop_seat") {
+            // Six-second ride: 3.6 seconds up, 1.2 seconds waiting, 1.2 seconds down.
+            if (t < 0.60f) {
+                movement = smoothstep01(t / 0.60f);
+            } else if (t < 0.80f) {
+                movement = 1.0f;
+            } else {
+                movement = 1.0f - smoothstep01((t - 0.80f) / 0.20f);
+            }
+        }
+        if (obj.id == "s1_bumper_car") {
+            float pathProgress = 0.0f;
+            float heading = 0.0f;
+            if (t < 0.12f) {
+                // Turn toward the track before starting to drive.
+                heading = 90.0f * smoothstep01(t / 0.12f);
+            } else if (t < 0.88f) {
+                pathProgress = smoothstep01((t - 0.12f) / 0.76f);
+                heading = 90.0f - 360.0f * pathProgress;
+            } else {
+                pathProgress = 1.0f;
+                heading = -270.0f - 90.0f * smoothstep01((t - 0.88f) / 0.12f);
+            }
+            float angle = 2.0f * kPi * pathProgress;
+            float localX = item.animTarget.x * std::sin(angle);
+            float localZ = item.animTarget.z * (1.0f - std::cos(angle));
+            float arenaAngle = glm::radians(obj.baseTransform.rotationDeg.y);
+            // Position offsets are in world space, so turn the path with the arena.
+            obj.interactionOffset.position.x = localX * std::cos(arenaAngle) + localZ * std::sin(arenaAngle);
+            obj.interactionOffset.position.z = -localX * std::sin(arenaAngle) + localZ * std::cos(arenaAngle);
+            obj.interactionOffset.rotationDeg.y = heading;
+        } else {
+            obj.interactionOffset.position = item.animTarget * movement;
+        }
         break;
+    }
     case AnimationType::Rotate: {
         // Full 360-degree spins ease monotonically 0 -> 360 (landing cleanly back at start);
         // partial rotations (e.g., hinged doors/lids) use the 3-phase open -> hold -> close curve.
         const float rotCurve = isFullRevolutionRotation(item) ? smoothstep01(t) : envelope;
         obj.interactionOffset.rotationDeg = item.animTarget * rotCurve;
+        if (obj.id == "s1_ferris_wheel") {
+            float angle = glm::radians(obj.interactionOffset.rotationDeg.z);
+            for (unsigned int i = 0; i < scene.objects.size(); i++) {
+                SceneObject& cabin = scene.objects[i];
+                if (cabin.id.find("s1_ferris_cabin_") != 0) continue;
+                glm::vec3 start = cabin.baseTransform.position - obj.baseTransform.position;
+                glm::vec3 rotated = start;
+                rotated.x = start.x * std::cos(angle) - start.y * std::sin(angle);
+                rotated.y = start.x * std::sin(angle) + start.y * std::cos(angle);
+                // Move the suspension point around the wheel without tilting the cabin.
+                cabin.interactionOffset.position = rotated - start;
+            }
+        }
         break;
     }
     case AnimationType::Scale: {
@@ -209,6 +257,24 @@ void InteractionSystem::update(float dt, Scene& scene, Camera& camera)
             : 0.0f;
         const float scaleWeight = std::clamp(envelope + holdShimmer, 0.0f, 1.05f);
         obj.interactionOffset.scale = glm::mix(glm::vec3(1.0f), item.animTarget, scaleWeight);
+        if (obj.id == "s1_ticket_shutter") {
+            // Retract toward the top edge without the generic scale shimmer.
+            obj.interactionOffset.scale = glm::mix(glm::vec3(1.0f), item.animTarget, envelope);
+        }
+        if (obj.id == "s1_cotton_candy_floss") {
+            // Clear the old serving, grow a fresh puff, then display the finished candy.
+            float shrinkAmount = 0.0f;
+            if (t < 0.15f) {
+                shrinkAmount = smoothstep01(t / 0.15f);
+            } else if (t < 0.80f) {
+                shrinkAmount = 1.0f - smoothstep01((t - 0.15f) / 0.65f);
+            }
+            obj.interactionOffset.scale = glm::mix(glm::vec3(1.0f), item.animTarget, shrinkAmount);
+            int headIndex = scene.findObjectIndex("s1_cotton_candy_head");
+            if (headIndex >= 0) {
+                scene.objects[headIndex].interactionOffset.rotationDeg.y = 1440.0f * smoothstep01(t);
+            }
+        }
         break;
     }
     case AnimationType::ColorTint: {
@@ -231,7 +297,19 @@ void InteractionSystem::cancelActiveInteraction(Scene& scene, Camera& camera)
     if (m_activeInteractableIdx >= 0 && m_activeInteractableIdx < static_cast<int>(scene.interactables.size())) {
         const int objIdx = scene.interactables[static_cast<size_t>(m_activeInteractableIdx)].objectIndex;
         if (objIdx >= 0 && objIdx < static_cast<int>(scene.objects.size())) {
-            resetObjectInteractionState(scene.objects[static_cast<size_t>(objIdx)]);
+            SceneObject& obj = scene.objects[static_cast<size_t>(objIdx)];
+            resetObjectInteractionState(obj);
+            // Linked moving parts must also reset when the ride ends or Tab cancels it.
+            if (obj.id == "s1_ferris_wheel") {
+                for (unsigned int i = 0; i < scene.objects.size(); i++) {
+                    if (scene.objects[i].id.find("s1_ferris_cabin_") == 0) {
+                        resetObjectInteractionState(scene.objects[i]);
+                    }
+                }
+            } else if (obj.id == "s1_cotton_candy_floss") {
+                int headIndex = scene.findObjectIndex("s1_cotton_candy_head");
+                if (headIndex >= 0) resetObjectInteractionState(scene.objects[headIndex]);
+            }
         }
     }
     m_activeInteractableIdx = -1;

@@ -1,0 +1,83 @@
+{
+  "source": "cotton_candy_stall.obj",
+  "source_sha256": "3b53a6aa92439fda5add129edfdcd9e639bdf9575f1ee5dbf5ad2a07ace50141",
+  "note": "Parts retain the current approved palette, UVs and normals. Rotate the head about local Y; scale the candy about its stick tip. Positions use the assembled model coordinate system.",
+  "parts": [
+    {
+      "id": "body",
+      "model": "body.obj",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangle_count": 94564,
+      "source_nodes": "remaining nodes",
+      "bounds_local": {
+        "min": [
+          -1.23100434,
+          0.0,
+          -3.01169351
+        ],
+        "max": [
+          1.23100434,
+          5.80311215,
+          3.01169351
+        ]
+      }
+    },
+    {
+      "id": "candy",
+      "model": "candy.obj",
+      "position": [
+        0.702446725,
+        3.699,
+        -0.324456335
+      ],
+      "triangle_count": 8767,
+      "source_nodes": [
+        "Object_90",
+        "Object_91"
+      ],
+      "bounds_local": {
+        "min": [
+          -0.4531350350000001,
+          -0.15646172999999974,
+          -0.450201805
+        ],
+        "max": [
+          0.45313503499999996,
+          0.9213994400000001,
+          0.45020180499999995
+        ]
+      }
+    },
+    {
+      "id": "head",
+      "model": "head.obj",
+      "position": [
+        -0.008930494999999997,
+        3.3738794050000003,
+        1.176956855
+      ],
+      "triangle_count": 4220,
+      "source_nodes": [
+        "Object_41",
+        "Object_43",
+        "Object_45"
+      ],
+      "bounds_local": {
+        "min": [
+          -0.181506815,
+          -0.20077340500000007,
+          -0.181506815
+        ],
+        "max": [
+          0.181506815,
+          0.20077340499999963,
+          0.18150681499999988
+        ]
+      }
+    }
+  ]
+}

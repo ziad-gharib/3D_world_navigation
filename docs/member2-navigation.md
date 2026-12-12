@@ -6,7 +6,7 @@ Implementation is in `src/Member2_NavigationUI/`: `Player`, `Camera`,
 `InputManager` and `UIManager` (headers and sources). `src/main.cpp` contains
 only the required integration: character loading, camera updates and scene
 reset, UI updates, and camera-controlled visibility in both rendering passes.
-No Member 1, 3, or 4 module, lighting shader, or shared contract was edited.
+The original navigation/UI implementation left other modules unchanged. The December 12 collision extension adds footprint functions to Scene1Builder and Scene2Builder; shared contracts and lighting shaders remain unchanged. See `docs/player-collisions.md`.
 The new player assets are in `assets/models/player/simple_visitor/`; the original
 hoodie-boy asset remains untouched.
 
@@ -77,7 +77,7 @@ remain visible. Navigation restores the full room. Scene objects are never mutat
 
 The third-person camera follows the player and stays within scene bounds and
 above the floor. Collision avoidance against individual props is not implemented.
-Player movement remains available in all five normal views.
+Player movement remains available in all five normal views. Player movement now collides with the solid models in both scenes, using simple boxes and X/Z sliding. The third-person camera itself still has no individual-prop avoidance.
 
 Member 4's `enterFocusMode` / `exitFocusMode` signatures remain unchanged. Each
 focus request saves the previous mode and smoothly transitions to the supplied

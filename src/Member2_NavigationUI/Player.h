@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Shared/Types.h"
+#include "Member2_NavigationUI/Collision.h"
 
 #include <memory>
 #include <array>
@@ -17,8 +18,9 @@ public:
     bool loadCharacter();
     void resetToSpawn(const glm::vec3& spawnPos, float yawDeg);
 
-    // Returns true on the frame edge when movement hits a scene boundary.
-    bool update(const InputManager& input, float dt, const SceneBounds& bounds, bool movementLocked);
+    // Returns true when movement first hits a boundary or solid obstacle.
+    bool update(const InputManager& input, float dt, const SceneBounds& bounds, bool movementLocked,
+        const std::vector<CollisionBox>& obstacles = {});
     void render(const Shader& shader, bool isFirstPerson) const;
 
     glm::vec3 getPosition() const { return m_position; }
@@ -32,6 +34,8 @@ private:
     enum BodyPart { Torso, Head, UpperArm, Forearm, Thigh, Shin, Shoe, PartCount };
 
     void updateWalk(const glm::vec3& displacement, float dt);
+    bool moveWithCollisions(glm::vec3 displacement, const SceneBounds& bounds,
+        const std::vector<CollisionBox>& obstacles);
     void renderCharacter(const Shader& shader) const;
     void drawPart(const Shader& shader, BodyPart part, const glm::mat4& transform) const;
     static glm::mat4 legTransform(const glm::mat4& root, const glm::vec3& start, const glm::vec3& end);

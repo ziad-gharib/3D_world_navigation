@@ -31,6 +31,8 @@ set(SOURCES
     src/Member2_NavigationUI/InputManager.cpp
     src/Member2_NavigationUI/Player.h
     src/Member2_NavigationUI/Player.cpp
+    src/Member2_NavigationUI/Collision.h
+    src/Member2_NavigationUI/Collision.cpp
     src/Member2_NavigationUI/Camera.h
     src/Member2_NavigationUI/Camera.cpp
     src/Member2_NavigationUI/UIManager.h

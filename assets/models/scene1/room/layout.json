@@ -269,7 +269,7 @@
     }
   ],
   "reference": "docs/references/family-center-approved.png",
-  "adaptation": "Approved family entertainment center: imported attractions retained with larger hall, higher ceiling, public architectural details and matching arcade entrance.",
+  "adaptation": "Approved family entertainment center with a larger hall, higher ceiling and public architectural details. Door and banner removed December 12; Tab switches scenes anywhere.",
   "route_xz": [
     [
       0,
@@ -302,7 +302,7 @@
     "all_imported_mesh_textures_present": true,
     "opengl_errors": 0
   },
-  "scope": "Family hall rest-pose layout and runtime part grouping. All eight amusement assemblies retain their triangles; seven interactions are retained with moved focus cameras. Collision response, external-camera wall avoidance and automatic door transition remain team integration work.",
+  "scope": "Family hall rest-pose layout and runtime part grouping. Eight amusement assemblies, seven interactions and player collisions are implemented. Scene switching uses Tab; no doorway or automatic portal is required.",
   "preview_note": "The cutaway verification view omits wall/panel/column shells and ceiling only for inspection. The game retains the full hall.",
   "runtime_assembly_note": "objects records describe the complete ride assemblies at rest. The Ferris wheel runtime object now uses the axle pivot; use the group anchor and parts metadata when assembling its components.",
   "runtime_assemblies": {

@@ -16,7 +16,7 @@ Ks 0.5 0.5 0.5
 Ke 1.4 0.911968 0.355813
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_tire_x
 Ka 1 1 1
@@ -25,7 +25,7 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_wheel_red_x
 Ka 1 1 1
@@ -34,7 +34,7 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_wheel_yellow_x
 Ka 1 1 1
@@ -43,7 +43,7 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_hub_gold_x
 Ka 1 1 1
@@ -52,7 +52,7 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_tire_x.001
 Ka 1 1 1
@@ -61,7 +61,7 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_wheel_red_x.001
 Ka 1 1 1
@@ -70,7 +70,7 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_wheel_yellow_x.001
 Ka 1 1 1
@@ -79,7 +79,7 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png
 
 newmtl popcorn-machine_hub_gold_x.001
 Ka 1 1 1
@@ -88,4 +88,4 @@ Ks 0.5 0.5 0.5
 Ke 0.0 0.0 0.0
 d 1.0
 illum 2
-map_Kd ../../../../textures/scene1/reference/popcorn_material_palette.png
+map_Kd ../../../../textures/surfaces/surface_03ad944458c5.png

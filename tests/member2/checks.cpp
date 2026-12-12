@@ -6,6 +6,7 @@
 #define private public
 #include "Member2_NavigationUI/InputManager.h"
 #include "Member2_NavigationUI/Player.h"
+#include "Member1_Core/Model.h"
 #undef private
 #include "Member2_NavigationUI/Camera.h"
 #include "Member2_NavigationUI/UIManager.h"
@@ -40,6 +41,67 @@ void capture(const std::string& name, int width, int height) {
     std::ofstream out("build/member2-review/"+name+".ppm",std::ios::binary);
     out << "P6\n" << width << " " << height << "\n255\n";
     for (int y=height-1;y>=0;--y) out.write(reinterpret_cast<char*>(pixels.data()+y*width*3),width*3);
+}
+void checkInteractionFraming(Scene& scene, Player& player) {
+    const char* ids[] = {"s1_ferris_wheel", "s1_sky_drop_seat", "s1_flying_swings_rotor",
+        "s1_bumper_car", "s1_popcorn_lid", "s1_cotton_candy_floss", "s1_ticket_shutter"};
+    const char* prefixes[] = {"s1_ferris_", "s1_sky_drop", "s1_flying_swings",
+        "s1_bumper_car", "s1_popcorn_", "s1_cotton_candy", "s1_ticket_"};
+    const glm::vec3 approaches[] = {{-7,0,-4.9f},{-.84f,0,-5.8f},{5.85f,0,-4.55f},
+        {2.13f,0,2.26f},{-7.6f,0,3.1f},{-7.6f,0,7.2f},{4.1f,0,6}};
+    for(unsigned int index=0;index<scene.interactables.size();index++) {
+        const auto& item=scene.interactables[index];
+        const auto& object=scene.objects[item.objectIndex];
+        std::string prefix=object.id;
+        glm::vec3 target=object.baseTransform.position+item.targetOffset;
+        glm::vec3 approach=target+glm::vec3(0,0,2.2f); approach.y=0;
+        bool hall=false;
+        for(int i=0;i<7;i++) if(object.id==ids[i]) {prefix=prefixes[i];approach=approaches[i];hall=true;}
+        if(object.id=="s2_claw_machine") approach={-2.5f,0,.33f};
+        if(object.id=="s2_king_julien") approach={2.2f,0,-.4f};
+        float yaw=glm::degrees(std::atan2(target.z-approach.z,target.x-approach.x));
+        player.resetToSpawn(approach,yaw);
+        Camera camera; camera.update(0,player,scene.bounds,1280.0f/720);
+        InteractionSystem system;
+        require(system.tryInteract(scene,player,camera),"framing check triggers actual interaction");
+        float phases[]={.20f,.60f,.85f}; float previous=0;
+        for(int phase=0;phase<3;phase++) {
+            system.update((phases[phase]-previous)*item.duration,scene,camera); previous=phases[phase];
+            camera.update(1,player,scene.bounds,1280.0f/720);
+            HorrorState normal;
+            glm::mat4 vp=camera.getProjectionMatrix(1280.0f/720)*camera.getViewMatrix(player,scene.bounds,normal);
+            for(unsigned int i=0;i<scene.objects.size();i++) {
+                const auto& part=scene.objects[i];
+                if(part.id.find(prefix)!=0 || !part.model)continue;
+                glm::mat4 matrix=vp*part.getFinalModelMatrix();
+                for(unsigned int mesh=0;mesh<part.model->m_meshes.size();mesh++) {
+                    const auto& vertices=part.model->m_meshes[mesh].m_vertices;
+                    for(unsigned int vertex=0;vertex<vertices.size();vertex++) {
+                        glm::vec4 p=matrix*glm::vec4(vertices[vertex].position,1); p/=p.w;
+                        if(std::abs(p.x)>=1 || std::abs(p.y)>=1) {
+                            throw std::runtime_error("Focus clips "+part.id+" at phase "+std::to_string(phases[phase]));
+                        }
+                    }
+                }
+            }
+            require(true,"animated assembly stays inside focus view");
+            if(hall) {
+                glm::vec4 eye=vp*glm::vec4(player.getEyePosition(),1); eye/=eye.w;
+                if(std::abs(eye.x)>=1 || std::abs(eye.y)>=1) throw std::runtime_error("Spectator is outside focus view for "+object.id);
+                require(true,"watching visitor remains in focus frame");
+            }
+        }
+        system.cancelActiveInteraction(scene,camera);
+    }
+    if(scene.findObjectIndex("s1_popcorn_lid")>=0) {
+        player.resetToSpawn({-6.2f,0,2.43f},-136);
+        Camera camera; camera.update(0,player,scene.bounds,1280.0f/720);
+        InteractionSystem system;
+        require(system.tryInteract(scene,player,camera),"popcorn obscuring approach triggers");
+        camera.update(1,player,scene.bounds,1280.0f/720); HorrorState normal;
+        require(camera.getPosition(player,scene.bounds,normal).x < -7.6f,"popcorn uses opposite side when visitor hides kettle");
+        system.cancelActiveInteraction(scene,camera);
+    }
 }
 void runChecks() {
     std::filesystem::create_directories("build/member2-review");
@@ -99,11 +161,16 @@ void runChecks() {
                 require(std::abs(q.x)<1 && std::abs(q.y)<1 && std::abs(q.z)<1,"overview frames whole room at every aspect ratio");
             }
             require(!camera.shouldRenderObject("s1_ceiling"),"overview removes opaque ceiling");
+            require(!camera.shouldRenderObject("s1_hall_walls"),"overview removes current hall walls");
+            require(!camera.shouldRenderObject("s1_hall_wall_panels"),"overview removes hall wall panels");
+            require(!camera.shouldRenderObject("s1_hall_columns_beams"),"overview removes overhead beams");
+            require(!camera.shouldRenderObject("s1_hall_ceiling_lights"),"overview removes current ceiling lights");
             require(camera.shouldRenderObject("s1_ferris_wheel"),"overview retains rides");
         }
     }
     camera.setViewMode(CameraMode::FirstPerson); settle(camera,player,bounds);
     require(camera.shouldRenderObject("s1_ceiling"),"navigation restores room shell");
+    require(camera.shouldRenderObject("s1_hall_walls"),"navigation restores current hall walls");
     horror.cameraShakeOffset={0.1f,0.2f,-0.1f};
     require(near(camera.getPosition(player,bounds,horror),player.getEyePosition()+horror.cameraShakeOffset),"M3 shake is applied without accumulation");
     horror={};
@@ -137,6 +204,7 @@ void runChecks() {
     LightManager lights;
     for(int sceneIndex=0;sceneIndex<2;++sceneIndex) {
         Scene& scene=scenes[sceneIndex];
+        checkInteractionFraming(scene,player);
         player.resetToSpawn(scene.playerSpawn,scene.playerYawDeg);
         for(auto mode:modes) {
             camera.setViewMode(mode); settle(camera,player,scene.bounds);
@@ -159,7 +227,7 @@ void runChecks() {
         }
         // Real Member 4 interaction: all previous camera modes survive cancellation.
         for(auto mode:modes) {
-            player.resetToSpawn(sceneIndex==0?glm::vec3(-0.84f,0,-4):glm::vec3(0,0,-2.5f),-90);
+            player.resetToSpawn(sceneIndex==0?glm::vec3(-0.84f,0,-5.8f):glm::vec3(0,0,-2.5f),-90);
             camera.setViewMode(mode); settle(camera,player,scene.bounds);
             InteractionSystem interactions;
             require(interactions.tryInteract(scene,player,camera),"real scene interaction triggers");
@@ -168,7 +236,7 @@ void runChecks() {
             require(camera.getMode()==mode,"Member 4 cancellation restores previous view");
         }
         for(int fps : {30,60,144}) {
-            player.resetToSpawn(sceneIndex==0?glm::vec3(-0.84f,0,-4):glm::vec3(0,0,-2.5f),-90);
+            player.resetToSpawn(sceneIndex==0?glm::vec3(-0.84f,0,-5.8f):glm::vec3(0,0,-2.5f),-90);
             camera.setViewMode(CameraMode::FirstPerson); settle(camera,player,scene.bounds);
             InteractionSystem interactions;
             require(interactions.tryInteract(scene,player,camera),"completion test starts real interaction");

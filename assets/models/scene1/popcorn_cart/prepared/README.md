@@ -54,3 +54,7 @@ Member 3 retains ownership of lighting shaders. The future glass implementation 
 ## Source
 
 [Grab3D Popcorn Machine](https://grab3d.com/models/props/popcorn-machine/), **CC0 1.0 Universal**, with the original license copied to `LICENSE.txt`. Original OBJ, MTL, FBX and images remain unchanged. The original material and PBR maps remain available in the parent folder.
+
+## December 12 surface finish
+
+The runtime parts now use detailed surface images and projected UVs for formerly flat palette material sections. Existing artwork and colors are retained; positions, normals, topology, pivots and source files are unchanged. Earlier assembly-render comparisons describe the original preparation before this finish pass. Preparation and verification are in `docs/surface-materials.md`.

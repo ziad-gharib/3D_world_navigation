@@ -49,7 +49,7 @@ Seven Scene 1 interactions are now implemented: Ferris wheel, sky drop, flying s
 - Popcorn source: [Grab3D Popcorn Machine](https://grab3d.com/models/props/popcorn-machine/), CC0 ([Popcorn preparation guide](assets/models/scene1/popcorn_cart/prepared/README.md)).
 - Entrance source: [Grab3D Theme Park Entrance](https://grab3d.com/models/buildings/theme-park-entrance/), CC0 ([Entrance preparation guide](assets/models/scene1/park_entrance/prepared/README.md)).
 - Cotton-candy source: [Cotton Candy Stall](https://sketchfab.com/3d-models/cotton-candy-stall-b2b8525e3fec4dbe91d7f74e259e85c6), hdyeah ([prepared cotton-candy guide](assets/models/scene1/cottoncandy_cart/prepared/README.md)).
-- Room environment: 24-by-24 family hall with an 8-unit ceiling, cream tiles/plaster, green wall panels, columns, beams, nine lights and ARCADE sign. The imported door/windows and existing fence design are retained. Current environment: [Family hall guide](assets/models/scene1/family_hall/README.md). Placement: [layout.json](assets/models/scene1/room/layout.json).
+- Room environment: 24-by-24 family hall with an 8-unit ceiling, cream tiles/plaster, green wall panels, columns, beams, nine lights. The imported windows and existing fence design are retained. The door and ARCADE banner were removed December 12; Tab switches scenes from anywhere. Current environment: [Family hall guide](assets/models/scene1/family_hall/README.md). Placement: [layout.json](assets/models/scene1/room/layout.json).
 - Part files are components of their respective ride and do not count as additional unique scene models. **Zero overlap verified with Scene 2 below.**
 
 ---

@@ -39,3 +39,7 @@ The current shader displays bulb color with ordinary diffuse lighting. Original 
 ## Source
 
 [Grab3D Theme Park Entrance](https://grab3d.com/models/buildings/theme-park-entrance/), **CC0 1.0 Universal**, with the original license copied to `LICENSE.txt`. Original OBJ, MTL and images remain unchanged.
+
+## December 12 surface finish
+
+The runtime parts now use detailed surface images and projected UVs for formerly flat palette material sections. Existing artwork and colors are retained; positions, normals, topology, pivots and source files are unchanged. Earlier assembly-render comparisons describe the original preparation before this finish pass. Preparation and verification are in `docs/surface-materials.md`.

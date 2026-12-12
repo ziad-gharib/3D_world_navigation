@@ -54,3 +54,7 @@ At rest, the reassembled runtime parts match the assembled OBJ with a maximum su
 [Cotton Candy Stall](https://sketchfab.com/3d-models/cotton-candy-stall-b2b8525e3fec4dbe91d7f74e259e85c6) by **hdyeah**, listed under **Sketchfab Free Standard**. The original source license continues to apply to these prepared files.
 
 Geometry candidates were generated with [gltfpack 1.3](https://github.com/zeux/meshoptimizer/releases/tag/v1.3), using a 0.20 triangle-ratio target, 0.001 error limit, attribute-aware and permissive simplification, retained names/materials, and no quantization. Only the selected dense components were taken from that candidate. Python, NumPy and Pillow handled extraction, palette conversion, selective assembly and OBJ/GLB export; Blender was not required.
+
+## December 12 surface finish
+
+The runtime parts now use detailed surface images and projected UVs for formerly flat palette material sections. Existing artwork and colors are retained; positions, normals, topology, pivots and source files are unchanged. Earlier assembly-render comparisons describe the original preparation before this finish pass. Preparation and verification are in `docs/surface-materials.md`.

@@ -14,7 +14,7 @@ The existing interaction system requires an eye-to-seat distance of at most **3.
 - The tower retains the existing position `(-0.65, 0, -8.0)` and uniform scale `0.16`.
 - The seat is assembled using the offset recorded in the prepared `parts.json`, multiplied by the ride's scale. Its initial world position is approximately `(-0.84409, 0.46673, -8.28120)`.
 - An `Interactable` references the seat object. It selects translation, a three-unit upward movement and a six-second duration, and sets the prompt label to `Ride the Sky Drop`.
-- The existing camera switches to `(2.3, 2.5, -1.3)` and looks at `(-0.65, 2.1, -8.0)`. This spectator view includes the player watching in the foreground and the whole ride while the seat travels.
+- The existing camera switches to `(2.3, 2.9, -2.7)` and looks at `(-0.65, 2.3, -8.0)`. This spectator view includes the player watching in the foreground and the whole ride while the seat travels.
 - Only the translation case for the exact object ID `s1_sky_drop_seat` gets the sky-drop timing below. All other objects retain their previous animation timing.
 
 | Time | Seat motion |

@@ -103,6 +103,89 @@ void checkInteractionFraming(Scene& scene, Player& player) {
         system.cancelActiveInteraction(scene,camera);
     }
 }
+void checkScene2CloseViews(Scene& scene, Player& player, Shader& shader) {
+    std::vector<CollisionBox> boxes = Collision::getWorldBoxes(
+        Scene2Builder::buildCollisionBoxes(scene), scene.objects);
+    int tested = 0;
+    for (unsigned int index = 0; index < scene.interactables.size(); index++) {
+        const Interactable& item = scene.interactables[index];
+        const SceneObject& object = scene.objects[item.objectIndex];
+        glm::vec3 target = object.baseTransform.position + item.targetOffset;
+        int approaches = 0;
+        for (int direction = 0; direction < 8; direction++) {
+            float angle = glm::radians(direction * 45.0f);
+            glm::vec3 position;
+            bool found = false;
+            for (float distance = 0.5f; distance < 3.0f; distance += 0.05f) {
+                position = target + glm::vec3(std::cos(angle), 0, std::sin(angle)) * distance;
+                position.y = 0;
+                if (!Collision::isBlocked(position, 0.45f, boxes)) { found = true; break; }
+            }
+            if (!found) continue;
+            float yaw = glm::degrees(std::atan2(target.z-position.z, target.x-position.x));
+            player.resetToSpawn(position, yaw);
+            Camera camera;
+            camera.setViewMode(CameraMode::FirstPerson);
+            settle(camera, player, scene.bounds);
+            InteractionSystem system;
+            require(system.tryInteract(scene, player, camera), "close Scene 2 approach triggers");
+            require(system.getActiveInteractableIndex() == index, "close test selects intended object");
+            float previous = 0;
+            float phases[] = {0.2f, 0.6f, 0.85f};
+            for (int phase = 0; phase < 3; phase++) {
+                system.update((phases[phase]-previous)*item.duration, scene, camera);
+                previous = phases[phase];
+                settle(camera, player, scene.bounds);
+                HorrorState normal;
+                glm::mat4 view = camera.getViewMatrix(player, scene.bounds, normal);
+                glm::mat4 projection = camera.getProjectionMatrix(16.0f/9.0f);
+                for (float height : {0.05f, 1.82f}) {
+                    glm::vec4 point = projection * view * glm::vec4(position+glm::vec3(0,height,0),1);
+                    point /= point.w;
+                    require(std::abs(point.x)<0.98f && std::abs(point.y)<0.98f, "whole spectator fits close Scene 2 view");
+                }
+                glViewport(0,0,1280,720); glEnable(GL_DEPTH_TEST);
+                shader.use(); shader.setMat4("uView",view); shader.setMat4("uProjection",projection);
+                shader.setVec3("uViewPos",camera.getPosition(player,scene.bounds,normal));
+                LightManager lights; lights.applyToShader(shader,scene,normal);
+                GLuint samples[2]; glGenQueries(2,samples);
+                GLuint count[2] = {};
+                for (int withPlayer = 0; withPlayer < 2; withPlayer++) {
+                    glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+                    if (withPlayer) player.render(shader,false);
+                    shader.setMat4("uModel",object.getFinalModelMatrix());
+                    shader.setVec3("uColorTint",object.colorTint);
+                    glBeginQuery(GL_SAMPLES_PASSED,samples[withPlayer]);
+                    object.model->draw(shader);
+                    glEndQuery(GL_SAMPLES_PASSED);
+                    glGetQueryObjectuiv(samples[withPlayer],GL_QUERY_RESULT,&count[withPlayer]);
+                }
+                glDeleteQueries(2,samples);
+                if (count[0]<50 || count[1]<count[0]*0.90f) {
+                    throw std::runtime_error("Visitor obscures "+object.id+" approach "+std::to_string(direction)+
+                        " visible ratio "+std::to_string(float(count[1])/std::max(1u,count[0])));
+                }
+                require(true,"visitor hides less than ten percent of animated model");
+                if (direction == 2 && phase == 1) {
+                    glClearColor(.11f,.14f,.18f,1); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+                    for (const SceneObject& part : scene.objects) if (part.model) {
+                        shader.setMat4("uModel",part.getFinalModelMatrix()); shader.setVec3("uColorTint",part.colorTint);
+                        part.model->draw(shader);
+                    }
+                    player.render(shader,false);
+                    capture(object.id+"-close",1280,720);
+                }
+            }
+            require(near(position,player.getPosition()) && player.getYawDeg()==yaw, "spectator camera never moves or turns player");
+            system.cancelActiveInteraction(scene,camera); settle(camera,player,scene.bounds);
+            require(camera.isFirstPerson(),"close view cancellation restores navigation");
+            approaches++; tested++;
+        }
+        require(approaches>=4,"close views cover multiple sides of every Scene 2 interaction");
+    }
+    require(glGetError()==GL_NO_ERROR,"Scene 2 close-view rendering has no OpenGL errors");
+    std::cout << "Scene 2 close approaches checked: " << tested << '\n';
+}
 void runChecks() {
     std::filesystem::create_directories("build/member2-review");
     const SceneBounds bounds{-8,8,-8,8};
@@ -205,6 +288,7 @@ void runChecks() {
     for(int sceneIndex=0;sceneIndex<2;++sceneIndex) {
         Scene& scene=scenes[sceneIndex];
         checkInteractionFraming(scene,player);
+        if (sceneIndex == 1) checkScene2CloseViews(scene,player,shader);
         player.resetToSpawn(scene.playerSpawn,scene.playerYawDeg);
         for(auto mode:modes) {
             camera.setViewMode(mode); settle(camera,player,scene.bounds);

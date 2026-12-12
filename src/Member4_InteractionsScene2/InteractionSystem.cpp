@@ -1,6 +1,7 @@
 #include "Member4_InteractionsScene2/InteractionSystem.h"
 #include "Member2_NavigationUI/Camera.h"
 #include "Member2_NavigationUI/Player.h"
+#include "Member4_InteractionsScene2/Scene2Builder.h"
 #include "Shared/Scene.h"
 
 #include <algorithm>
@@ -15,6 +16,57 @@ constexpr float kMinDistanceEpsilon = 0.001f;
 constexpr float kTieBreakDistanceWindow = 0.25f;
 constexpr float kVerticalConeToleranceDeg = 15.0f;
 constexpr float kMaxVerticalConeDeg = 80.0f;
+
+bool scene2ViewIsClear(const glm::vec3& position, const glm::vec3& target,
+    const std::vector<CollisionBox>& originalBoxes, const std::vector<CollisionBox>& boxes,
+    int ignoredObject)
+{
+    for (int step = 0; step < 20; step++) {
+        glm::vec3 point = position + (target - position) * (step / 20.0f);
+        for (unsigned int i = 0; i < boxes.size(); i++) {
+            if (originalBoxes[i].objectIndex == ignoredObject) continue;
+            const CollisionBox& box = boxes[i];
+            if (point.x >= box.minimum.x && point.x <= box.maximum.x &&
+                point.y >= box.minimum.y && point.y <= box.maximum.y &&
+                point.z >= box.minimum.z && point.z <= box.maximum.z) return false;
+        }
+    }
+    return true;
+}
+
+glm::vec3 scene2FocusPosition(const Scene& scene, const Interactable& item, const Player& player)
+{
+    glm::vec3 toPlayer = player.getPosition() - item.focusCamTarget;
+    toPlayer.y = 0.0f;
+    float playerDistance = glm::length(toPlayer);
+    if (playerDistance < 0.001f) toPlayer = -player.getFlatForwardVector();
+    else toPlayer = glm::normalize(toPlayer);
+    glm::vec3 side(-toPlayer.z, 0.0f, toPlayer.x);
+    glm::vec3 offset = item.focusCamPos - item.focusCamTarget;
+    offset.y = 0.0f;
+    float distance = std::max(glm::length(offset), playerDistance * 1.5f + 1.5f);
+    std::vector<CollisionBox> originalBoxes = Scene2Builder::buildCollisionBoxes(scene);
+    std::vector<CollisionBox> boxes = Collision::getWorldBoxes(originalBoxes, scene.objects);
+    glm::vec3 bestPosition = item.focusCamPos;
+    float bestScore = std::numeric_limits<float>::max();
+    // Try the two spectator sides, with a higher shot available if furniture blocks one.
+    for (int height = 0; height < 2; height++) {
+        for (int sign = -1; sign <= 1; sign += 2) {
+            glm::vec3 position = item.focusCamTarget + side * distance * static_cast<float>(sign);
+            position += toPlayer * distance * 0.4f;
+            position.y = item.focusCamPos.y + height;
+            bool objectVisible = scene2ViewIsClear(position, item.focusCamTarget, originalBoxes, boxes, item.objectIndex);
+            bool playerVisible = scene2ViewIsClear(position, player.getEyePosition(), originalBoxes, boxes, -1);
+            float score = glm::distance(position, item.focusCamPos) + height * 2.0f;
+            if (!objectVisible || !playerVisible) score += 100.0f;
+            if (score < bestScore) {
+                bestScore = score;
+                bestPosition = position;
+            }
+        }
+    }
+    return bestPosition;
+}
 } // namespace
 
 float InteractionSystem::smoothstep01(float u)
@@ -166,6 +218,10 @@ bool InteractionSystem::tryInteract(Scene& scene, const Player& player, Camera& 
         if (forwardDistance > 0.0f && sideDistance < 0.9f) {
             focusPosition.x = 2.0f * item.focusCamTarget.x - focusPosition.x;
         }
+    }
+    else if (scene.objects[item.objectIndex].id.find("s2_") == 0) {
+        // Scene 2 shows the visitor beside the object during its animation.
+        focusPosition = scene2FocusPosition(scene, item, player);
     }
     camera.enterFocusMode(focusPosition, item.focusCamTarget);
 

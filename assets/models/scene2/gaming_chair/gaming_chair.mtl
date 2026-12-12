@@ -6,7 +6,7 @@ map_Kd tex_0.jpg
 
 newmtl mat_1
 Kd 0.3333 0.3333 0.3333
-map_Kd mat_1_diffuse.png
+map_Kd ../../../textures/surfaces/surface_e163d8d868ce.png
 
 newmtl mat_2
 Kd 1.0000 1.0000 1.0000

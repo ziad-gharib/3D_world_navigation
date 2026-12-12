@@ -153,7 +153,21 @@ bool InteractionSystem::tryInteract(Scene& scene, const Player& player, Camera& 
     m_activeInteractableIdx = targetIdx;
     m_elapsed = 0.0f;
     m_lastProgress = 0.0f;
-    camera.enterFocusMode(item.focusCamPos, item.focusCamTarget);
+    glm::vec3 focusPosition = item.focusCamPos;
+    if (scene.objects[item.objectIndex].id == "s1_popcorn_lid") {
+        // Use the opposite showcase side if the visitor would hide the kettle.
+        glm::vec3 toCamera = focusPosition - item.focusCamTarget;
+        glm::vec3 toPlayer = player.getPosition() - item.focusCamTarget;
+        toCamera.y = 0.0f;
+        toPlayer.y = 0.0f;
+        glm::vec3 direction = glm::normalize(toCamera);
+        float forwardDistance = glm::dot(toPlayer, direction);
+        float sideDistance = glm::length(toPlayer - direction * forwardDistance);
+        if (forwardDistance > 0.0f && sideDistance < 0.9f) {
+            focusPosition.x = 2.0f * item.focusCamTarget.x - focusPosition.x;
+        }
+    }
+    camera.enterFocusMode(focusPosition, item.focusCamTarget);
 
     if (item.objectIndex >= 0 && item.objectIndex < static_cast<int>(scene.objects.size())) {
         const SceneObject& obj = scene.objects[static_cast<size_t>(item.objectIndex)];

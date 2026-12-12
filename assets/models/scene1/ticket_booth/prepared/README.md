@@ -16,3 +16,7 @@ These files use centimetres to match the prepared booth. Apply the same 0.01 par
 The whole assembly has 3,399 triangles: the original booth's 3,123 plus 276 added triangles. It remains one unique ticket-booth object. The new shutter is project-authored geometry, not another downloaded model. See [Scene 1 interactions](../../../../../docs/scene1-interactions.md) for controls, timings, cameras and verification.
 
 The original booth is assetfactory's [Amusement Park ticket booth](https://sketchfab.com/3d-models/amusement-park-ticket-booth-63b99ec95d204ee9b13cfc0d4355de1f); its source license continues to apply to the imported model.
+
+## December 12 surface finish
+
+The runtime parts now use detailed surface images and projected UVs for formerly flat palette material sections. Existing artwork and colors are retained; positions, normals, topology, pivots and source files are unchanged. Earlier assembly-render comparisons describe the original preparation before this finish pass. Preparation and verification are in `docs/surface-materials.md`.

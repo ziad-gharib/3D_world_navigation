@@ -6,16 +6,16 @@
   ],
   "models": {
     "walls": {
-      "boxes": 12,
-      "triangles": 144
+      "boxes": 10,
+      "triangles": 120
     },
     "ceiling": {
       "boxes": 1,
       "triangles": 12
     },
     "wall_panels": {
-      "boxes": 19,
-      "triangles": 228
+      "boxes": 15,
+      "triangles": 180
     },
     "columns_beams": {
       "boxes": 41,
@@ -28,10 +28,6 @@
     "floor_borders": {
       "boxes": 2,
       "triangles": 24
-    },
-    "arcade_entry": {
-      "boxes": 5,
-      "triangles": 62
     },
     "daylight": {
       "boxes": 0,

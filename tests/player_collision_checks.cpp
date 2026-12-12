@@ -170,7 +170,7 @@ void sceneChecks(Scene& scene, std::vector<CollisionBox> boxes, Player& player, 
         player.update(input,1,scene.bounds,false,world);
         check(player.getPosition().z>=9.049f,"Front fence is solid outside the gateway");
         held.fill(false);
-        check(!Collision::isBlocked({1.5f,0,-10.5f},.45f,world),"Arcade door approach remains clear");
+        check(!Collision::isBlocked({1.5f,0,-10.5f},.45f,world),"Back-wall walkway remains clear");
     }
     HorrorController horror;
     horror.toggle(scene);

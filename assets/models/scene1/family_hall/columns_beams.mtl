@@ -4,12 +4,12 @@ map_Kd ../../../textures/scene1/family_hall/ivory_plaster.png
 
 newmtl forest
 Kd 1 1 1
-map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+map_Kd ../../../textures/scene1/family_hall/forest_surface.png
 
 newmtl brass
 Kd 1 1 1
-map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+map_Kd ../../../textures/scene1/family_hall/brass_surface.png
 
 newmtl ivory
 Kd 1 1 1
-map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+map_Kd ../../../textures/scene1/family_hall/ivory_surface.png

@@ -1,11 +1,12 @@
 """Build the simple box geometry used by Scene 1's family entertainment hall.
 
 Run from the repository root after downloading the two credited diffuse images.
-The imported rides, windows and door are not changed by this script.
+The imported rides and windows are not changed by this script.
 """
 from pathlib import Path
 import json
-from PIL import Image, ImageDraw, ImageFont, ImageStat
+from PIL import Image, ImageDraw, ImageStat
+from surface_materials import make_surface
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / 'assets/models/scene1/family_hall'
@@ -42,16 +43,6 @@ for y in range(128):
     ImageDraw.Draw(sky).line((0, y, 31, y), fill=color)
 sky.save(TEXTURES / 'window_daylight.png')
 
-sign = Image.new('RGB', (1024, 256), colors['navy'])
-drawing = ImageDraw.Draw(sign)
-drawing.rectangle((8, 8, 1015, 247), outline=colors['brass'], width=12)
-font_path = Path('C:/Windows/Fonts/georgiab.ttf')
-font = ImageFont.truetype(str(font_path), 150)
-bounds = drawing.textbbox((0, 0), 'ARCADE', font=font)
-drawing.text(((1024-bounds[2]+bounds[0])/2, (256-bounds[3]+bounds[1])/2-bounds[1]),
-             'ARCADE', font=font, fill=(249, 231, 181))
-sign.save(TEXTURES / 'arcade_sign.png')
-
 faces = [((0,0,1), [(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)]),
          ((0,0,-1), [(1,-1,-1),(-1,-1,-1),(-1,1,-1),(1,1,-1)]),
          ((-1,0,0), [(-1,-1,-1),(-1,-1,1),(-1,1,1),(-1,1,-1)]),
@@ -59,11 +50,15 @@ faces = [((0,0,1), [(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)]),
          ((0,1,0), [(-1,1,1),(1,1,1),(1,1,-1),(-1,1,-1)]),
          ((0,-1,0), [(-1,-1,-1),(1,-1,-1),(1,-1,1),(-1,-1,1)])]
 materials = {}
-for index, name in enumerate(colors):
-    materials[name] = ('hall_palette.png', (index+.5)/6)
+for name in colors:
+    kind = 'metal'
+    if name == 'ivory' or name == 'forest':
+        kind = 'wood'
+    filename = name + '_surface.png'
+    make_surface(colors[name], kind).save(TEXTURES / filename)
+    materials[name] = (filename, None)
 materials['plaster'] = ('ivory_plaster.png', None)
 materials['panel'] = ('green_panel.png', None)
-materials['sign'] = ('arcade_sign.png', None)
 materials['daylight'] = ('window_daylight.png', None)
 manifest = {}
 
@@ -115,10 +110,8 @@ def write_model(name, boxes, quads=None):
     (FOLDER/(name+'.mtl')).write_text('\n'.join(mtl))
     manifest[name] = {'boxes': len(boxes), 'triangles': len(boxes)*12+(len(quads)*2 if quads else 0)}
 
-# Walls retain actual openings for the imported door and both imported windows.
-walls = [('plaster', (-5.8,4,-12), (12.6,8,.2)),
-         ('plaster', (7.3,4,-12), (9.6,8,.2)),
-         ('plaster', (1.5,6.0625,-12), (2,3.875,.2)),
+# The back wall is continuous; only the two side-window openings remain.
+walls = [('plaster', (0,4,-12), (24.2,8,.2)),
          ('plaster', (0,4,12), (24.2,8,.2))]
 for side in [-1,1]:
     walls.extend([('plaster',(side*12,4,6.115),(.2,8,11.97)),
@@ -134,11 +127,10 @@ for side in [-1,1]:
                    ('navy',(side*11.80,.12,0),(.12,.24,23.8)),
                    ('ivory',(side*11.80,1.64,0),(.12,.10,23.8)),
                    ('brass',(side*11.74,1.73,0),(.035,.025,23.8))])
-for x,width in [(-5.8,12.6),(7.3,9.6)]:
-    panels.extend([('panel',(x,.80,-11.86),(width,1.6,.08)),
-                   ('navy',(x,.12,-11.80),(width,.24,.12)),
-                   ('ivory',(x,1.64,-11.80),(width,.10,.12)),
-                   ('brass',(x,1.73,-11.74),(width,.025,.035))])
+panels.extend([('panel',(0,.80,-11.86),(23.8,1.6,.08)),
+               ('navy',(0,.12,-11.80),(23.8,.24,.12)),
+               ('ivory',(0,1.64,-11.80),(23.8,.10,.12)),
+               ('brass',(0,1.73,-11.74),(23.8,.025,.035))])
 panels.extend([('panel',(0,.80,11.86),(23.8,1.6,.08)),
                ('navy',(0,.12,11.80),(23.8,.24,.12)),
                ('ivory',(0,1.64,11.80),(23.8,.1,.12))])
@@ -173,12 +165,6 @@ trim = []
 for side in [-1,1]: trim.append(('brass',(side*11.55,.009,0),(.18,.012,23.3)))
 write_model('floor_borders', trim)
 
-sign_boxes = [('brass',(1.5,4.85,-11.79),(3.74,.91,.14)),
-              ('navy',(1.5,4.85,-11.70),(3.60,.79,.08)),
-              ('ivory',(.35,2.08,-11.77),(.18,4.16,.22)),
-              ('ivory',(2.65,2.08,-11.77),(.18,4.16,.22)),
-              ('brass',(1.5,4.2,-11.76),(2.50,.12,.25))]
-write_model('arcade_entry', sign_boxes, [('sign',[(-.24,4.49,-11.65),(3.24,4.49,-11.65),(3.24,5.21,-11.65),(-.24,5.21,-11.65)])])
 write_model('daylight', [], [('daylight',[(-.5,-.5,0),(.5,-.5,0),(.5,.5,0),(-.5,.5,0)])])
 
 # Retain the existing low fence's design, enlarged around the ride area.

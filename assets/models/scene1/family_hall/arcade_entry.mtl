@@ -1,14 +1,14 @@
 newmtl brass
 Kd 1 1 1
-map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+map_Kd ../../../textures/scene1/family_hall/brass_surface.png
 
 newmtl navy
 Kd 1 1 1
-map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+map_Kd ../../../textures/scene1/family_hall/navy_surface.png
 
 newmtl ivory
 Kd 1 1 1
-map_Kd ../../../textures/scene1/family_hall/hall_palette.png
+map_Kd ../../../textures/scene1/family_hall/ivory_surface.png
 
 newmtl sign
 Kd 1 1 1

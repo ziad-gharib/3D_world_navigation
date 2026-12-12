@@ -95,11 +95,12 @@ Scene build()
         true);
     {
         Interactable inter;
-        inter.targetOffset = {0.0f, 1.05f, 0.0f};
+        // The mesh is offset from its origin. Frame its full 0.85-unit lift.
+        inter.targetOffset = {0.0f, 1.05f, 1.13f};
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 42.0f;
-        inter.focusCamPos = {-1.8f, 1.55f, -0.8f};
-        inter.focusCamTarget = {-4.5f, 1.25f, -0.8f};
+        inter.focusCamPos = {-1.05f, 2.15f, 0.33f};
+        inter.focusCamTarget = {-4.5f, 1.55f, 0.33f};
         inter.animType = AnimationType::Translate;
         inter.animTarget = {0.0f, 0.85f, 0.0f}; // Paranormal hover/lift
         inter.duration = 3.0f;
@@ -131,7 +132,7 @@ Scene build()
         inter.targetOffset = {0.0f, 0.42f, 0.0f};
         inter.maxDistance = 3.5f;
         inter.maxAngleDeg = 45.0f;
-        inter.focusCamPos = {0.0f, 1.55f, 1.15f};
+        inter.focusCamPos = {0.0f, 1.5f, 0.45f};
         inter.focusCamTarget = {0.0f, 1.15f, -0.8f};
         inter.animType = AnimationType::Rotate;
         inter.animTarget = {0.0f, 360.0f, 0.0f}; // Smooth full-revolution golden spin
@@ -154,8 +155,8 @@ Scene build()
         inter.targetOffset = {0.0f, 0.0f, 0.0f}; // Mesh origin is already centered in Y
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 42.0f;
-        inter.focusCamPos = {1.8f, 1.35f, -0.4f};
-        inter.focusCamTarget = {4.2f, 0.85f, -0.4f};
+        inter.focusCamPos = {1.65f, 1.35f, -0.4f};
+        inter.focusCamTarget = {4.2f, 0.65f, -0.4f};
         inter.animType = AnimationType::Scale;
         inter.animTarget = {1.45f, 1.45f, 1.45f}; // Inflate + shimmer peak
         inter.duration = 3.0f;

@@ -118,3 +118,7 @@ For a manual check, visit both rooms; test all four buttons by keyboard and
 mouse; walk and turn in each view; approach a ride and press E; let it finish;
 then repeat and press Tab midway. Resize the window to check UI alignment.
 Toggle H to confirm horror shake still works.
+
+## December 12 acceptance fixes
+
+Overview cutaways now use the current family-hall IDs, hiding the walls, wall panels, columns/beams, ceiling lights, arcade surround and door in Top/Front/Side views. Normal navigation restores the full hall. The sky-drop test positions match the current layout. The actual suite now checks current architecture visibility and all 11 interaction assemblies at three animation phases, including the claw machine at full lift, plus the watching visitor at the seven documented hall approaches and the popcorn alternate camera. All 628 checks pass.

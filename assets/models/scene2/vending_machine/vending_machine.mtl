@@ -10,4 +10,4 @@ map_Kd tex_1.png
 
 newmtl mat_2
 Kd 0.3401 0.4517 0.6718
-map_Kd mat_2_diffuse.png
+map_Kd ../../../textures/surfaces/surface_7f94fc02c94a.png

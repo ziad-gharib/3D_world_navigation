@@ -4,8 +4,8 @@ map_Kd shutter_palette.png
 
 newmtl 1
 Kd 1 1 1
-map_Kd shutter_palette.png
+map_Kd ../../../../textures/surfaces/surface_7407110a36d7.png
 
 newmtl 2
 Kd 1 1 1
-map_Kd shutter_palette.png
+map_Kd ../../../../textures/surfaces/surface_7407110a36d7.png

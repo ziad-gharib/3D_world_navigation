@@ -21,11 +21,11 @@ Scene build()
     }
 
     // Simple textured boxes form the public hall, its panels, columns and beams.
-    std::string hallParts[7] = {
+    std::string hallParts[6] = {
         "walls", "ceiling", "wall_panels", "columns_beams",
-        "ceiling_lights", "floor_borders", "arcade_entry"
+        "ceiling_lights", "floor_borders"
     };
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < 6; i++) {
         SceneObject hallPart;
         hallPart.id = "s1_hall_" + hallParts[i];
         if (i == 1) hallPart.id = "s1_ceiling";
@@ -69,15 +69,6 @@ Scene build()
     rightWindow.allowHorrorMotion = false;
     scene.objects.push_back(rightWindow);
 
-    // Downloaded door. Member 4 connects the scene transition later.
-    SceneObject door;
-    door.id = "s1_scene2_door";
-    door.model = Model::loadFromFile("assets/models/scene1/door/prepared/model.obj");
-    door.baseTransform.position = {1.5f, 0.0f, -11.96f};
-    door.baseTransform.scale = {2.0f, 2.0f, 2.0f};
-    door.allowHorrorMotion = false;
-    scene.objects.push_back(door);
-
     // Reference layout: tall rides at the back, stalls on the left,
     // bumper cars on the right, entrance in front and tickets to its right.
     SceneObject ferrisFrame;
@@ -102,8 +93,8 @@ Scene build()
     ferrisInteraction.targetOffset = {0.0f, -1.4f, 0.6f};
     ferrisInteraction.maxDistance = 3.2f;
     ferrisInteraction.maxAngleDeg = 40.0f;
-    ferrisInteraction.focusCamPos = {-3.45f, 3.3f, -0.7f};
-    ferrisInteraction.focusCamTarget = {-7.0f, 2.5f, -7.2f};
+    ferrisInteraction.focusCamPos = {-2.9f, 3.4f, -1.6f};
+    ferrisInteraction.focusCamTarget = {-7.0f, 2.3f, -7.2f};
     ferrisInteraction.animType = AnimationType::Rotate;
     ferrisInteraction.animTarget = {0.0f, 0.0f, 360.0f};
     ferrisInteraction.duration = 10.0f;
@@ -163,8 +154,8 @@ Scene build()
     skyDropInteraction.objectIndex = static_cast<int>(scene.objects.size()) - 1;
     skyDropInteraction.maxDistance = 3.2f;
     skyDropInteraction.maxAngleDeg = 40.0f;
-    skyDropInteraction.focusCamPos = {2.3f, 2.5f, -1.3f};
-    skyDropInteraction.focusCamTarget = {-0.65f, 2.1f, -8.0f};
+    skyDropInteraction.focusCamPos = {2.3f, 2.9f, -2.7f};
+    skyDropInteraction.focusCamTarget = {-0.65f, 2.3f, -8.0f};
     skyDropInteraction.animType = AnimationType::Translate;
     skyDropInteraction.animTarget = {0.0f, 3.0f, 0.0f};
     skyDropInteraction.duration = 6.0f;
@@ -193,8 +184,8 @@ Scene build()
     swingsInteraction.targetOffset = {-0.4f, 1.1f, 0.6f};
     swingsInteraction.maxDistance = 3.2f;
     swingsInteraction.maxAngleDeg = 40.0f;
-    swingsInteraction.focusCamPos = {0.75f, 3.0f, -3.55f};
-    swingsInteraction.focusCamTarget = {7.0f, 1.8f, -7.5f};
+    swingsInteraction.focusCamPos = {1.7f, 3.0f, -3.9f};
+    swingsInteraction.focusCamTarget = {7.0f, 1.9f, -7.5f};
     swingsInteraction.animType = AnimationType::Rotate;
     swingsInteraction.animTarget = {0.0f, 720.0f, 0.0f};
     swingsInteraction.duration = 8.0f;
@@ -231,7 +222,7 @@ Scene build()
     bumperInteraction.targetOffset = bumperLogo - bumperCar.baseTransform.position;
     bumperInteraction.maxDistance = 3.0f;
     bumperInteraction.maxAngleDeg = 40.0f;
-    bumperInteraction.focusCamPos = {0.8f, 4.2f, 5.3f};
+    bumperInteraction.focusCamPos = {2.0f, 3.1f, 4.6f};
     bumperInteraction.focusCamTarget = {6.5f, 1.0f, 0.5f};
     bumperInteraction.animType = AnimationType::Translate;
     bumperInteraction.animTarget = {0.55f, 0.0f, 0.55f};
@@ -260,8 +251,8 @@ Scene build()
     popcornInteraction.objectIndex = static_cast<int>(scene.objects.size()) - 1;
     popcornInteraction.maxDistance = 2.8f;
     popcornInteraction.maxAngleDeg = 40.0f;
-    popcornInteraction.focusCamPos = {-4.3f, 2.5f, 4.6f};
-    popcornInteraction.focusCamTarget = {-7.6f, 1.35f, 1.5f};
+    popcornInteraction.focusCamPos = {-5.2f, 2.35f, 3.3f};
+    popcornInteraction.focusCamTarget = {-7.6f, 1.35f, 1.2f};
     popcornInteraction.animType = AnimationType::Rotate;
     popcornInteraction.animTarget = {-65.0f, 0.0f, 0.0f};
     popcornInteraction.duration = 4.5f;
@@ -301,8 +292,8 @@ Scene build()
     cottonInteraction.targetOffset = {-0.1232934f, 0.0f, -0.2669297f};
     cottonInteraction.maxDistance = 2.6f;
     cottonInteraction.maxAngleDeg = 40.0f;
-    cottonInteraction.focusCamPos = {-9.8f, 2.5f, 7.6f};
-    cottonInteraction.focusCamTarget = {-7.6f, 0.85f, 5.9f};
+    cottonInteraction.focusCamPos = {-10.0f, 2.2f, 7.2f};
+    cottonInteraction.focusCamTarget = {-7.6f, 0.9f, 5.5f};
     cottonInteraction.animType = AnimationType::Scale;
     cottonInteraction.animTarget = {0.15f, 0.15f, 0.15f};
     cottonInteraction.duration = 6.0f;
@@ -349,8 +340,8 @@ Scene build()
     ticketInteraction.targetOffset = {0.0f, -0.4f, 0.0f};
     ticketInteraction.maxDistance = 2.6f;
     ticketInteraction.maxAngleDeg = 40.0f;
-    ticketInteraction.focusCamPos = {1.5f, 2.6f, 3.1f};
-    ticketInteraction.focusCamTarget = {5.9f, 1.5f, 6.1f};
+    ticketInteraction.focusCamPos = {2.6f, 2.8f, 3.1f};
+    ticketInteraction.focusCamTarget = {6.6f, 1.55f, 6.1f};
     ticketInteraction.animType = AnimationType::Scale;
     ticketInteraction.animTarget = {1.0f, 0.025f, 1.0f};
     ticketInteraction.duration = 4.5f;

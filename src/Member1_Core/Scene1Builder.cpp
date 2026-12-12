@@ -383,4 +383,41 @@ Scene build()
     return scene;
 }
 
+std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
+{
+    std::vector<CollisionBox> boxes;
+    // Room-unit footprints include each imported model's original scale and yaw.
+    Collision::addBox(boxes, scene, "s1_ferris_frame", {-2.59f, 0, -1.32f}, {2.59f, 5.38f, 1.32f});
+    Collision::addBox(boxes, scene, "s1_sky_drop", {-1.48f, 0, -1.40f}, {1.48f, 4.89f, 1.40f});
+    Collision::addBox(boxes, scene, "s1_flying_swings", {-2.01f, 0, -2.01f}, {2.01f, 4.65f, 2.01f});
+    Collision::addBox(boxes, scene, "s1_bumper_cars", {-2.26f, 0, -2.69f}, {2.38f, 2.70f, 2.59f});
+    Collision::addBox(boxes, scene, "s1_popcorn_cart", {-0.64f, 0, -0.54f}, {0.64f, 2.54f, 0.54f});
+    Collision::addBox(boxes, scene, "s1_cotton_candy", {-1.15f, 0, -0.47f}, {1.15f, 2.21f, 0.47f});
+    Collision::addBox(boxes, scene, "s1_ticket_booth", {-1.21f, -0.19f, -1.31f}, {1.21f, 2.98f, 1.19f});
+
+    // Only the entrance posts are solid. The centre and low floor plate stay open.
+    Collision::addBox(boxes, scene, "s1_entrance_arch", {-2.36f, 0, -0.73f}, {-1.29f, 2.0f, 0.73f});
+    Collision::addBox(boxes, scene, "s1_entrance_arch", {1.29f, 0, -0.73f}, {2.36f, 2.0f, 0.73f});
+
+    // Four fence sections leave the same gateway as the visible fence model.
+    Collision::addBox(boxes, scene, "s1_modern_fence", {-10.45f, 0, -10.38f}, {-10.25f, 1.2f, 8.60f});
+    Collision::addBox(boxes, scene, "s1_modern_fence", {10.25f, 0, -10.38f}, {10.45f, 1.2f, 8.60f});
+    Collision::addBox(boxes, scene, "s1_modern_fence", {-10.45f, 0, 8.40f}, {-2.55f, 1.2f, 8.60f});
+    Collision::addBox(boxes, scene, "s1_modern_fence", {2.55f, 0, 8.40f}, {10.45f, 1.2f, 8.60f});
+
+    // Column bases project slightly farther into the room than the wall limit.
+    for (int side = -1; side <= 1; side += 2) {
+        float x = side * 11.45f;
+        for (int row = -1; row <= 1; row++) {
+            float z = row * 9.0f;
+            Collision::addBox(boxes, scene, "s1_hall_columns_beams",
+                {x - 0.38f, 0, z - 0.38f}, {x + 0.38f, 8, z + 0.38f});
+        }
+        float z = side * 11.45f;
+        Collision::addBox(boxes, scene, "s1_hall_columns_beams", {-3.84f, 0, z - 0.34f}, {-3.16f, 8, z + 0.34f});
+        Collision::addBox(boxes, scene, "s1_hall_columns_beams", {3.16f, 0, z - 0.34f}, {3.84f, 8, z + 0.34f});
+    }
+    return boxes;
+}
+
 } // namespace Scene1Builder

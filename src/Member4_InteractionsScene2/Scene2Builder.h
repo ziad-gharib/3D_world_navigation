@@ -1,9 +1,10 @@
 #pragma once
 
 #include "Shared/Scene.h"
+#include "Member2_NavigationUI/Collision.h"
 
 namespace Scene2Builder {
-    // Builds Scene 2 with starter textured ground + placeholder objects + starter interactables.
-    // TODO (Member 4): Replace placeholder cubes with 8+ unique imported textured models (zero overlap with Scene 1).
+    // Builds the imported arcade models and their existing interactions.
     Scene build();
+    std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene);
 }

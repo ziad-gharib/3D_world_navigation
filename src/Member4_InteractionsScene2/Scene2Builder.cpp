@@ -220,4 +220,20 @@ Scene build()
     return scene;
 }
 
+std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
+{
+    std::vector<CollisionBox> boxes;
+    // Bounds measured from the imported geometry after its original rotation/scale.
+    Collision::addBox(boxes, scene, "s2_arcade_cabinet", {-0.37f, -0.01f, -0.62f}, {0.39f, 1.95f, 0.33f});
+    Collision::addBox(boxes, scene, "s2_claw_machine", {-0.43f, 0.00f, 0.71f}, {0.43f, 2.15f, 1.55f});
+    Collision::addBox(boxes, scene, "s2_children_table", {-0.40f, -0.42f, -0.56f}, {0.40f, 0.34f, 0.56f});
+    Collision::addBox(boxes, scene, "s2_pacman_trophy", {-0.52f, -0.02f, -0.28f}, {0.52f, 0.84f, 0.28f});
+    Collision::addBox(boxes, scene, "s2_king_julien", {-0.59f, -0.73f, -0.55f}, {0.58f, 0.73f, 0.55f});
+    Collision::addBox(boxes, scene, "s2_vintage_claw_machine", {-0.63f, -0.01f, -0.63f}, {0.75f, 2.25f, 0.91f});
+    Collision::addBox(boxes, scene, "s2_vending_machine", {-0.80f, 0.00f, -0.77f}, {0.82f, 2.05f, 0.77f});
+    Collision::addBox(boxes, scene, "s2_gaming_chair", {-0.34f, -0.71f, -0.40f}, {0.37f, 0.55f, 0.37f});
+    Collision::addBox(boxes, scene, "s2_leather_sofa", {-1.01f, -0.01f, -2.33f}, {1.44f, 0.95f, 0.93f});
+    return boxes;
+}
+
 } // namespace Scene2Builder

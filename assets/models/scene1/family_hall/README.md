@@ -40,7 +40,7 @@ Scene 1 setup and these assets remain Member 1's work. The scene name is `Scene 
 
 Member 2's navigation APIs and Member 4's interaction contracts are unchanged. The existing door remains closed; this visual rebuild does not implement a new portal or automatic door transition. Use the existing Tab scene switch. The arcade doorway ID remains `s1_scene2_door` at (1.5, 0, -11.96), with a suggested approach near (1.5, 0, -10.5).
 
-Current model placement and route data are in [layout.json](../room/layout.json). Controls and updated cameras are in [Scene 1 interactions](../../../../docs/scene1-interactions.md). External camera collision/cutaway behavior and physical model collisions remain their existing team integration work.
+Current model placement and route data are in [layout.json](../room/layout.json). Controls and updated cameras are in [Scene 1 interactions](../../../../docs/scene1-interactions.md). Player collisions are now implemented using scene-specific box bounds; see `docs/player-collisions.md`. External-camera obstacle avoidance remains with Member 2.
 
 ## Verification — December 11, 2026
 

@@ -16,7 +16,7 @@ Suggested approaches (yaw is the player's horizontal facing angle):
 | Popcorn cart | (-7.6, 0, 3.1) | -90 degrees | 2.8 | 40 degrees | 4.5 seconds |
 | Cotton candy | (-7.6, 0, 7.2) | -90 degrees | 2.6 | 40 degrees | 6 seconds |
 | Flying swings | (5.85, 0, -4.55) | -72 degrees | 3.2 | 40 degrees | 8 seconds |
-| Bumper cars | (4.3, 0, 3.3) | -65 degrees | 3.0 | 40 degrees | 8 seconds |
+| Bumper cars | (2.13, 0, 2.26) | -20 degrees | 3.0 | 40 degrees | 8 seconds |
 | Ticket shutter | (4.1, 0, 6.0) | 0 degrees | 2.6 | 40 degrees | 4.5 seconds |
 
 The existing [sky-drop interaction](sky-drop-interaction.md) is the seventh object in this list, using translation. Scene 1 uses translation, rotation, and scaling.
@@ -86,3 +86,5 @@ Local native checks use the actual Scene 1 builder, importer, mesh renderer, lig
 - Final Debug build and native room-fit checks passed. The earlier Ferris-wheel, popcorn and cotton-candy interaction checks also passed. Full-app cleanup reported zero OpenGL errors and released all 640 buffers, 320 VAOs, 191 textures and one shader program before context destruction.
 
 The family-hall rebuild was checked again at the new placements: all seven interactions passed, including distance/angle gates, timing at 30/60/144 FPS, resets and spectator-camera framing. Native room-fit and whole-application cleanup passed with zero OpenGL errors; current architecture, texture credits and the actual game preview are in `assets/models/scene1/family_hall/README.md`.
+
+Player collisions were added December 12. All interaction targets remain reachable around the solid footprints; the bumper-car approach above now stands clearly outside the arena and faces its logo.

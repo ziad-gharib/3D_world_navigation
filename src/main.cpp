@@ -39,6 +39,10 @@ int main()
         Scene1Builder::build(),
         Scene2Builder::build()
     };
+    std::array<std::vector<CollisionBox>, 2> sceneCollisions = {
+        Scene1Builder::buildCollisionBoxes(scenes[0]),
+        Scene2Builder::buildCollisionBoxes(scenes[1])
+    };
     int activeSceneIdx = 0;
 
     InputManager input;
@@ -112,8 +116,12 @@ int main()
         }
 
         // Update player movement (allowed in all non-focus views)
+        horrorController.update(dt, activeScene);
+        std::vector<CollisionBox> obstacles = Collision::getWorldBoxes(
+            sceneCollisions[activeSceneIdx], activeScene.objects);
         const glm::vec3 prevPlayerPos = player.getPosition();
-        const bool hitBoundary = player.update(input, dt, activeScene.bounds, interactionSystem.isInteracting());
+        const bool hitBoundary = player.update(input, dt, activeScene.bounds,
+            interactionSystem.isInteracting(), obstacles);
         if (hitBoundary) {
             audioManager.playBoundaryHit();
         }
@@ -139,8 +147,7 @@ int main()
                       << ") Target=(" << camTgt.x << ", " << camTgt.y << ", " << camTgt.z << ")\n";
         }
 
-        // Update horror, lights, and audio
-        horrorController.update(dt, activeScene);
+        // Update lights and audio (horror transforms were updated before collision checks).
         const HorrorState& horrorState = horrorController.getState();
         lightManager.update(dt, input, activeScene, player, horrorState);
         audioManager.update(dt);

@@ -45,7 +45,8 @@ void Player::resetToSpawn(const glm::vec3& spawnPos, float yawDeg)
     m_walkDirection = {0.0f, 1.0f};
 }
 
-bool Player::update(const InputManager& input, float dt, const SceneBounds& bounds, bool movementLocked)
+bool Player::update(const InputManager& input, float dt, const SceneBounds& bounds, bool movementLocked,
+    const std::vector<CollisionBox>& obstacles)
 {
     if (movementLocked) {
         updateWalk(glm::vec3(0.0f), dt);
@@ -85,26 +86,52 @@ bool Player::update(const InputManager& input, float dt, const SceneBounds& boun
     }
 
     const glm::vec3 previousPosition = m_position;
+    glm::vec3 displacement(0.0f);
     // Normalizing stops diagonal movement from being faster than forward movement.
     if (glm::length(moveDir) > 0.001f) {
         moveDir = glm::normalize(moveDir);
-        m_position += moveDir * m_moveSpeed * dt;
+        displacement = moveDir * m_moveSpeed * std::max(dt, 0.0f);
     }
 
+    bool blockedNow = moveWithCollisions(displacement, bounds, obstacles);
+    updateWalk(m_position - previousPosition, dt);
+    bool hitBoundaryEdge = blockedNow && !m_wasClampedLastFrame;
+    m_wasClampedLastFrame = blockedNow;
+    return hitBoundaryEdge;
+}
+
+bool Player::moveWithCollisions(glm::vec3 displacement, const SceneBounds& bounds,
+    const std::vector<CollisionBox>& obstacles)
+{
     // The compact character's shoulders, hands and stepping feet stay inside.
     const float radius = m_hasCharacter ? 0.45f : 0.35f;
     const float insetX = std::min(radius, (bounds.maxX - bounds.minX) * 0.5f);
     const float insetZ = std::min(radius, (bounds.maxZ - bounds.minZ) * 0.5f);
-    const float clampedX = std::clamp(m_position.x, bounds.minX + insetX, bounds.maxX - insetX);
-    const float clampedZ = std::clamp(m_position.z, bounds.minZ + insetZ, bounds.maxZ - insetZ);
-    const bool clampedNow = (clampedX != m_position.x) || (clampedZ != m_position.z);
-    m_position.x = clampedX;
-    m_position.z = clampedZ;
-    updateWalk(m_position - previousPosition, dt);
+    bool blocked = Collision::pushOut(m_position, radius, bounds, obstacles);
+    // Small steps prevent crossing a thin fence during a long frame.
+    int steps = std::max(1, static_cast<int>(std::ceil(glm::length(displacement) / 0.10f)));
+    glm::vec3 step = displacement / static_cast<float>(steps);
+    for (int i = 0; i < steps; i++) {
+        // Check X and Z separately so a diagonal move can slide along a wall.
+        glm::vec3 next = m_position;
+        next.x = std::clamp(next.x + step.x, bounds.minX + insetX, bounds.maxX - insetX);
+        if (next.x != m_position.x + step.x) blocked = true;
+        if (!Collision::isBlocked(next, radius, obstacles)) {
+            m_position.x = next.x;
+        } else if (step.x != 0.0f) {
+            blocked = true;
+        }
 
-    const bool hitBoundaryEdge = clampedNow && !m_wasClampedLastFrame;
-    m_wasClampedLastFrame = clampedNow;
-    return hitBoundaryEdge;
+        next = m_position;
+        next.z = std::clamp(next.z + step.z, bounds.minZ + insetZ, bounds.maxZ - insetZ);
+        if (next.z != m_position.z + step.z) blocked = true;
+        if (!Collision::isBlocked(next, radius, obstacles)) {
+            m_position.z = next.z;
+        } else if (step.z != 0.0f) {
+            blocked = true;
+        }
+    }
+    return blocked;
 }
 
 void Player::updateWalk(const glm::vec3& displacement, float dt)

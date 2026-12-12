@@ -72,6 +72,8 @@ The sound panel also provides clickable **-**, **+**, and **Mute/Unmute** button
 with the current volume percentage. Sound controls work during interactions;
 mute preserves the chosen volume. The bumper-car attraction is static.
 
+The game starts at 20% master volume to leave room for voice-over narration.
+
 ---
 
 ## 3. Git Branching & Module Ownership

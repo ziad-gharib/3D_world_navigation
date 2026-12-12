@@ -62,6 +62,7 @@ int main()
     HorrorController horrorController;
     InteractionSystem interactionSystem;
     AudioManager audioManager;
+    audioManager.setVolume(0.2f);
     audioManager.initialize();
 
     std::cout << "[Main] WorldNav3D initialized.\n"

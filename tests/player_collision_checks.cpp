@@ -12,8 +12,6 @@
 #include <iostream>
 #include <vector>
 
-// Test-only keyboard state. Link this target without InputManager.cpp.
-// It exercises Player::update without sending keys to the user's desktop.
 std::array<bool, InputManager::MAX_KEYS> held{};
 void InputManager::update(GLFWwindow*) {}
 bool InputManager::isKeyDown(int key) const
@@ -118,7 +116,6 @@ void sceneChecks(Scene& scene, std::vector<CollisionBox> boxes, Player& player, 
         check(Collision::isBlocked(centre,.45f,world),scene.name+" solid box "+std::to_string(i)+" blocks its interior");
     }
 
-    // Flood-fill the actual walkable floor with a full-size visitor footprint.
     float spacing=.25f;
     float minX=scene.bounds.minX+.45f;
     float minZ=scene.bounds.minZ+.45f;

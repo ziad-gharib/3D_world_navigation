@@ -37,7 +37,7 @@ void addModelObject(
     obj.allowHorrorMotion = allowHorrorMotion;
     scene.objects.push_back(std::move(obj));
 }
-} // namespace
+}
 
 Scene build()
 {
@@ -47,7 +47,6 @@ Scene build()
     scene.playerSpawn = {0.0f, 0.0f, 6.0f};
     scene.playerYawDeg = -90.0f;
 
-    // Retro 80s/90s neon arcade carpet floor (falls back to checkerboard if assets omitted)
     {
         SceneObject ground;
         ground.id = "s2_ground";
@@ -59,9 +58,6 @@ Scene build()
         scene.objects.push_back(std::move(ground));
     }
 
-    // Enclosed retro arcade hall environment (walls, ceiling, emissive neon trim,
-    // overhead light bars, ARCADE ZONE marquee & posters, floor runner).
-    // Additional to the 10 unique imported props below; hidden cleanly in Top/Front/Side cutaway.
     {
         const struct {
             const char* id;
@@ -84,12 +80,6 @@ Scene build()
         }
     }
 
-    // ========================================================================
-    // 10 Unique Imported Textured Models (Zero overlap with Scene 1 or Player)
-    // Scale convention: 1.0 OpenGL unit = 1 meter
-    // ========================================================================
-
-    // 1) Smash TV Arcade Cabinet — Back Centerpiece [Interactive: ColorTint]
     addModelObject(
         scene,
         "s2_arcade_cabinet",
@@ -106,13 +96,12 @@ Scene build()
         inter.focusCamPos = {0.0f, 1.45f, -2.55f};
         inter.focusCamTarget = {0.0f, 1.05f, -5.2f};
         inter.animType = AnimationType::ColorTint;
-        inter.animTarget = {1.85f, 0.35f, 1.80f}; // Neon crimson/violet arcade surge
+        inter.animTarget = {1.85f, 0.35f, 1.80f};
         inter.duration = 3.0f;
         inter.promptLabel = "Activate Arcade Cabinet";
         registerInteractable(scene, "s2_arcade_cabinet", inter);
     }
 
-    // 2) Retro Air Hockey Table — Left Arcade Play Zone [Interactive: Translate]
     addModelObject(
         scene,
         "s2_air_hockey",
@@ -129,13 +118,12 @@ Scene build()
         inter.focusCamPos = {-1.05f, 1.95f, -0.6f};
         inter.focusCamTarget = {-4.3f, 1.15f, -0.6f};
         inter.animType = AnimationType::Translate;
-        inter.animTarget = {0.0f, 0.75f, 0.0f}; // Paranormal hover/lift
+        inter.animTarget = {0.0f, 0.75f, 0.0f};
         inter.duration = 3.0f;
         inter.promptLabel = "Lift Air Hockey Table";
         registerInteractable(scene, "s2_air_hockey", inter);
     }
 
-    // 3) Kids Arcade Prize Table — Center Display (static so trophy rests solidly on top)
     addModelObject(
         scene,
         "s2_children_table",
@@ -145,7 +133,6 @@ Scene build()
         0.0145f,
         false);
 
-    // 4) Golden Pac-Man Trophy — Resting on top of Prize Table [Interactive: Rotate 360]
     addModelObject(
         scene,
         "s2_pacman_trophy",
@@ -162,13 +149,12 @@ Scene build()
         inter.focusCamPos = {0.0f, 1.5f, 0.45f};
         inter.focusCamTarget = {0.0f, 1.15f, -0.8f};
         inter.animType = AnimationType::Rotate;
-        inter.animTarget = {0.0f, 360.0f, 0.0f}; // Smooth full-revolution golden spin
+        inter.animTarget = {0.0f, 360.0f, 0.0f};
         inter.duration = 3.0f;
         inter.promptLabel = "Spin Pac-Man Trophy";
         registerInteractable(scene, "s2_pacman_trophy", inter);
     }
 
-    // 5) King Julien Mascot Statue — Right Aisle Showcase [Interactive: Scale]
     addModelObject(
         scene,
         "s2_king_julien",
@@ -179,19 +165,18 @@ Scene build()
         true);
     {
         Interactable inter;
-        inter.targetOffset = {0.0f, 0.0f, 0.0f}; // Mesh origin is already centered in Y
+        inter.targetOffset = {0.0f, 0.0f, 0.0f};
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 42.0f;
         inter.focusCamPos = {1.85f, 1.35f, -0.4f};
         inter.focusCamTarget = {4.4f, 0.65f, -0.4f};
         inter.animType = AnimationType::Scale;
-        inter.animTarget = {1.45f, 1.45f, 1.45f}; // Inflate + shimmer peak
+        inter.animTarget = {1.45f, 1.45f, 1.45f};
         inter.duration = 3.0f;
         inter.promptLabel = "Inspect Mascot Statue";
         registerInteractable(scene, "s2_king_julien", inter);
     }
 
-    // 6) Vintage Claw Machine — Back-Left Anchor (static during Horror Mode)
     addModelObject(
         scene,
         "s2_vintage_claw_machine",
@@ -201,7 +186,6 @@ Scene build()
         0.88f,
         false);
 
-    // 7) Classic Pinball Machine — Back-Right Anchor (replaces vending machine, mirrors claw machine)
     addModelObject(
         scene,
         "s2_pinball_machine",
@@ -211,7 +195,6 @@ Scene build()
         0.96f,
         false);
 
-    // 8) 3D Game Room Neon Sign — Centered on Front-Facing Back Wall
     addModelObject(
         scene,
         "s2_game_room_neon",
@@ -221,7 +204,6 @@ Scene build()
         0.00215f,
         false);
 
-    // 9) Arcade Gaming Chair — Front-Left Lounge Corner (angled toward arcade floor & mirroring sofa)
     addModelObject(
         scene,
         "s2_gaming_chair",
@@ -231,7 +213,6 @@ Scene build()
         0.040f,
         true);
 
-    // 10) Antique Leather Sofa Set — Front-Right Lounge Anchor (static during Horror Mode)
     addModelObject(
         scene,
         "s2_leather_sofa",
@@ -241,20 +222,17 @@ Scene build()
         1.00f,
         false);
 
-    // ========================================================================
-    // Distinct Retro Arcade Hall Lighting (Directional + Point + Spotlight)
-    // ========================================================================
     scene.dirLight.direction = {0.30f, -1.0f, -0.20f};
-    scene.dirLight.color = {0.74f, 0.78f, 1.00f}; // Moody indigo arcade fill
+    scene.dirLight.color = {0.74f, 0.78f, 1.00f};
     scene.dirLight.intensity = 0.52f;
 
     scene.pointLight.position = {0.0f, 4.4f, -1.0f};
-    scene.pointLight.color = {0.72f, 0.90f, 1.00f}; // Cool cyan overhead arcade wash
+    scene.pointLight.color = {0.72f, 0.90f, 1.00f};
     scene.pointLight.intensity = 1.35f;
     scene.pointLight.linear = 0.032f;
     scene.pointLight.quadratic = 0.007f;
 
-    scene.spotLight.color = {1.00f, 0.95f, 0.88f}; // Crisp player flashlight beam
+    scene.spotLight.color = {1.00f, 0.95f, 0.88f};
     scene.spotLight.intensity = 1.40f;
 
     return scene;
@@ -263,7 +241,7 @@ Scene build()
 std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
 {
     std::vector<CollisionBox> boxes;
-    // Bounds measured from the imported geometry after its original rotation/scale.
+
     Collision::addBox(boxes, scene, "s2_arcade_cabinet", {-0.37f, -0.01f, -0.62f}, {0.39f, 1.95f, 0.33f});
     Collision::addBox(boxes, scene, "s2_air_hockey", {-0.67f, 0.00f, -1.16f}, {0.67f, 1.64f, 1.16f});
     Collision::addBox(boxes, scene, "s2_children_table", {-0.40f, -0.42f, -0.56f}, {0.40f, 0.34f, 0.56f});
@@ -276,4 +254,4 @@ std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
     return boxes;
 }
 
-} // namespace Scene2Builder
+}

@@ -24,7 +24,7 @@ glm::vec3 normalizedOr(const glm::vec3& value, const glm::vec3& fallback)
     const float length = glm::length(value);
     return length > 0.0001f ? value / length : fallback;
 }
-} // namespace
+}
 
 LightManager::SceneLightingRuntime& LightManager::runtimeFor(Scene& scene)
 {
@@ -54,21 +54,18 @@ void LightManager::update(float dt, const InputManager& input, Scene& scene, con
     SceneLightingRuntime& runtime = runtimeFor(scene);
     runtime.elapsedTime += safeDeltaTime(dt);
 
-    // Presets are stored per scene, so changing Scene 1 never destroys Scene 2's
-    // authored lighting configuration (and vice versa).
     if (input.isKeyJustPressed(GLFW_KEY_L)) {
         runtime.presetIndex = (runtime.presetIndex + 1) % kLightPresetCount;
         std::cout << "[Lighting] " << scene.name << " preset: "
                   << presetName(runtime.presetIndex) << "\n";
     }
 
-    // Begin every frame from the immutable values authored by the scene builder.
     scene.dirLight = runtime.baseDirectional;
     scene.pointLight = runtime.basePoint;
     scene.spotLight = runtime.baseSpot;
 
     switch (runtime.presetIndex) {
-    case 1: // Warm, welcoming carnival lighting.
+    case 1:
         scene.dirLight.color = glm::mix(runtime.baseDirectional.color, glm::vec3(1.0f, 0.78f, 0.52f), 0.45f);
         scene.dirLight.intensity *= 1.08f;
         scene.pointLight.color = glm::mix(runtime.basePoint.color, glm::vec3(1.0f, 0.42f, 0.12f), 0.62f);
@@ -76,7 +73,7 @@ void LightManager::update(float dt, const InputManager& input, Scene& scene, con
         scene.spotLight.color = glm::vec3(1.0f, 0.86f, 0.66f);
         scene.spotLight.intensity *= 1.08f;
         break;
-    case 2: // Cool arcade/neon palette.
+    case 2:
         scene.dirLight.color = glm::mix(runtime.baseDirectional.color, glm::vec3(0.42f, 0.58f, 1.0f), 0.58f);
         scene.dirLight.intensity *= 0.92f;
         scene.pointLight.color = glm::vec3(0.18f, 0.82f, 1.0f);
@@ -84,7 +81,7 @@ void LightManager::update(float dt, const InputManager& input, Scene& scene, con
         scene.spotLight.color = glm::vec3(0.72f, 0.88f, 1.0f);
         scene.spotLight.intensity *= 1.12f;
         break;
-    case 3: // High-contrast dramatic palette.
+    case 3:
         scene.dirLight.color = glm::mix(runtime.baseDirectional.color, glm::vec3(0.48f, 0.22f, 0.62f), 0.62f);
         scene.dirLight.intensity *= 0.72f;
         scene.pointLight.color = glm::vec3(1.0f, 0.10f, 0.22f);
@@ -99,9 +96,6 @@ void LightManager::update(float dt, const InputManager& input, Scene& scene, con
     const float t = runtime.elapsedTime;
     const float scenePhase = scene.name.find("Scene 2") != std::string::npos ? 1.7f : 0.0f;
 
-    // Automatic animations are deliberately subtle: a breathing intensity,
-    // small point-light orbit, and slow directional drift. These create visible
-    // motion without making material colors flash or affecting game state.
     const float breathe = 1.0f + 0.09f * std::sin(t * 1.75f + scenePhase);
     scene.pointLight.intensity *= breathe;
     scene.pointLight.position += glm::vec3(
@@ -109,8 +103,6 @@ void LightManager::update(float dt, const InputManager& input, Scene& scene, con
         0.08f * std::sin(t * 0.73f + scenePhase),
         0.32f * std::sin(t * 0.42f + scenePhase));
 
-    // A restrained color drift makes the automatic light animation visible on
-    // textured surfaces while keeping every preset's authored palette intact.
     const glm::vec3 colorDriftTarget = scene.name.find("Scene 2") != std::string::npos
         ? glm::vec3(0.52f, 0.38f, 1.0f)
         : glm::vec3(1.0f, 0.66f, 0.34f);
@@ -126,13 +118,11 @@ void LightManager::update(float dt, const InputManager& input, Scene& scene, con
             0.035f * std::cos(t * 0.27f + scenePhase)),
         glm::vec3(-0.4f, -1.0f, -0.3f));
 
-    // The spotlight is the player's flashlight and must always follow view
-    // direction, including during Horror Mode and all camera modes.
     scene.spotLight.position = player.getEyePosition();
     scene.spotLight.direction = player.getForwardVector();
     scene.spotLight.intensity *= 0.98f + 0.02f * std::sin(t * 2.1f);
 
-    (void)horrorState; // Horror modulation is applied once, during shader upload.
+    (void)horrorState;
 }
 
 void LightManager::applyToShader(const Shader& shader, const Scene& scene, const HorrorState& horrorState) const
@@ -146,7 +136,7 @@ void LightManager::applyToShader(const Shader& shader, const Scene& scene, const
         ambientStrength = 0.32f;
         ambientColor = glm::vec3(1.0f, 0.97f, 0.91f);
     } else if (scene.name == "Scene 1 (Family Entertainment Hall)") {
-        // Broad indoor light bounce keeps the larger ivory hall readable.
+
         ambientStrength = 0.65f;
         ambientColor = glm::vec3(1.0f, 0.97f, 0.91f);
     }
@@ -173,8 +163,7 @@ void LightManager::applyToShader(const Shader& shader, const Scene& scene, const
     shader.setVec3("uSpotLight.position", scene.spotLight.position);
     shader.setVec3("uSpotLight.direction", scene.spotLight.direction);
     shader.setVec3("uSpotLight.color", scene.spotLight.color);
-    // Keep the flashlight usable in Horror Mode while giving it an irregular,
-    // unsettling flicker independent from the dimmed world lights.
+
     float spotFactor = 1.0f;
     if (horrorState.active) {
         const float primary = 0.5f + 0.5f * std::sin(horrorState.elapsedTime * 13.1f);

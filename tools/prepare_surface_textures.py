@@ -1,9 +1,3 @@
-"""Give flat prepared materials real surface images and nonconstant UVs.
-
-Run after build_family_hall.py. Source FBX/GLB files and assembled originals
-are retained. Only prepared parts used at runtime and Scene 2 OBJ materials
-are processed. Positions, normals, faces, source artwork and colors stay intact.
-"""
 from pathlib import Path
 import hashlib
 import os
@@ -14,9 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / 'assets/textures/surfaces'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
-
 def palette_bands(image):
-    # A palette consists of vertical, single-color strips. Artwork is excluded.
+
     if image.getcolors(64) is None:
         return []
     width, height = image.size
@@ -32,12 +25,10 @@ def palette_bands(image):
             start = x
     return bands
 
-
 def sample(image, uv):
     x = min(image.width - 1, int((uv[0] % 1.0) * image.width))
     y = min(image.height - 1, int((1.0 - uv[1] % 1.0) * image.height))
     return image.getpixel((x, y))
-
 
 def prepare(path):
     lines = path.read_text().splitlines()
@@ -86,7 +77,7 @@ def prepare(path):
                 points.append(vertices[int(parts[0]) - 1])
                 texcoords.append(uvs[int(parts[1]) - 1])
         if not bands:
-            # Some imported materials use one point of a larger image as a color.
+
             if len(set(texcoords)) != 1:
                 continue
             bands = [(0, 1, sample(image, texcoords[0]))]
@@ -119,7 +110,7 @@ def prepare(path):
             continue
         corners = line.split()[1:]
         coords = [uvs[int(c.split('/')[1]) - 1] for c in corners]
-        # Preserve the few original nonconstant UV faces and their color layout.
+
         target, bands, minimum, extent, solid_image = changes[current]
         if len(set(coords)) != 1 and not solid_image:
             rewritten.append(line)
@@ -149,7 +140,7 @@ def prepare(path):
             parts[1] = str(len(uvs) + len(new_uvs))
             output.append('/'.join(parts))
         rewritten.append('f ' + ' '.join(output))
-    # Keep original indices valid: all old texture coordinates precede new ones.
+
     geometry = [line for line in rewritten if line.startswith(('v ', 'vt ', 'vn '))]
     other = [line for line in rewritten if not line.startswith(('v ', 'vt ', 'vn '))]
     path.write_text('\n'.join(geometry + new_uvs + other) + '\n')
@@ -163,7 +154,6 @@ def prepare(path):
             material_lines[i] = 'map_Kd ' + relative
     material_file.write_text('\n'.join(material_lines) + '\n')
     print(path.relative_to(ROOT), len(changes), 'surface materials')
-
 
 paths = []
 for name in ['shutter', 'shutter_frame']:

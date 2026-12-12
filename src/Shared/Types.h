@@ -8,14 +8,9 @@
 
 class Model;
 
-// ============================================================================
-// Shared Contracts (Locked Day 1)
-// All 4 members depend on these structs; modify only with team consensus.
-// ============================================================================
-
 struct Transform {
     glm::vec3 position{0.0f, 0.0f, 0.0f};
-    glm::vec3 rotationDeg{0.0f, 0.0f, 0.0f}; // Euler XYZ in degrees
+    glm::vec3 rotationDeg{0.0f, 0.0f, 0.0f};
     glm::vec3 scale{1.0f, 1.0f, 1.0f};
 };
 
@@ -46,19 +41,12 @@ struct SceneObject {
     std::string id;
     std::shared_ptr<Model> model;
 
-    // Layered transforms keep Member 1/4 placement, Member 4 interaction,
-    // and Member 3 horror animations completely decoupled:
-    //   - baseTransform:     Owned by Scene1Builder (M1) / Scene2Builder (M4)
-    //   - interactionOffset: Owned exclusively by InteractionSystem (M4)
-    //   - horrorOffset:      Owned exclusively by HorrorController (M3)
-    //   - colorTint:         Owned exclusively by InteractionSystem (M4);
-    //                        HorrorController modulates lights, NOT colorTint.
     Transform baseTransform;
     Transform interactionOffset;
     Transform horrorOffset;
 
     glm::vec3 colorTint{1.0f, 1.0f, 1.0f};
-    // Set false on ground planes, walls, ceilings, and structural room shells.
+
     bool allowHorrorMotion = true;
 
     glm::mat4 getFinalModelMatrix() const
@@ -79,8 +67,7 @@ struct SceneObject {
 
 struct Interactable {
     int objectIndex = -1;
-    // Offset from baseTransform.position to the visual center of the model
-    // (useful when imported meshes have their pivot at the floor/base).
+
     glm::vec3 targetOffset{0.0f, 0.0f, 0.0f};
     float maxDistance = 3.5f;
     float maxAngleDeg = 40.0f;

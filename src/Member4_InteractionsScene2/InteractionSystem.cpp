@@ -1,6 +1,7 @@
 #include "Member4_InteractionsScene2/InteractionSystem.h"
 #include "Member2_NavigationUI/Camera.h"
 #include "Member2_NavigationUI/Player.h"
+#include "Member4_InteractionsScene2/Scene2Builder.h"
 #include "Shared/Scene.h"
 
 #include <algorithm>
@@ -15,7 +16,58 @@ constexpr float kMinDistanceEpsilon = 0.001f;
 constexpr float kTieBreakDistanceWindow = 0.25f;
 constexpr float kVerticalConeToleranceDeg = 15.0f;
 constexpr float kMaxVerticalConeDeg = 80.0f;
-} // namespace
+
+bool scene2ViewIsClear(const glm::vec3& position, const glm::vec3& target,
+    const std::vector<CollisionBox>& originalBoxes, const std::vector<CollisionBox>& boxes,
+    int ignoredObject)
+{
+    for (int step = 0; step < 20; step++) {
+        glm::vec3 point = position + (target - position) * (step / 20.0f);
+        for (unsigned int i = 0; i < boxes.size(); i++) {
+            if (originalBoxes[i].objectIndex == ignoredObject) continue;
+            const CollisionBox& box = boxes[i];
+            if (point.x >= box.minimum.x && point.x <= box.maximum.x &&
+                point.y >= box.minimum.y && point.y <= box.maximum.y &&
+                point.z >= box.minimum.z && point.z <= box.maximum.z) return false;
+        }
+    }
+    return true;
+}
+
+glm::vec3 scene2FocusPosition(const Scene& scene, const Interactable& item, const Player& player)
+{
+    glm::vec3 toPlayer = player.getPosition() - item.focusCamTarget;
+    toPlayer.y = 0.0f;
+    float playerDistance = glm::length(toPlayer);
+    if (playerDistance < 0.001f) toPlayer = -player.getFlatForwardVector();
+    else toPlayer = glm::normalize(toPlayer);
+    glm::vec3 side(-toPlayer.z, 0.0f, toPlayer.x);
+    glm::vec3 offset = item.focusCamPos - item.focusCamTarget;
+    offset.y = 0.0f;
+    float distance = std::max(glm::length(offset), playerDistance * 1.5f + 1.5f);
+    std::vector<CollisionBox> originalBoxes = Scene2Builder::buildCollisionBoxes(scene);
+    std::vector<CollisionBox> boxes = Collision::getWorldBoxes(originalBoxes, scene.objects);
+    glm::vec3 bestPosition = item.focusCamPos;
+    float bestScore = std::numeric_limits<float>::max();
+
+    for (int height = 0; height < 2; height++) {
+        for (int sign = -1; sign <= 1; sign += 2) {
+            glm::vec3 position = item.focusCamTarget + side * distance * static_cast<float>(sign);
+            position += toPlayer * distance * 0.4f;
+            position.y = item.focusCamPos.y + height;
+            bool objectVisible = scene2ViewIsClear(position, item.focusCamTarget, originalBoxes, boxes, item.objectIndex);
+            bool playerVisible = scene2ViewIsClear(position, player.getEyePosition(), originalBoxes, boxes, -1);
+            float score = glm::distance(position, item.focusCamPos) + height * 2.0f;
+            if (!objectVisible || !playerVisible) score += 100.0f;
+            if (score < bestScore) {
+                bestScore = score;
+                bestPosition = position;
+            }
+        }
+    }
+    return bestPosition;
+}
+}
 
 float InteractionSystem::smoothstep01(float u)
 {
@@ -25,9 +77,7 @@ float InteractionSystem::smoothstep01(float u)
 
 float InteractionSystem::evaluateThreePhaseEnvelope(float t)
 {
-    // Phase 1 (0.00 -> 0.40): Smooth ease-in from 0 to 1
-    // Phase 2 (0.40 -> 0.72): Showcase hold at peak 1.0
-    // Phase 3 (0.72 -> 1.00): Smooth ease-out from 1 back to 0
+
     constexpr float kEaseInEnd = 0.40f;
     constexpr float kHoldEnd = 0.72f;
 
@@ -82,13 +132,10 @@ int InteractionSystem::findBestTarget(const Scene& scene, const Player& player) 
         const glm::vec3 toObj = targetCenter - eyePos;
         const float dist = glm::length(toObj);
 
-        // 1) Distance gate (measured eye-to-center)
         if (dist > item.maxDistance || dist < kMinDistanceEpsilon) {
             continue;
         }
 
-        // 2) Hybrid viewing-angle gate:
-        //    a) Horizontal XZ cone keeps interaction responsive for low/high props.
         float cosHoriz = 1.0f;
         glm::vec3 flatToObj(toObj.x, 0.0f, toObj.z);
         const float flatLen = glm::length(flatToObj);
@@ -101,7 +148,6 @@ int InteractionSystem::findBestTarget(const Scene& scene, const Player& player) 
             }
         }
 
-        //    b) 3D cone sanity check rejects staring straight at the floor/ceiling.
         const glm::vec3 dir3D = toObj / dist;
         const float cos3D = glm::dot(playerFwd3D, dir3D);
         const float max3DAngleDeg = std::min(item.maxAngleDeg + kVerticalConeToleranceDeg, kMaxVerticalConeDeg);
@@ -110,7 +156,6 @@ int InteractionSystem::findBestTarget(const Scene& scene, const Player& player) 
             continue;
         }
 
-        // 3) Nearest valid target wins; crosshair alignment breaks near-ties.
         const bool clearlyCloser = dist < (bestDist - kTieBreakDistanceWindow);
         const bool nearTieBetterAim = (std::abs(dist - bestDist) <= kTieBreakDistanceWindow) && (cosHoriz > bestCosHoriz);
         if (bestIdx < 0 || clearlyCloser || nearTieBetterAim) {
@@ -155,7 +200,7 @@ bool InteractionSystem::tryInteract(Scene& scene, const Player& player, Camera& 
     m_lastProgress = 0.0f;
     glm::vec3 focusPosition = item.focusCamPos;
     if (scene.objects[item.objectIndex].id == "s1_popcorn_lid") {
-        // Use the opposite showcase side if the visitor would hide the kettle.
+
         glm::vec3 toCamera = focusPosition - item.focusCamTarget;
         glm::vec3 toPlayer = player.getPosition() - item.focusCamTarget;
         toCamera.y = 0.0f;
@@ -166,6 +211,10 @@ bool InteractionSystem::tryInteract(Scene& scene, const Player& player, Camera& 
         if (forwardDistance > 0.0f && sideDistance < 0.9f) {
             focusPosition.x = 2.0f * item.focusCamTarget.x - focusPosition.x;
         }
+    }
+    else if (scene.objects[item.objectIndex].id.find("s2_") == 0) {
+
+        focusPosition = scene2FocusPosition(scene, item, player);
     }
     camera.enterFocusMode(focusPosition, item.focusCamTarget);
 
@@ -209,7 +258,7 @@ void InteractionSystem::update(float dt, Scene& scene, Camera& camera)
     case AnimationType::Translate: {
         float movement = envelope;
         if (obj.id == "s1_sky_drop_seat") {
-            // Six-second ride: 3.6 seconds up, 1.2 seconds waiting, 1.2 seconds down.
+
             if (t < 0.60f) {
                 movement = smoothstep01(t / 0.60f);
             } else if (t < 0.80f) {
@@ -218,35 +267,11 @@ void InteractionSystem::update(float dt, Scene& scene, Camera& camera)
                 movement = 1.0f - smoothstep01((t - 0.80f) / 0.20f);
             }
         }
-        if (obj.id == "s1_bumper_car") {
-            float pathProgress = 0.0f;
-            float heading = 0.0f;
-            if (t < 0.12f) {
-                // Turn toward the track before starting to drive.
-                heading = 90.0f * smoothstep01(t / 0.12f);
-            } else if (t < 0.88f) {
-                pathProgress = smoothstep01((t - 0.12f) / 0.76f);
-                heading = 90.0f - 360.0f * pathProgress;
-            } else {
-                pathProgress = 1.0f;
-                heading = -270.0f - 90.0f * smoothstep01((t - 0.88f) / 0.12f);
-            }
-            float angle = 2.0f * kPi * pathProgress;
-            float localX = item.animTarget.x * std::sin(angle);
-            float localZ = item.animTarget.z * (1.0f - std::cos(angle));
-            float arenaAngle = glm::radians(obj.baseTransform.rotationDeg.y);
-            // Position offsets are in world space, so turn the path with the arena.
-            obj.interactionOffset.position.x = localX * std::cos(arenaAngle) + localZ * std::sin(arenaAngle);
-            obj.interactionOffset.position.z = -localX * std::sin(arenaAngle) + localZ * std::cos(arenaAngle);
-            obj.interactionOffset.rotationDeg.y = heading;
-        } else {
-            obj.interactionOffset.position = item.animTarget * movement;
-        }
+        obj.interactionOffset.position = item.animTarget * movement;
         break;
     }
     case AnimationType::Rotate: {
-        // Full 360-degree spins ease monotonically 0 -> 360 (landing cleanly back at start);
-        // partial rotations (e.g., hinged doors/lids) use the 3-phase open -> hold -> close curve.
+
         const float rotCurve = isFullRevolutionRotation(item) ? smoothstep01(t) : envelope;
         obj.interactionOffset.rotationDeg = item.animTarget * rotCurve;
         if (obj.id == "s1_ferris_wheel") {
@@ -258,25 +283,25 @@ void InteractionSystem::update(float dt, Scene& scene, Camera& camera)
                 glm::vec3 rotated = start;
                 rotated.x = start.x * std::cos(angle) - start.y * std::sin(angle);
                 rotated.y = start.x * std::sin(angle) + start.y * std::cos(angle);
-                // Move the suspension point around the wheel without tilting the cabin.
+
                 cabin.interactionOffset.position = rotated - start;
             }
         }
         break;
     }
     case AnimationType::Scale: {
-        // Add subtle breathing shimmer during the hold plateau so the scale peak feels alive.
+
         const float holdShimmer = (t >= 0.40f && t < 0.72f)
             ? 0.03f * std::sin((t - 0.40f) * 6.0f * kPi)
             : 0.0f;
         const float scaleWeight = std::clamp(envelope + holdShimmer, 0.0f, 1.05f);
         obj.interactionOffset.scale = glm::mix(glm::vec3(1.0f), item.animTarget, scaleWeight);
         if (obj.id == "s1_ticket_shutter") {
-            // Retract toward the top edge without the generic scale shimmer.
+
             obj.interactionOffset.scale = glm::mix(glm::vec3(1.0f), item.animTarget, envelope);
         }
         if (obj.id == "s1_cotton_candy_floss") {
-            // Clear the old serving, grow a fresh puff, then display the finished candy.
+
             float shrinkAmount = 0.0f;
             if (t < 0.15f) {
                 shrinkAmount = smoothstep01(t / 0.15f);
@@ -313,7 +338,7 @@ void InteractionSystem::cancelActiveInteraction(Scene& scene, Camera& camera)
         if (objIdx >= 0 && objIdx < static_cast<int>(scene.objects.size())) {
             SceneObject& obj = scene.objects[static_cast<size_t>(objIdx)];
             resetObjectInteractionState(obj);
-            // Linked moving parts must also reset when the ride ends or Tab cancels it.
+
             if (obj.id == "s1_ferris_wheel") {
                 for (unsigned int i = 0; i < scene.objects.size(); i++) {
                     if (scene.objects[i].id.find("s1_ferris_cabin_") == 0) {

@@ -1,8 +1,3 @@
-"""Build the simple box geometry used by Scene 1's family entertainment hall.
-
-Run from the repository root after downloading the two credited diffuse images.
-The imported rides and windows are not changed by this script.
-"""
 from pathlib import Path
 import json
 from PIL import Image, ImageDraw, ImageStat
@@ -21,7 +16,6 @@ for index, color in enumerate(colors.values()):
     palette.paste(color, (index*32, 0, index*32+32, 32))
 palette.save(TEXTURES / 'hall_palette.png')
 
-# Keep the downloaded diffuse unchanged; make a warm painted finish from its grain.
 plaster = Image.open(TEXTURES / 'white_plaster_02_diff_2k.jpg').convert('L')
 average = ImageStat.Stat(plaster).mean[0]
 channels = []
@@ -110,7 +104,6 @@ def write_model(name, boxes, quads=None):
     (FOLDER/(name+'.mtl')).write_text('\n'.join(mtl))
     manifest[name] = {'boxes': len(boxes), 'triangles': len(boxes)*12+(len(quads)*2 if quads else 0)}
 
-# The back wall is continuous; only the two side-window openings remain.
 walls = [('plaster', (0,4,-12), (24.2,8,.2)),
          ('plaster', (0,4,12), (24.2,8,.2))]
 for side in [-1,1]:
@@ -167,7 +160,6 @@ write_model('floor_borders', trim)
 
 write_model('daylight', [], [('daylight',[(-.5,-.5,0),(.5,-.5,0),(.5,.5,0),(-.5,.5,0)])])
 
-# Retain the existing low fence's design, enlarged around the ride area.
 fence = []
 def post(x,z):
     fence.extend([('forest',(x,.56,z),(.14,1.12,.14)),

@@ -19,7 +19,7 @@ void Player::setModel(std::shared_ptr<Model> model)
 
 bool Player::loadCharacter()
 {
-    // One character assembled from joint-local, textured OBJ parts (Lab 4).
+
     const char* names[] = {"torso", "head", "upper_arm", "forearm", "thigh", "shin", "shoe"};
     std::array<std::shared_ptr<Model>, PartCount> parts;
     for (size_t i = 0; i < parts.size(); ++i) {
@@ -53,7 +53,6 @@ bool Player::update(const InputManager& input, float dt, const SceneBounds& boun
         return false;
     }
 
-    // Arrow keys turn view
     if (input.isKeyDown(GLFW_KEY_LEFT)) {
         m_yawDeg -= m_turnSpeedDeg * dt;
     }
@@ -87,7 +86,7 @@ bool Player::update(const InputManager& input, float dt, const SceneBounds& boun
 
     const glm::vec3 previousPosition = m_position;
     glm::vec3 displacement(0.0f);
-    // Normalizing stops diagonal movement from being faster than forward movement.
+
     if (glm::length(moveDir) > 0.001f) {
         moveDir = glm::normalize(moveDir);
         displacement = moveDir * m_moveSpeed * std::max(dt, 0.0f);
@@ -103,16 +102,16 @@ bool Player::update(const InputManager& input, float dt, const SceneBounds& boun
 bool Player::moveWithCollisions(glm::vec3 displacement, const SceneBounds& bounds,
     const std::vector<CollisionBox>& obstacles)
 {
-    // The compact character's shoulders, hands and stepping feet stay inside.
+
     const float radius = m_hasCharacter ? 0.45f : 0.35f;
     const float insetX = std::min(radius, (bounds.maxX - bounds.minX) * 0.5f);
     const float insetZ = std::min(radius, (bounds.maxZ - bounds.minZ) * 0.5f);
     bool blocked = Collision::pushOut(m_position, radius, bounds, obstacles);
-    // Small steps prevent crossing a thin fence during a long frame.
+
     int steps = std::max(1, static_cast<int>(std::ceil(glm::length(displacement) / 0.10f)));
     glm::vec3 step = displacement / static_cast<float>(steps);
     for (int i = 0; i < steps; i++) {
-        // Check X and Z separately so a diagonal move can slide along a wall.
+
         glm::vec3 next = m_position;
         next.x = std::clamp(next.x + step.x, bounds.minX + insetX, bounds.maxX - insetX);
         if (next.x != m_position.x + step.x) blocked = true;
@@ -141,7 +140,7 @@ void Player::updateWalk(const glm::vec3& displacement, float dt)
     }
     const float distance = glm::length(displacement);
     const float walkingAmount = std::clamp(distance / (m_moveSpeed * dt), 0.0f, 1.0f);
-    // Ease into walking or back to standing, independently of the frame rate.
+
     m_walkWeight += (walkingAmount - m_walkWeight) * (1.0f - std::exp(-14.0f * dt));
     if (distance > 0.00001f) {
         m_walkPhase = std::fmod(m_walkPhase + distance * 6.2831853f / 2.2f, 6.2831853f);
@@ -167,7 +166,6 @@ void Player::render(const Shader& shader, bool isFirstPerson) const
         return;
     }
 
-    // Preserve the existing fallback for builds without the character assets.
     glm::mat4 modelMat(1.0f);
     modelMat = glm::translate(modelMat, m_position + glm::vec3(0.0f, 0.85f, 0.0f));
     modelMat = glm::rotate(modelMat, glm::radians(90.0f - m_yawDeg), glm::vec3(0.0f, 1.0f, 0.0f));
@@ -186,7 +184,7 @@ void Player::drawPart(const Shader& shader, BodyPart part, const glm::mat4& tran
 
 glm::mat4 Player::legTransform(const glm::mat4& root, const glm::vec3& start, const glm::vec3& end)
 {
-    // Each leg mesh points down in its OBJ file. Rotate it toward the next joint.
+
     const glm::vec3 down(0, -1, 0);
     const glm::vec3 direction = glm::normalize(end - start);
     const glm::vec3 axis = glm::cross(down, direction);
@@ -200,7 +198,7 @@ glm::mat4 Player::legTransform(const glm::mat4& root, const glm::vec3& start, co
 
 void Player::renderCharacter(const Shader& shader) const
 {
-    // Lab-style hierarchical transforms: root -> shoulder/hip -> elbow/knee.
+
     const float weight = m_walkWeight;
     const float bob = weight * (-0.04f + 0.012f * (1.0f - std::cos(2.0f * m_walkPhase)));
     glm::mat4 root = glm::translate(glm::mat4(1), m_position + glm::vec3(0, bob, 0));
@@ -223,9 +221,6 @@ void Player::renderCharacter(const Shader& shader) const
         forearm = glm::rotate(forearm, -0.10f - 0.22f * weight, glm::vec3(1, 0, 0));
         drawPart(shader, Forearm, forearm);
 
-        // Two equal 0.34-unit leg segments. Their knee is on the circle
-        // halfway between hip and ankle, always bent toward the character's
-        // front (including backward walking and strafing).
         const float stepDistance = 0.22f * stride;
         const glm::vec3 hip(sign * 0.115f, 0.80f, 0);
         glm::vec3 ankle = hip + stepDirection * stepDistance;

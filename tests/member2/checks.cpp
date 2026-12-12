@@ -1,6 +1,3 @@
-// Native regression checks: real OpenGL, assets and teammate integration.
-// Test-only access lets us feed deterministic key/mouse snapshots without
-// changing the production input API or sending input to the user's desktop.
 #include <array>
 #include "Shared/Types.h"
 #define private public
@@ -18,6 +15,7 @@
 #include "Member4_InteractionsScene2/Scene2Builder.h"
 #include "Member4_InteractionsScene2/InteractionSystem.h"
 #include "Shared/Scene.h"
+#include "Audio/AudioManager.h"
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <cmath>
@@ -44,11 +42,11 @@ void capture(const std::string& name, int width, int height) {
 }
 void checkInteractionFraming(Scene& scene, Player& player) {
     const char* ids[] = {"s1_ferris_wheel", "s1_sky_drop_seat", "s1_flying_swings_rotor",
-        "s1_bumper_car", "s1_popcorn_lid", "s1_cotton_candy_floss", "s1_ticket_shutter"};
+        "s1_popcorn_lid", "s1_cotton_candy_floss", "s1_ticket_shutter"};
     const char* prefixes[] = {"s1_ferris_", "s1_sky_drop", "s1_flying_swings",
-        "s1_bumper_car", "s1_popcorn_", "s1_cotton_candy", "s1_ticket_"};
+        "s1_popcorn_", "s1_cotton_candy", "s1_ticket_"};
     const glm::vec3 approaches[] = {{-7,0,-4.9f},{-.84f,0,-5.8f},{5.85f,0,-4.55f},
-        {2.13f,0,2.26f},{-7.6f,0,3.1f},{-7.6f,0,7.2f},{4.1f,0,6}};
+        {-7.6f,0,3.1f},{-7.6f,0,7.2f},{4.1f,0,6}};
     for(unsigned int index=0;index<scene.interactables.size();index++) {
         const auto& item=scene.interactables[index];
         const auto& object=scene.objects[item.objectIndex];
@@ -56,7 +54,7 @@ void checkInteractionFraming(Scene& scene, Player& player) {
         glm::vec3 target=object.baseTransform.position+item.targetOffset;
         glm::vec3 approach=target+glm::vec3(0,0,2.2f); approach.y=0;
         bool hall=false;
-        for(int i=0;i<7;i++) if(object.id==ids[i]) {prefix=prefixes[i];approach=approaches[i];hall=true;}
+        for(int i=0;i<6;i++) if(object.id==ids[i]) {prefix=prefixes[i];approach=approaches[i];hall=true;}
         if(object.id=="s2_claw_machine") approach={-2.5f,0,.33f};
         if(object.id=="s2_king_julien") approach={2.2f,0,-.4f};
         float yaw=glm::degrees(std::atan2(target.z-approach.z,target.x-approach.x));
@@ -102,6 +100,89 @@ void checkInteractionFraming(Scene& scene, Player& player) {
         require(camera.getPosition(player,scene.bounds,normal).x < -7.6f,"popcorn uses opposite side when visitor hides kettle");
         system.cancelActiveInteraction(scene,camera);
     }
+}
+void checkScene2CloseViews(Scene& scene, Player& player, Shader& shader) {
+    std::vector<CollisionBox> boxes = Collision::getWorldBoxes(
+        Scene2Builder::buildCollisionBoxes(scene), scene.objects);
+    int tested = 0;
+    for (unsigned int index = 0; index < scene.interactables.size(); index++) {
+        const Interactable& item = scene.interactables[index];
+        const SceneObject& object = scene.objects[item.objectIndex];
+        glm::vec3 target = object.baseTransform.position + item.targetOffset;
+        int approaches = 0;
+        for (int direction = 0; direction < 8; direction++) {
+            float angle = glm::radians(direction * 45.0f);
+            glm::vec3 position;
+            bool found = false;
+            for (float distance = 0.5f; distance < 3.0f; distance += 0.05f) {
+                position = target + glm::vec3(std::cos(angle), 0, std::sin(angle)) * distance;
+                position.y = 0;
+                if (!Collision::isBlocked(position, 0.45f, boxes)) { found = true; break; }
+            }
+            if (!found) continue;
+            float yaw = glm::degrees(std::atan2(target.z-position.z, target.x-position.x));
+            player.resetToSpawn(position, yaw);
+            Camera camera;
+            camera.setViewMode(CameraMode::FirstPerson);
+            settle(camera, player, scene.bounds);
+            InteractionSystem system;
+            require(system.tryInteract(scene, player, camera), "close Scene 2 approach triggers");
+            require(system.getActiveInteractableIndex() == index, "close test selects intended object");
+            float previous = 0;
+            float phases[] = {0.2f, 0.6f, 0.85f};
+            for (int phase = 0; phase < 3; phase++) {
+                system.update((phases[phase]-previous)*item.duration, scene, camera);
+                previous = phases[phase];
+                settle(camera, player, scene.bounds);
+                HorrorState normal;
+                glm::mat4 view = camera.getViewMatrix(player, scene.bounds, normal);
+                glm::mat4 projection = camera.getProjectionMatrix(16.0f/9.0f);
+                for (float height : {0.05f, 1.82f}) {
+                    glm::vec4 point = projection * view * glm::vec4(position+glm::vec3(0,height,0),1);
+                    point /= point.w;
+                    require(std::abs(point.x)<0.98f && std::abs(point.y)<0.98f, "whole spectator fits close Scene 2 view");
+                }
+                glViewport(0,0,1280,720); glEnable(GL_DEPTH_TEST);
+                shader.use(); shader.setMat4("uView",view); shader.setMat4("uProjection",projection);
+                shader.setVec3("uViewPos",camera.getPosition(player,scene.bounds,normal));
+                LightManager lights; lights.applyToShader(shader,scene,normal);
+                GLuint samples[2]; glGenQueries(2,samples);
+                GLuint count[2] = {};
+                for (int withPlayer = 0; withPlayer < 2; withPlayer++) {
+                    glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+                    if (withPlayer) player.render(shader,false);
+                    shader.setMat4("uModel",object.getFinalModelMatrix());
+                    shader.setVec3("uColorTint",object.colorTint);
+                    glBeginQuery(GL_SAMPLES_PASSED,samples[withPlayer]);
+                    object.model->draw(shader);
+                    glEndQuery(GL_SAMPLES_PASSED);
+                    glGetQueryObjectuiv(samples[withPlayer],GL_QUERY_RESULT,&count[withPlayer]);
+                }
+                glDeleteQueries(2,samples);
+                if (count[0]<50 || count[1]<count[0]*0.90f) {
+                    throw std::runtime_error("Visitor obscures "+object.id+" approach "+std::to_string(direction)+
+                        " visible ratio "+std::to_string(float(count[1])/std::max(1u,count[0])));
+                }
+                require(true,"visitor hides less than ten percent of animated model");
+                if (direction == 2 && phase == 1) {
+                    glClearColor(.11f,.14f,.18f,1); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+                    for (const SceneObject& part : scene.objects) if (part.model) {
+                        shader.setMat4("uModel",part.getFinalModelMatrix()); shader.setVec3("uColorTint",part.colorTint);
+                        part.model->draw(shader);
+                    }
+                    player.render(shader,false);
+                    capture(object.id+"-close",1280,720);
+                }
+            }
+            require(near(position,player.getPosition()) && player.getYawDeg()==yaw, "spectator camera never moves or turns player");
+            system.cancelActiveInteraction(scene,camera); settle(camera,player,scene.bounds);
+            require(camera.isFirstPerson(),"close view cancellation restores navigation");
+            approaches++; tested++;
+        }
+        require(approaches>=4,"close views cover multiple sides of every Scene 2 interaction");
+    }
+    require(glGetError()==GL_NO_ERROR,"Scene 2 close-view rendering has no OpenGL errors");
+    std::cout << "Scene 2 close approaches checked: " << tested << '\n';
 }
 void runChecks() {
     std::filesystem::create_directories("build/member2-review");
@@ -197,14 +278,49 @@ void runChecks() {
     }
     camera.enterFocusMode({1,2,3},{0,1,0});
     require(!ui.update(input,camera),"UI ignores clicks while interacting");
+    AudioManager audio;
+    const int audioKeys[] = {GLFW_KEY_MINUS,GLFW_KEY_EQUAL,GLFW_KEY_KP_SUBTRACT,GLFW_KEY_KP_ADD};
+    for (int i=0;i<4;i++) {
+        input=InputManager{}; input.m_currentKeys[audioKeys[i]]=true;
+        ui.updateAudio(input,audio);
+        float expected = i%2==0 ? 0.9f : 1.0f;
+        require(std::abs(audio.getVolume()-expected)<0.001f,"keyboard volume changes by ten percent during focus");
+        input.m_previousKeys=input.m_currentKeys;
+        ui.updateAudio(input,audio);
+        require(std::abs(audio.getVolume()-expected)<0.001f,"held volume key does not change every frame");
+    }
+    input=InputManager{}; input.m_currentKeys[GLFW_KEY_M]=true;
+    ui.updateAudio(input,audio);
+    require(audio.isMuted() && camera.isInFocusMode(),"M mutes without interrupting interaction camera");
+    input.m_previousKeys=input.m_currentKeys; ui.updateAudio(input,audio);
+    require(audio.isMuted(),"holding M does not repeatedly toggle mute");
+    for (int width : {1280,600}) {
+        audio.setMuted(false); audio.setVolume(1.0f);
+        for (int button=0;button<3;button++) {
+            input=InputManager{}; input.m_width=width; input.m_height=720;
+            const float offsets[]={28,88,230};
+            input.m_mouseX=width-340+offsets[button]; input.m_mouseY=648;
+            input.m_mouseDown=true; ui.updateAudio(input,audio);
+            if (button==0) require(std::abs(audio.getVolume()-0.9f)<0.001f,"click volume down at wide/narrow sizes");
+            if (button==1) require(std::abs(audio.getVolume()-1.0f)<0.001f,"click volume up at wide/narrow sizes");
+            if (button==2) require(audio.isMuted(),"click mute at wide/narrow sizes");
+        }
+    }
     camera.resetForScene(); player.resetToSpawn({0,0,6},-90); settle(camera,player,bounds);
     require(!camera.isInFocusMode() && !camera.isTransitioning(),"scene reset clears focus and transition");
     Shader shader; require(shader.loadFromFiles("shaders/lit.vert","shaders/lit.frag"),"lighting shader loads");
     std::array<Scene,2> scenes={Scene1Builder::build(),Scene2Builder::build()};
+    require(scenes[0].findObjectIndex("s1_bumper_cars")>=0 && scenes[0].findObjectIndex("s1_bumper_car")>=0,
+        "static bumper-car models remain in scene");
+    require(scenes[0].interactables.size()==6,"six Scene 1 interactions remain after car removal");
+    for (const Interactable& item : scenes[0].interactables) {
+        require(scenes[0].objects[item.objectIndex].id!="s1_bumper_car","car is not registered as an interaction target");
+    }
     LightManager lights;
     for(int sceneIndex=0;sceneIndex<2;++sceneIndex) {
         Scene& scene=scenes[sceneIndex];
         checkInteractionFraming(scene,player);
+        if (sceneIndex == 1) checkScene2CloseViews(scene,player,shader);
         player.resetToSpawn(scene.playerSpawn,scene.playerYawDeg);
         for(auto mode:modes) {
             camera.setViewMode(mode); settle(camera,player,scene.bounds);
@@ -225,7 +341,7 @@ void runChecks() {
             require(glGetError()==GL_NO_ERROR,"render completes without OpenGL errors");
             capture("scene"+std::to_string(sceneIndex+1)+"-view"+std::to_string(static_cast<int>(mode)),1280,720);
         }
-        // Real Member 4 interaction: all previous camera modes survive cancellation.
+
         for(auto mode:modes) {
             player.resetToSpawn(sceneIndex==0?glm::vec3(-0.84f,0,-5.8f):glm::vec3(0,0,-2.5f),-90);
             camera.setViewMode(mode); settle(camera,player,scene.bounds);
@@ -256,9 +372,8 @@ void runChecks() {
     glViewport(0,0,600,720); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
     ui.render(600,720,CameraMode::Top,true,true); capture("ui-narrow",600,720);
     glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
-    ui.render(600,720,CameraMode::InteractionFocus,false,false); capture("ui-focus",600,720);
+    ui.render(600,720,CameraMode::InteractionFocus,false,false,0.4f,true); capture("ui-focus",600,720);
 
-    // Walking follows actual displacement, not held keys or frame count.
     const SceneBounds walkBounds{-100,100,-100,100};
     for(int fps:{30,60,144}) {
         player.resetToSpawn({0,0,0},90);

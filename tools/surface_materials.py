@@ -1,8 +1,6 @@
-"""Small, repeatable surface images used by the offline asset tools."""
 import math
 import random
 from PIL import Image
-
 
 def make_surface(color, kind='metal', width=256, height=256):
     image = Image.new('RGB', (width, height))

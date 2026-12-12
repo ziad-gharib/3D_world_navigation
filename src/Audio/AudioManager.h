@@ -1,13 +1,7 @@
 #pragma once
 
 #include <memory>
-
-// ============================================================================
-// Bonus: AudioManager (Member 4)
-// Multi-channel PCM mixer (Windows winmm waveOut) loading .wav cues from
-// assets/audio/ with cooldown guards, smooth normal/horror ambient crossfade,
-// mute control, and graceful silent fallback if audio assets are absent.
-// ============================================================================
+#include <string>
 
 class AudioManager {
 public:
@@ -21,7 +15,9 @@ public:
     void update(float dt);
 
     void playFootstep();
-    void playInteraction();
+    void playInteraction(const std::string& objectId);
+    void stopInteraction();
+    void setScene(int sceneIndex);
     void playBoundaryHit();
     void playCameraSwitch();
     void playSceneSwitch();
@@ -30,6 +26,8 @@ public:
     void setMuted(bool muted);
     void toggleMute();
     bool isMuted() const { return m_muted; }
+    void setVolume(float volume);
+    float getVolume() const { return m_volume; }
 
 private:
     struct Impl;
@@ -37,7 +35,10 @@ private:
 
     bool m_initialized = false;
     bool m_muted = false;
+    float m_volume = 1.0f;
     bool m_horrorActive = false;
+    bool m_arcadeActive = false;
+    bool m_interactionActive = false;
     float m_footstepCooldown = 0.0f;
     float m_boundaryCooldown = 0.0f;
 };

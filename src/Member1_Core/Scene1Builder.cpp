@@ -11,7 +11,6 @@ Scene build()
     scene.playerSpawn = {0.0f, 0.0f, 8.1f};
     scene.playerYawDeg = -90.0f;
 
-    // Ground plane
     {
         SceneObject ground;
         ground.id = "s1_ground";
@@ -20,7 +19,6 @@ Scene build()
         scene.objects.push_back(ground);
     }
 
-    // Simple textured boxes form the public hall, its panels, columns and beams.
     std::string hallParts[6] = {
         "walls", "ceiling", "wall_panels", "columns_beams",
         "ceiling_lights", "floor_borders"
@@ -50,7 +48,6 @@ Scene build()
         scene.objects.push_back(view);
     }
 
-    // Downloaded windows, prepared with the supplied BaseColor texture.
     SceneObject leftWindow;
     leftWindow.id = "s1_window_left";
     leftWindow.model = Model::loadFromFile("assets/models/scene1/window/prepared/window_1.obj");
@@ -69,8 +66,6 @@ Scene build()
     rightWindow.allowHorrorMotion = false;
     scene.objects.push_back(rightWindow);
 
-    // Reference layout: tall rides at the back, stalls on the left,
-    // bumper cars on the right, entrance in front and tickets to its right.
     SceneObject ferrisFrame;
     ferrisFrame.id = "s1_ferris_frame";
     ferrisFrame.model = Model::loadFromFile("assets/models/scene1/game_pack/prepared/ferris_wheel/frame.obj");
@@ -101,7 +96,6 @@ Scene build()
     ferrisInteraction.promptLabel = "Start the Ferris Wheel";
     scene.interactables.push_back(ferrisInteraction);
 
-    // Each cabin file is centred on its suspension point (see parts.json).
     glm::vec3 cabinOffsets[16] = {
         {0.0000000f, 5.2680383f, -1.7261171f},
         {7.6451880f, 6.8122393f, -1.7261171f},
@@ -140,7 +134,6 @@ Scene build()
     skyDrop.allowHorrorMotion = false;
     scene.objects.push_back(skyDrop);
 
-    // The seat file has its own origin. Use the assembly offset from parts.json.
     SceneObject skyDropSeat;
     skyDropSeat.id = "s1_sky_drop_seat";
     skyDropSeat.model = Model::loadFromFile("assets/models/scene1/game_pack/prepared/sky_drop/seat.obj");
@@ -196,7 +189,7 @@ Scene build()
     bumperCars.id = "s1_bumper_cars";
     bumperCars.model = Model::loadFromFile("assets/models/scene1/game_pack/prepared/bumper_cars/arena.obj");
     bumperCars.baseTransform.position = {6.6f, 0.0f, 0.5f};
-    // Turn the logo side diagonally toward the central walkway.
+
     bumperCars.baseTransform.rotationDeg.y = -45.0f;
     bumperCars.baseTransform.scale = {0.17f, 0.17f, 0.17f};
     bumperCars.allowHorrorMotion = false;
@@ -212,23 +205,6 @@ Scene build()
     bumperCar.baseTransform.position += rotatedCarOffset * bumperCars.baseTransform.scale;
     bumperCar.allowHorrorMotion = false;
     scene.objects.push_back(bumperCar);
-
-    Interactable bumperInteraction;
-    bumperInteraction.objectIndex = static_cast<int>(scene.objects.size()) - 1;
-    // Aim at the centre of the visible logo, using the arena's rotation and scale.
-    glm::vec3 logoOffset(-4.2304f, 10.0618f, 11.0306f);
-    glm::vec3 rotatedLogoOffset = glm::vec3(arenaRotation * glm::vec4(logoOffset, 0.0f));
-    glm::vec3 bumperLogo = bumperCars.baseTransform.position + rotatedLogoOffset * bumperCars.baseTransform.scale;
-    bumperInteraction.targetOffset = bumperLogo - bumperCar.baseTransform.position;
-    bumperInteraction.maxDistance = 3.0f;
-    bumperInteraction.maxAngleDeg = 40.0f;
-    bumperInteraction.focusCamPos = {2.0f, 3.1f, 4.6f};
-    bumperInteraction.focusCamTarget = {6.5f, 1.0f, 0.5f};
-    bumperInteraction.animType = AnimationType::Translate;
-    bumperInteraction.animTarget = {0.55f, 0.0f, 0.55f};
-    bumperInteraction.duration = 8.0f;
-    bumperInteraction.promptLabel = "Drive the Bumper Car";
-    scene.interactables.push_back(bumperInteraction);
 
     SceneObject popcorn;
     popcorn.id = "s1_popcorn_cart";
@@ -272,7 +248,7 @@ Scene build()
     cottonHead.id = "s1_cotton_candy_head";
     cottonHead.model = Model::loadFromFile("assets/models/scene1/cottoncandy_cart/prepared/head.obj");
     cottonHead.baseTransform = cottonCandy.baseTransform;
-    // Parent yaw is -90 degrees: local (x, y, z) becomes (-z, y, x).
+
     glm::vec3 headOffset(-1.1769569f, 3.3738794f, -0.0089305f);
     cottonHead.baseTransform.position += headOffset * cottonCandy.baseTransform.scale;
     cottonHead.allowHorrorMotion = false;
@@ -311,7 +287,7 @@ Scene build()
     ticketBooth.id = "s1_ticket_booth";
     ticketBooth.model = Model::loadFromFile("assets/models/scene1/ticket_booth/prepared/model.obj");
     ticketBooth.baseTransform.position = {6.7f, 0.19f, 6.1f};
-    // Face the shutter toward the central aisle, instead of the front fence.
+
     ticketBooth.baseTransform.rotationDeg.y = -90.0f;
     ticketBooth.baseTransform.scale = {0.01f, 0.01f, 0.01f};
     ticketBooth.allowHorrorMotion = false;
@@ -348,16 +324,12 @@ Scene build()
     ticketInteraction.promptLabel = "Open the Ticket Shutter";
     scene.interactables.push_back(ticketInteraction);
 
-    // Modern fence is a project-authored environment asset, separate from the eight props.
     SceneObject fence;
     fence.id = "s1_modern_fence";
     fence.model = Model::loadFromFile("assets/models/scene1/family_hall/fence.obj");
     fence.allowHorrorMotion = false;
     scene.objects.push_back(fence);
 
-    // Seven Scene 1 interactions share Member 4's distance, angle and E-key flow.
-
-    // Starter 3 light sources (Directional, Point, Spotlight)
     scene.dirLight.direction = {-0.35f, -1.0f, -0.25f};
     scene.dirLight.color = {1.0f, 0.97f, 0.91f};
     scene.dirLight.intensity = 0.38f;
@@ -377,7 +349,7 @@ Scene build()
 std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
 {
     std::vector<CollisionBox> boxes;
-    // Room-unit footprints include each imported model's original scale and yaw.
+
     Collision::addBox(boxes, scene, "s1_ferris_frame", {-2.59f, 0, -1.32f}, {2.59f, 5.38f, 1.32f});
     Collision::addBox(boxes, scene, "s1_sky_drop", {-1.48f, 0, -1.40f}, {1.48f, 4.89f, 1.40f});
     Collision::addBox(boxes, scene, "s1_flying_swings", {-2.01f, 0, -2.01f}, {2.01f, 4.65f, 2.01f});
@@ -386,17 +358,14 @@ std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
     Collision::addBox(boxes, scene, "s1_cotton_candy", {-1.15f, 0, -0.47f}, {1.15f, 2.21f, 0.47f});
     Collision::addBox(boxes, scene, "s1_ticket_booth", {-1.21f, -0.19f, -1.31f}, {1.21f, 2.98f, 1.19f});
 
-    // Only the entrance posts are solid. The centre and low floor plate stay open.
     Collision::addBox(boxes, scene, "s1_entrance_arch", {-2.36f, 0, -0.73f}, {-1.29f, 2.0f, 0.73f});
     Collision::addBox(boxes, scene, "s1_entrance_arch", {1.29f, 0, -0.73f}, {2.36f, 2.0f, 0.73f});
 
-    // Four fence sections leave the same gateway as the visible fence model.
     Collision::addBox(boxes, scene, "s1_modern_fence", {-10.45f, 0, -10.38f}, {-10.25f, 1.2f, 8.60f});
     Collision::addBox(boxes, scene, "s1_modern_fence", {10.25f, 0, -10.38f}, {10.45f, 1.2f, 8.60f});
     Collision::addBox(boxes, scene, "s1_modern_fence", {-10.45f, 0, 8.40f}, {-2.55f, 1.2f, 8.60f});
     Collision::addBox(boxes, scene, "s1_modern_fence", {2.55f, 0, 8.40f}, {10.45f, 1.2f, 8.60f});
 
-    // Column bases project slightly farther into the room than the wall limit.
     for (int side = -1; side <= 1; side += 2) {
         float x = side * 11.45f;
         for (int row = -1; row <= 1; row++) {
@@ -411,4 +380,4 @@ std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
     return boxes;
 }
 
-} // namespace Scene1Builder
+}

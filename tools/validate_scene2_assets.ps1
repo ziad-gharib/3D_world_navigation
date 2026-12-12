@@ -1,20 +1,3 @@
-<#
-.SYNOPSIS
-    Validates Scene 2 (and cross-scene) Wavefront .obj / .mtl 3D assets for WorldNav3D.
-.DESCRIPTION
-    Checks:
-      1. Model count in assets/models/scene2 (>= 8 unique .obj models required).
-      2. Zero duplicates across scene1, scene2, and player (by filename and SHA-256 hash).
-      3. OBJ geometry health: vertices (v), UVs (vt), normals (vn), faces (f), mtllib.
-      4. 3D bounding box (W x H x D), pivot Y check, suggested scale to ~1.8m, and targetOffset.
-      5. MTL material hygiene: verifies map_Kd diffuse texture exists and uses relative paths.
-         Use -FixPaths to automatically rewrite broken absolute map_Kd paths to relative paths
-         when the matching texture file is found inside the model directory.
-.EXAMPLE
-    .\tools\validate_scene2_assets.ps1
-    .\tools\validate_scene2_assets.ps1 -FixPaths
-#>
-
 param(
     [string]$AssetsRoot = (Join-Path $PSScriptRoot "..\assets\models"),
     [switch]$FixPaths,
@@ -50,7 +33,6 @@ Write-Host ""
 $errors = 0
 $warnings = 0
 
-# Collect all .obj files across player, scene1, scene2
 $allObjFiles = @()
 foreach ($scope in @(
     @{ Name = "player"; Path = $playerDir },
@@ -73,9 +55,6 @@ foreach ($scope in @(
 
 $scene2Objs = @($allObjFiles | Where-Object { $_.Scope -eq "scene2" })
 
-# ----------------------------------------------------------------------------
-# 1. Model Count Check
-# ----------------------------------------------------------------------------
 Write-Host "[1/3] Model Count Check (Scene 2)" -ForegroundColor White
 if ($scene2Objs.Count -eq 0) {
     Write-Warn "No .obj files found under $scene2Dir yet. Drop downloaded .obj/.mtl/texture folders into assets/models/scene2/<model_name>/ and re-run."
@@ -88,9 +67,6 @@ if ($scene2Objs.Count -eq 0) {
 }
 Write-Host ""
 
-# ----------------------------------------------------------------------------
-# 2. Cross-Scene Zero-Duplicate Check (Filename & Content Hash)
-# ----------------------------------------------------------------------------
 Write-Host "[2/3] Zero-Duplicate Audit (player + scene1 + scene2)" -ForegroundColor White
 $dupFound = $false
 
@@ -115,9 +91,6 @@ if (-not $dupFound) {
 }
 Write-Host ""
 
-# ----------------------------------------------------------------------------
-# 3. Per-Model OBJ Geometry, Bounds & MTL Texture Validation (Scene 2)
-# ----------------------------------------------------------------------------
 Write-Host "[3/3] Scene 2 OBJ & MTL Inspection" -ForegroundColor White
 
 foreach ($entry in $scene2Objs) {
@@ -207,7 +180,6 @@ foreach ($entry in $scene2Objs) {
         }
     }
 
-    # Validate MTL files and map_Kd diffuse textures
     if ($mtllibs.Count -eq 0) {
         Write-Fail "No 'mtllib' referenced in OBJ — model has no material/texture definition!"
         $errors++
@@ -242,7 +214,7 @@ foreach ($entry in $scene2Objs) {
 
             if ($mTrim -match "^map_Kd\s+(.+)$") {
                 $texSpec = $Matches[1].Trim()
-                # Strip optional MTL texture flags like -s / -o / -bm if present; take final path token if no spaces
+
                 $texPathToken = $texSpec
                 $isAbsolute = [System.IO.Path]::IsPathRooted($texPathToken) -or ($texPathToken -match "^[A-Za-z]:[/\\]")
 

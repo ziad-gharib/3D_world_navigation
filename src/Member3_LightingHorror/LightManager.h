@@ -27,8 +27,5 @@ private:
     SceneLightingRuntime& runtimeFor(Scene& scene);
     static const char* presetName(int presetIndex);
 
-    // Each scene retains its own preset and immutable builder-authored baseline.
-    // Scene instances live for the full application lifetime, so their addresses
-    // are stable keys here.
     std::unordered_map<const Scene*, SceneLightingRuntime> m_sceneRuntime;
 };

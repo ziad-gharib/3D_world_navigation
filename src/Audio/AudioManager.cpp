@@ -31,18 +31,28 @@ constexpr size_t kMaxSimultaneousVoices = 16;
 
 enum class ClipId : size_t {
     AmbientNormal = 0,
+    AmbientArcade,
     AmbientHorror,
     Footstep,
-    Interact,
     BoundaryBump,
     CameraSwitch,
     SceneSwitch,
     HorrorStinger,
+    FerrisWheel,
+    SkyDrop,
+    FlyingSwings,
+    Popcorn,
+    CottonCandy,
+    TicketShutter,
+    ArcadeCabinet,
+    ClawMachine,
+    PrizeTrophy,
+    Statue,
     Count
 };
 
 struct SoundClip {
-    // Interleaved 44.1 kHz stereo float samples in [-1.0, 1.0]
+
     std::vector<float> samples;
     bool loaded() const { return !samples.empty(); }
 };
@@ -121,7 +131,6 @@ bool loadWavFile(const std::string& path, SoundClip& outClip)
             dataSize = chunkSize;
         }
 
-        // RIFF chunks are word-aligned
         offset = chunkDataOff + chunkSize + (chunkSize & 1u);
     }
 
@@ -138,7 +147,6 @@ bool loadWavFile(const std::string& path, SoundClip& outClip)
         return false;
     }
 
-    // Decode into stereo float buffer at source sample rate
     std::vector<float> srcStereo(srcFrameCount * 2);
     for (size_t i = 0; i < srcFrameCount; ++i) {
         const uint8_t* framePtr = dataPtr + i * bytesPerSample * numChannels;
@@ -164,7 +172,6 @@ bool loadWavFile(const std::string& path, SoundClip& outClip)
         return true;
     }
 
-    // Linear resample to 44.1 kHz stereo
     const double ratio = static_cast<double>(sampleRate) / static_cast<double>(kSampleRate);
     const size_t dstFrameCount = std::max<size_t>(1, static_cast<size_t>(std::llround(srcFrameCount / ratio)));
     outClip.samples.resize(dstFrameCount * 2);
@@ -179,7 +186,7 @@ bool loadWavFile(const std::string& path, SoundClip& outClip)
     return true;
 }
 
-} // namespace
+}
 
 struct AudioManager::Impl {
     std::array<SoundClip, static_cast<size_t>(ClipId::Count)> clips;
@@ -188,7 +195,9 @@ struct AudioManager::Impl {
 
     std::atomic<bool> running{false};
     std::atomic<bool> muted{false};
+    std::atomic<float> masterVolume{1.0f};
     std::atomic<float> normalAmbientGain{0.26f};
+    std::atomic<float> arcadeAmbientGain{0.0f};
     std::atomic<float> horrorAmbientGain{0.0f};
     std::thread mixerThread;
 
@@ -206,7 +215,7 @@ struct AudioManager::Impl {
         }
         std::lock_guard<std::mutex> lock(voiceMutex);
         if (voices.size() >= kMaxSimultaneousVoices) {
-            // Evict oldest non-looping voice if saturated
+
             for (auto it = voices.begin(); it != voices.end(); ++it) {
                 if (!it->looping) {
                     voices.erase(it);
@@ -226,7 +235,9 @@ struct AudioManager::Impl {
     {
         std::array<float, kBufferFrames * kChannels> accum{};
         const bool isMuted = muted.load(std::memory_order_relaxed);
+        const float volume = masterVolume.load(std::memory_order_relaxed);
         const float normGain = normalAmbientGain.load(std::memory_order_relaxed);
+        const float arcadeGain = arcadeAmbientGain.load(std::memory_order_relaxed);
         const float horrGain = horrorAmbientGain.load(std::memory_order_relaxed);
 
         {
@@ -243,6 +254,8 @@ struct AudioManager::Impl {
                 float effectiveGain = voice.gain;
                 if (voice.clip == ClipId::AmbientNormal) {
                     effectiveGain = normGain;
+                } else if (voice.clip == ClipId::AmbientArcade) {
+                    effectiveGain = arcadeGain;
                 } else if (voice.clip == ClipId::AmbientHorror) {
                     effectiveGain = horrGain;
                 }
@@ -273,7 +286,7 @@ struct AudioManager::Impl {
         }
 
         for (int i = 0; i < frameCount * kChannels; ++i) {
-            const float clamped = std::clamp(accum[static_cast<size_t>(i)], -1.0f, 1.0f);
+            const float clamped = std::clamp(accum[static_cast<size_t>(i)] * volume, -1.0f, 1.0f);
             outInterleaved[i] = static_cast<int16_t>(std::lround(clamped * 32767.0f));
         }
     }
@@ -317,16 +330,28 @@ void AudioManager::initialize()
     }
 
     m_impl = std::make_unique<Impl>();
+    m_impl->muted.store(m_muted, std::memory_order_relaxed);
+    m_impl->masterVolume.store(m_volume, std::memory_order_relaxed);
 
     const std::array<std::pair<ClipId, const char*>, static_cast<size_t>(ClipId::Count)> manifest = {{
-        {ClipId::AmbientNormal, "assets/audio/ambient_normal.wav"},
-        {ClipId::AmbientHorror, "assets/audio/ambient_horror.wav"},
-        {ClipId::Footstep,      "assets/audio/footstep.wav"},
-        {ClipId::Interact,      "assets/audio/interact.wav"},
-        {ClipId::BoundaryBump,  "assets/audio/boundary_bump.wav"},
-        {ClipId::CameraSwitch,  "assets/audio/camera_switch.wav"},
-        {ClipId::SceneSwitch,   "assets/audio/scene_switch.wav"},
-        {ClipId::HorrorStinger, "assets/audio/horror_stinger.wav"}
+        {ClipId::AmbientNormal, "assets/audio/hall_carnival_loop.wav"},
+        {ClipId::AmbientArcade, "assets/audio/arcade_music_loop.wav"},
+        {ClipId::AmbientHorror, "assets/audio/horror_room_loop.wav"},
+        {ClipId::Footstep,      "assets/audio/tile_step.wav"},
+        {ClipId::BoundaryBump,  "assets/audio/soft_bump.wav"},
+        {ClipId::CameraSwitch,  "assets/audio/ui_click.wav"},
+        {ClipId::SceneSwitch,   "assets/audio/scene_chime.wav"},
+        {ClipId::HorrorStinger, "assets/audio/horror_transition.wav"},
+        {ClipId::FerrisWheel,   "assets/audio/ferris_motor.wav"},
+        {ClipId::SkyDrop,       "assets/audio/drop_tower.wav"},
+        {ClipId::FlyingSwings,  "assets/audio/swings_motor.wav"},
+        {ClipId::Popcorn,       "assets/audio/popcorn_machine.wav"},
+        {ClipId::CottonCandy,   "assets/audio/candy_spinner.wav"},
+        {ClipId::TicketShutter,"assets/audio/ticket_shutter.wav"},
+        {ClipId::ArcadeCabinet, "assets/audio/arcade_play.wav"},
+        {ClipId::ClawMachine,   "assets/audio/claw_lift.wav"},
+        {ClipId::PrizeTrophy,   "assets/audio/prize_spin.wav"},
+        {ClipId::Statue,        "assets/audio/statue_magic.wav"}
     }};
 
     int loadedCount = 0;
@@ -344,12 +369,14 @@ void AudioManager::initialize()
         return;
     }
 
-    // Register looping ambient beds (volumes smoothly crossfaded in update())
     if (m_impl->clips[static_cast<size_t>(ClipId::AmbientNormal)].loaded()) {
         m_impl->voices.push_back(ActiveVoice{ClipId::AmbientNormal, 0, 0.26f, true});
     }
     if (m_impl->clips[static_cast<size_t>(ClipId::AmbientHorror)].loaded()) {
         m_impl->voices.push_back(ActiveVoice{ClipId::AmbientHorror, 0, 0.0f, true});
+    }
+    if (m_impl->clips[static_cast<size_t>(ClipId::AmbientArcade)].loaded()) {
+        m_impl->voices.push_back(ActiveVoice{ClipId::AmbientArcade, 0, 0.0f, true});
     }
 
 #ifdef _WIN32
@@ -432,6 +459,7 @@ void AudioManager::shutdown()
 
     m_impl.reset();
     m_initialized = false;
+    m_interactionActive = false;
 }
 
 void AudioManager::update(float dt)
@@ -443,14 +471,22 @@ void AudioManager::update(float dt)
         return;
     }
 
-    // Smoothly crossfade between cheerful arcade ambience and eerie horror drone
-    const float targetNormal = m_horrorActive ? 0.0f : 0.26f;
+    float musicGain = 0.26f;
+    if (m_interactionActive) musicGain = 0.14f;
+    float targetNormal = 0.0f;
+    float targetArcade = 0.0f;
+    if (!m_horrorActive) {
+        if (m_arcadeActive) targetArcade = musicGain;
+        else targetNormal = musicGain;
+    }
     const float targetHorror = m_horrorActive ? 0.42f : 0.0f;
     const float step = std::clamp(dt * 2.5f, 0.0f, 1.0f);
 
     const float curNormal = m_impl->normalAmbientGain.load(std::memory_order_relaxed);
+    const float curArcade = m_impl->arcadeAmbientGain.load(std::memory_order_relaxed);
     const float curHorror = m_impl->horrorAmbientGain.load(std::memory_order_relaxed);
     m_impl->normalAmbientGain.store(curNormal + (targetNormal - curNormal) * step, std::memory_order_relaxed);
+    m_impl->arcadeAmbientGain.store(curArcade + (targetArcade - curArcade) * step, std::memory_order_relaxed);
     m_impl->horrorAmbientGain.store(curHorror + (targetHorror - curHorror) * step, std::memory_order_relaxed);
 }
 
@@ -463,12 +499,45 @@ void AudioManager::playFootstep()
     m_impl->spawnOneShot(ClipId::Footstep, 0.55f);
 }
 
-void AudioManager::playInteraction()
+void AudioManager::playInteraction(const std::string& objectId)
 {
     if (!m_initialized || !m_impl) {
         return;
     }
-    m_impl->spawnOneShot(ClipId::Interact, 0.72f);
+    ClipId clip = ClipId::Count;
+    if (objectId == "s1_ferris_wheel") clip = ClipId::FerrisWheel;
+    else if (objectId == "s1_sky_drop_seat") clip = ClipId::SkyDrop;
+    else if (objectId == "s1_flying_swings_rotor") clip = ClipId::FlyingSwings;
+    else if (objectId == "s1_popcorn_lid") clip = ClipId::Popcorn;
+    else if (objectId == "s1_cotton_candy_floss") clip = ClipId::CottonCandy;
+    else if (objectId == "s1_ticket_shutter") clip = ClipId::TicketShutter;
+    else if (objectId == "s2_arcade_cabinet") clip = ClipId::ArcadeCabinet;
+    else if (objectId == "s2_claw_machine" || objectId == "s2_air_hockey") clip = ClipId::ClawMachine;
+    else if (objectId == "s2_pacman_trophy") clip = ClipId::PrizeTrophy;
+    else if (objectId == "s2_king_julien") clip = ClipId::Statue;
+    if (clip == ClipId::Count) return;
+    stopInteraction();
+    m_interactionActive = true;
+    m_impl->spawnOneShot(clip, 0.65f);
+}
+
+void AudioManager::stopInteraction()
+{
+    m_interactionActive = false;
+    if (!m_impl) return;
+    std::lock_guard<std::mutex> lock(m_impl->voiceMutex);
+    for (unsigned int i = 0; i < m_impl->voices.size();) {
+        if (m_impl->voices[i].clip >= ClipId::FerrisWheel) {
+            m_impl->voices.erase(m_impl->voices.begin() + i);
+        } else {
+            i++;
+        }
+    }
+}
+
+void AudioManager::setScene(int sceneIndex)
+{
+    m_arcadeActive = sceneIndex == 1;
 }
 
 void AudioManager::playBoundaryHit()
@@ -504,6 +573,16 @@ void AudioManager::setHorrorMode(bool active)
     m_horrorActive = active;
     if (m_initialized && m_impl && active) {
         m_impl->spawnOneShot(ClipId::HorrorStinger, 0.75f);
+    }
+}
+
+void AudioManager::setVolume(float volume)
+{
+    if (volume < 0.0f) volume = 0.0f;
+    if (volume > 1.0f) volume = 1.0f;
+    m_volume = volume;
+    if (m_impl) {
+        m_impl->masterVolume.store(volume, std::memory_order_relaxed);
     }
 }
 

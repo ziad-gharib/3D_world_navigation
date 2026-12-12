@@ -22,7 +22,7 @@ float phaseFromHash(std::uint32_t hash)
 {
     return (static_cast<float>(hash & 0xFFFFu) / 65535.0f) * 2.0f * kPi;
 }
-} // namespace
+}
 
 void HorrorController::toggle(Scene& scene)
 {
@@ -30,8 +30,7 @@ void HorrorController::toggle(Scene& scene)
     m_state.cameraShakeOffset = glm::vec3(0.0f);
     m_state.lightDimFactor = 1.0f;
     m_state.elapsedTime = 0.0f;
-    // Reset before both entering and leaving so repeated toggles always begin
-    // from the exact builder-authored pose with no accumulated transforms.
+
     resetSceneHorrorOffsets(scene);
 }
 
@@ -44,15 +43,11 @@ void HorrorController::update(float dt, Scene& scene)
     m_state.elapsedTime += std::clamp(dt, 0.0f, 0.1f);
     const float t = m_state.elapsedTime;
 
-    // Smooth multi-frequency shake: unsettling but bounded tightly enough to
-    // remain comfortable and never affect the actual player transform.
     m_state.cameraShakeOffset = glm::vec3(
         0.021f * std::sin(t * 19.0f) + 0.008f * std::sin(t * 31.0f + 0.7f),
         0.014f * std::cos(t * 23.0f) + 0.006f * std::sin(t * 37.0f),
         0.012f * std::sin(t * 17.0f + 1.2f));
 
-    // Layered non-repeating flicker plus occasional short brownouts. The final
-    // value is smoothed so frame-rate differences cannot create harsh jumps.
     const float slowFlicker = 0.5f + 0.5f * std::sin(t * 5.7f);
     const float fastFlicker = 0.5f + 0.5f * std::sin(t * 17.3f + std::sin(t * 2.1f));
     const float brownoutWave = std::max(0.0f, std::sin(t * 1.31f + 2.0f));
@@ -64,8 +59,6 @@ void HorrorController::update(float dt, Scene& scene)
     const float response = std::clamp(dt * 14.0f, 0.0f, 1.0f);
     m_state.lightDimFactor += (targetDim - m_state.lightDimFactor) * response;
 
-    // Stable per-object phases are derived from IDs rather than vector order,
-    // keeping motion deterministic if another member rearranges scene objects.
     for (SceneObject& obj : scene.objects) {
         if (!obj.allowHorrorMotion) {
             continue;

@@ -63,8 +63,13 @@ Assimp is enabled by default with `WORLDNAV_USE_ASSIMP=ON` (Windows x64 files bu
 | `H` | Toggle Horror Mode (anytime, in either scene) |
 | `L` | Cycle / adjust dynamic light intensity |
 | `M` | Toggle bonus audio mute |
+| `- / +` (or numpad `- / +`) | Decrease / increase master volume in 10% steps |
 | `P` | Dev helper: print current camera position & look-at target |
 | `Esc` | Exit |
+
+The sound panel also provides clickable **-**, **+**, and **Mute/Unmute** buttons
+with the current volume percentage. Sound controls work during interactions;
+mute preserves the chosen volume. The bumper-car attraction is static.
 
 ---
 

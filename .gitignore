@@ -8,9 +8,7 @@ __pycache__/
 *.ilk
 *.zip
 
-# Machine-specific editor configuration
 .vscode/settings.json
 
-# Local collaboration instructions
 /AGENTS.md
 /docs/member1-roadmap.md

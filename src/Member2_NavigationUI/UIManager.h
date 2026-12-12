@@ -6,16 +6,18 @@
 
 class Camera;
 class InputManager;
+class AudioManager;
 
 class UIManager {
 public:
     void initialize();
     void shutdown();
 
-    // Returns true if the camera view changed via keyboard or mouse button click.
     bool update(const InputManager& input, Camera& camera);
+    void updateAudio(const InputManager& input, AudioManager& audio);
 
-    void render(int framebufferWidth, int framebufferHeight, CameraMode activeMode, bool canInteract, bool horrorActive);
+    void render(int framebufferWidth, int framebufferHeight, CameraMode activeMode, bool canInteract, bool horrorActive,
+        float volume = 1.0f, bool muted = false);
 
 private:
     struct Rect {
@@ -26,7 +28,9 @@ private:
         glm::vec3 color;
     };
     static Rect buttonRect(int index, int width);
+    static Rect audioButtonRect(int index, int width, int height);
     void drawButtons(int width, CameraMode mode);
+    void drawAudio(int width, int height, float volume, bool muted);
     void drawStatus(int width, int height, CameraMode mode, bool canInteract, bool horrorActive);
     void rectangle(Rect r, const glm::vec3& color);
     void text(float x, float y, const char* label, float size, const glm::vec3& color);
@@ -35,4 +39,5 @@ private:
     unsigned int m_vbo = 0;
     std::vector<Vertex> m_vertices;
     int m_hovered = -1;
+    int m_audioHovered = -1;
 };

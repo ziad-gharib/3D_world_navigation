@@ -37,7 +37,7 @@ void addModelObject(
     obj.allowHorrorMotion = allowHorrorMotion;
     scene.objects.push_back(std::move(obj));
 }
-} // namespace
+}
 
 Scene build()
 {
@@ -47,7 +47,6 @@ Scene build()
     scene.playerSpawn = {0.0f, 0.0f, 6.0f};
     scene.playerYawDeg = -90.0f;
 
-    // Textured retro arcade pavilion floor (static during Horror Mode)
     {
         SceneObject ground;
         ground.id = "s2_ground";
@@ -56,12 +55,6 @@ Scene build()
         scene.objects.push_back(std::move(ground));
     }
 
-    // ========================================================================
-    // 9 Unique Imported Textured Models (Zero overlap with Scene 1 or Player)
-    // Scale convention: 1.0 OpenGL unit = 1 meter
-    // ========================================================================
-
-    // 1) Smash TV Arcade Cabinet — Back Centerpiece [Interactive: ColorTint]
     addModelObject(
         scene,
         "s2_arcade_cabinet",
@@ -78,13 +71,12 @@ Scene build()
         inter.focusCamPos = {0.0f, 1.45f, -2.55f};
         inter.focusCamTarget = {0.0f, 1.05f, -5.2f};
         inter.animType = AnimationType::ColorTint;
-        inter.animTarget = {1.85f, 0.35f, 1.80f}; // Neon crimson/violet arcade surge
+        inter.animTarget = {1.85f, 0.35f, 1.80f};
         inter.duration = 3.0f;
         inter.promptLabel = "Activate Arcade Cabinet";
         registerInteractable(scene, "s2_arcade_cabinet", inter);
     }
 
-    // 2) Modern Claw Machine — Left Arcade Aisle [Interactive: Translate]
     addModelObject(
         scene,
         "s2_claw_machine",
@@ -95,20 +87,19 @@ Scene build()
         true);
     {
         Interactable inter;
-        // The mesh is offset from its origin. Frame its full 0.85-unit lift.
+
         inter.targetOffset = {0.0f, 1.05f, 1.13f};
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 42.0f;
         inter.focusCamPos = {-1.05f, 2.15f, 0.33f};
         inter.focusCamTarget = {-4.5f, 1.55f, 0.33f};
         inter.animType = AnimationType::Translate;
-        inter.animTarget = {0.0f, 0.85f, 0.0f}; // Paranormal hover/lift
+        inter.animTarget = {0.0f, 0.85f, 0.0f};
         inter.duration = 3.0f;
         inter.promptLabel = "Lift Claw Machine";
         registerInteractable(scene, "s2_claw_machine", inter);
     }
 
-    // 3) Kids Arcade Prize Table — Center Display (static so trophy rests solidly on top)
     addModelObject(
         scene,
         "s2_children_table",
@@ -118,7 +109,6 @@ Scene build()
         0.0145f,
         false);
 
-    // 4) Golden Pac-Man Trophy — Resting on top of Prize Table [Interactive: Rotate 360]
     addModelObject(
         scene,
         "s2_pacman_trophy",
@@ -135,13 +125,12 @@ Scene build()
         inter.focusCamPos = {0.0f, 1.5f, 0.45f};
         inter.focusCamTarget = {0.0f, 1.15f, -0.8f};
         inter.animType = AnimationType::Rotate;
-        inter.animTarget = {0.0f, 360.0f, 0.0f}; // Smooth full-revolution golden spin
+        inter.animTarget = {0.0f, 360.0f, 0.0f};
         inter.duration = 3.0f;
         inter.promptLabel = "Spin Pac-Man Trophy";
         registerInteractable(scene, "s2_pacman_trophy", inter);
     }
 
-    // 5) King Julien Mascot Statue — Right Aisle Showcase [Interactive: Scale]
     addModelObject(
         scene,
         "s2_king_julien",
@@ -152,19 +141,18 @@ Scene build()
         true);
     {
         Interactable inter;
-        inter.targetOffset = {0.0f, 0.0f, 0.0f}; // Mesh origin is already centered in Y
+        inter.targetOffset = {0.0f, 0.0f, 0.0f};
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 42.0f;
         inter.focusCamPos = {1.65f, 1.35f, -0.4f};
         inter.focusCamTarget = {4.2f, 0.65f, -0.4f};
         inter.animType = AnimationType::Scale;
-        inter.animTarget = {1.45f, 1.45f, 1.45f}; // Inflate + shimmer peak
+        inter.animTarget = {1.45f, 1.45f, 1.45f};
         inter.duration = 3.0f;
         inter.promptLabel = "Inspect Mascot Statue";
         registerInteractable(scene, "s2_king_julien", inter);
     }
 
-    // 6) Vintage Claw Machine — Back-Left Anchor (static during Horror Mode)
     addModelObject(
         scene,
         "s2_vintage_claw_machine",
@@ -174,7 +162,6 @@ Scene build()
         0.88f,
         false);
 
-    // 7) Retro PSX Vending Machine — Back-Right Anchor (mirrors Vintage Claw Machine on back-left)
     addModelObject(
         scene,
         "s2_vending_machine",
@@ -184,7 +171,6 @@ Scene build()
         14.85f,
         false);
 
-    // 8) Arcade Gaming Chair — Left Lounge Zone (animated during Horror Mode)
     addModelObject(
         scene,
         "s2_gaming_chair",
@@ -194,7 +180,6 @@ Scene build()
         0.040f,
         true);
 
-    // 9) Antique Leather Sofa Set — Right Lounge Anchor (static during Horror Mode)
     addModelObject(
         scene,
         "s2_leather_sofa",
@@ -204,18 +189,15 @@ Scene build()
         1.00f,
         false);
 
-    // ========================================================================
-    // Distinct Arcade Pavilion Lighting (Directional + Point + Spotlight)
-    // ========================================================================
     scene.dirLight.direction = {0.35f, -1.0f, -0.25f};
-    scene.dirLight.color = {0.72f, 0.78f, 1.00f}; // Cool indigo pavilion fill
+    scene.dirLight.color = {0.72f, 0.78f, 1.00f};
     scene.dirLight.intensity = 0.48f;
 
     scene.pointLight.position = {0.0f, 3.8f, -1.2f};
-    scene.pointLight.color = {0.50f, 0.88f, 1.00f}; // Vibrant neon cyan arcade glow
+    scene.pointLight.color = {0.50f, 0.88f, 1.00f};
     scene.pointLight.intensity = 1.55f;
 
-    scene.spotLight.color = {1.00f, 0.96f, 0.88f}; // Crisp warm flashlight
+    scene.spotLight.color = {1.00f, 0.96f, 0.88f};
     scene.spotLight.intensity = 1.50f;
 
     return scene;
@@ -224,7 +206,7 @@ Scene build()
 std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
 {
     std::vector<CollisionBox> boxes;
-    // Bounds measured from the imported geometry after its original rotation/scale.
+
     Collision::addBox(boxes, scene, "s2_arcade_cabinet", {-0.37f, -0.01f, -0.62f}, {0.39f, 1.95f, 0.33f});
     Collision::addBox(boxes, scene, "s2_claw_machine", {-0.43f, 0.00f, 0.71f}, {0.43f, 2.15f, 1.55f});
     Collision::addBox(boxes, scene, "s2_children_table", {-0.40f, -0.42f, -0.56f}, {0.40f, 0.34f, 0.56f});
@@ -237,4 +219,4 @@ std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
     return boxes;
 }
 
-} // namespace Scene2Builder
+}

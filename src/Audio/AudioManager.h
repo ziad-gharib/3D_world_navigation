@@ -3,13 +3,6 @@
 #include <memory>
 #include <string>
 
-// ============================================================================
-// Bonus: AudioManager (Member 4)
-// Multi-channel PCM mixer (Windows winmm waveOut) loading .wav cues from
-// assets/audio/ with cooldown guards, hall/arcade/horror ambient crossfades,
-// mute control, and graceful silent fallback if audio assets are absent.
-// ============================================================================
-
 class AudioManager {
 public:
     AudioManager();
@@ -33,6 +26,8 @@ public:
     void setMuted(bool muted);
     void toggleMute();
     bool isMuted() const { return m_muted; }
+    void setVolume(float volume);
+    float getVolume() const { return m_volume; }
 
 private:
     struct Impl;
@@ -40,6 +35,7 @@ private:
 
     bool m_initialized = false;
     bool m_muted = false;
+    float m_volume = 1.0f;
     bool m_horrorActive = false;
     bool m_arcadeActive = false;
     bool m_interactionActive = false;

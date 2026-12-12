@@ -18,7 +18,6 @@ public:
     bool loadCharacter();
     void resetToSpawn(const glm::vec3& spawnPos, float yawDeg);
 
-    // Returns true when movement first hits a boundary or solid obstacle.
     bool update(const InputManager& input, float dt, const SceneBounds& bounds, bool movementLocked,
         const std::vector<CollisionBox>& obstacles = {});
     void render(const Shader& shader, bool isFirstPerson) const;
@@ -41,7 +40,7 @@ private:
     static glm::mat4 legTransform(const glm::mat4& root, const glm::vec3& start, const glm::vec3& end);
 
     std::array<std::shared_ptr<Model>, PartCount> m_parts{};
-    // Phase is the position in the step cycle; weight blends between idle and walking.
+
     float m_walkPhase = 0.0f;
     float m_walkWeight = 0.0f;
     glm::vec2 m_walkDirection{0.0f, 1.0f};

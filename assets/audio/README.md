@@ -1,6 +1,6 @@
 # Family entertainment hall audio
 
-Replaced the previous eight generated WAVs on December 12, 2026. These 19 files
+Replaced the previous eight generated WAVs on December 12, 2026. These 18 files
 are downloaded CC0 music/effects, converted or edited for the existing Windows
 PCM mixer: 44,100 Hz, stereo, 16-bit PCM WAV. No new runtime library is needed.
 
@@ -36,7 +36,6 @@ https://creativecommons.org/publicdomain/zero/1.0/
 | ferris_motor.wav | 10 s: low circular motor and RPG latches |
 | drop_tower.wav | 6 s: motor during the 3.6 s rise, pause, descent rush from 4.8 s and soft landing |
 | swings_motor.wav | 8 s: circular motor and quiet metal rattles |
-| bumper_car.wav | 8 s: electronic start cue and small electric motor during driving |
 | popcorn_machine.wav | 4.5 s: RPG pot/lid sounds and edited dry Impact pops; stylized kernel effects, not a popcorn field recording |
 | candy_spinner.wav | 6 s: circular spinner and quiet confirmation |
 | ticket_shutter.wav | 4.5 s: motor, sliding-door and latch edits during opening (0–1.8 s) and closing (3.24–4.5 s) |
@@ -46,9 +45,13 @@ https://creativecommons.org/publicdomain/zero/1.0/
 | statue_magic.wav | 3 s: Digital power-up/down and Interface glass shimmer |
 
 Music crossfades on scene/horror changes and becomes quieter during an
-interaction. Each successful interaction chooses its own effect by object ID.
+interaction. Each of the ten successful interactions chooses its own effect by object ID.
 Effects stop on completion or when Tab cancels the animation. Rejected E presses
-do not play a cue. M still mutes every channel.
+do not play a cue. M still mutes every channel. The sound panel provides clickable minus, plus and
+mute/unmute controls. Keyboard -/+ (also = without Shift) and numpad -/+ change
+master volume in 10% steps, clamped to 0–100%. The selected percentage is shown
+on screen, and mute/unmute preserves it. These controls also work during focus
+animations. The bumper-car interaction and its cue were removed.
 
 ## Re-preparing the WAVs
 
@@ -64,5 +67,5 @@ three OpenGameArt source files into `build/audio-sources/`:
 - Save `ambient_horror.wav` as `horror_source.wav`: https://opengameart.org/sites/default/files/ambient_horror.wav
 
 The script resamples, layers, fades and balances these sources. It stages and
-checks all 19 replacements before removing the old WAVs. Sources and staging
+checks all 18 replacements before removing the old WAVs. Sources and staging
 stay under ignored `build/` and are unnecessary for compiling/running the game.

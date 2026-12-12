@@ -24,7 +24,6 @@ public:
     void drawTransparent(const Shader& shader, const glm::mat4& modelMatrix,
         const glm::vec3& cameraPosition) const;
 
-    // TODO (Member 1): Implement Assimp / OBJ+MTL loading from external files.
     static std::shared_ptr<Model> loadFromFile(const std::string& path);
 
     static std::shared_ptr<Model> createPlaceholderCube(

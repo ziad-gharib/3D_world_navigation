@@ -3,7 +3,6 @@ project(PlayerCollisionChecks C CXX)
 set(CMAKE_CXX_STANDARD 17)
 get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 
-# The harness supplies keyboard state; do not link the normal input manager or main.
 add_executable(PlayerCollisionChecks
     player_collision_checks.cpp
     ${ROOT}/src/glad.c

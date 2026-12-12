@@ -32,7 +32,7 @@ std::vector<CollisionBox> Collision::getWorldBoxes(const std::vector<CollisionBo
         const SceneObject& object = objects[box.objectIndex];
         SceneObject original;
         original.baseTransform = object.baseTransform;
-        // The input box already includes the original model rotation and scale.
+
         glm::mat4 movement = object.getFinalModelMatrix() * glm::inverse(original.getFinalModelMatrix());
         glm::vec3 low = box.minimum;
         glm::vec3 high = box.maximum;
@@ -57,7 +57,7 @@ std::vector<CollisionBox> Collision::getWorldBoxes(const std::vector<CollisionBo
 
 bool Collision::overlaps(glm::vec3 position, float radius, const CollisionBox& box)
 {
-    // The player walks on the floor; only solids overlapping the body can block it.
+
     if (box.maximum.y <= position.y + 0.05f || box.minimum.y >= position.y + 1.85f) return false;
     return position.x + radius > box.minimum.x && position.x - radius < box.maximum.x &&
         position.z + radius > box.minimum.z && position.z - radius < box.maximum.z;
@@ -75,8 +75,7 @@ bool Collision::pushOut(glm::vec3& position, float radius, const SceneBounds& bo
     const std::vector<CollisionBox>& boxes)
 {
     bool pushed = false;
-    // A moving horror prop can reach a stationary player. Push to its nearest edge.
-    // Repeat a few times when adjacent boxes meet at a corner.
+
     for (int pass = 0; pass < 4; pass++) {
         bool overlapFound = false;
         for (unsigned int i = 0; i < boxes.size(); i++) {

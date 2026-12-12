@@ -10,7 +10,7 @@ struct Scene;
 
 class InteractionSystem {
 public:
-    // Returns index into scene.interactables, or -1 if none satisfy distance + viewing-angle checks.
+
     int findBestTarget(const Scene& scene, const Player& player) const;
 
     bool hasValidTarget(const Scene& scene, const Player& player) const;

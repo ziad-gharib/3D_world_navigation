@@ -1,0 +1,4 @@
+# Generated material for air_hockey.obj
+newmtl Material.001
+Kd 1.0000 1.0000 1.0000
+map_Kd AirhockeyTable.png

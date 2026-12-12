@@ -1,0 +1,30 @@
+# Emissive neon materials for game_room_neon.obj
+newmtl Material.007
+Kd 1.0 1.0 1.0
+Ke 0.25 1.40 1.65
+map_Kd neon_ring.png
+
+newmtl Material.008
+Kd 1.0 1.0 1.0
+Ke 1.60 0.25 1.20
+map_Kd neon_pink.png
+
+newmtl Material.009
+Kd 1.0 1.0 1.0
+Ke 1.50 1.25 0.25
+map_Kd neon_gold.png
+
+newmtl Material.010
+Kd 1.0 1.0 1.0
+Ke 0.25 1.20 1.65
+map_Kd neon_blue.png
+
+newmtl Material.011
+Kd 1.0 1.0 1.0
+Ke 1.15 0.35 1.65
+map_Kd neon_violet.png
+
+newmtl Material.012
+Kd 1.0 1.0 1.0
+Ke 0.0 0.0 0.0
+map_Kd housing_dark.png

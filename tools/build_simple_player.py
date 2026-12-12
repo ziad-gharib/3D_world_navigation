@@ -1,8 +1,3 @@
-"""Build the project's original, opaque low-poly player as textured OBJ parts.
-
-Run from any directory with Python + Pillow. Runtime only needs the generated
-assets, not Python. All parts use Y-up / +Z-forward and joint-local origins.
-"""
 from pathlib import Path
 import math
 from PIL import Image, ImageDraw
@@ -20,7 +15,7 @@ draw = ImageDraw.Draw(atlas)
 for i, color in enumerate(colors):
     x, y = (i%4)*TILE, (i//4)*TILE
     draw.rectangle((x,y,x+127,y+127),fill=color)
-    # Subtle fabric weave: still textured, without noisy skin or alpha holes.
+
     if names[i] in ('shirt','shirt_front','shirt_back','pants','cuff'):
         shade = tuple(max(0,c-5) for c in color)
         for line in range(8,128,8): draw.line((x+line,y,x+line,y+127),fill=shade)
@@ -55,7 +50,7 @@ class Part:
         self.count=0
 
     def box(self, center, size, radius, material, front=None, back=None):
-        """Closed rounded box. Faces share identical boundary positions/normals."""
+
         half=[s/2 for s in size]
         inner=[h-radius for h in half]
         for axis in range(3):
@@ -72,7 +67,7 @@ class Part:
                         q=[max(-inner[a],min(inner[a],p[a])) for a in range(3)]
                         n=unit([p[a]-q[a] for a in range(3)])
                         pos=[center[a]+q[a]+radius*n[a] for a in range(3)]
-                        # Front/back UVs use world Y as vertical, with padding per tile.
+
                         uu=(p[uaxis]/half[uaxis]+1)/2
                         vv=(p[vaxis]/half[vaxis]+1)/2
                         if axis==2: uu=(p[0]/half[0]+1)/2; vv=(p[1]/half[1]+1)/2
@@ -94,7 +89,6 @@ class Part:
 
     def save(self,name): (OUT/(name+'.obj')).write_text('\n'.join(self.lines)+'\n')
 
-# Torso and head are local to the player's feet; limbs are local to their joint.
 Part().box((0,1.10,0),(.48,.54,.29),.055,'shirt','shirt_front','shirt_back') \
       .box((0,.82,0),(.39,.18,.25),.04,'pants') \
       .box((0,1.385,0),(.16,.13,.16),.035,'skin').save('torso')

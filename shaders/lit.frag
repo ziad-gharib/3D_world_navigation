@@ -84,9 +84,6 @@ void main()
     }
     vec3 albedo = max(sampledColor.rgb * uColorTint, vec3(0.0));
 
-    // Ambient is evaluated exactly once. Each explicit light contributes only
-    // diffuse and specular energy, preventing the scene from becoming brighter
-    // merely because another light is enabled.
     vec3 result = uAmbientStrength * uAmbientColor * albedo;
 
     if (uDirLight.enabled) {
@@ -119,7 +116,6 @@ void main()
         result += calcBlinnPhong(lightDir, viewDir, norm, albedo, uSpotLight.color, uSpotLight.intensity) * attenuation * spotFactor;
     }
 
-    // Material emission remains visible when Horror Mode dims scene lighting.
     result += uEmission * albedo;
     FragColor = vec4(max(result, vec3(0.0)), finalAlpha);
 }

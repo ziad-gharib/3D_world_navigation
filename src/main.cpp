@@ -22,7 +22,7 @@
 
 int main()
 {
-    // Created first, so the window is destroyed after the models and shaders.
+
     WindowManager window;
     if (!window.initialize(1280, 720, "WorldNav3D - Starter Skeleton")) {
         return -1;
@@ -65,7 +65,7 @@ int main()
     audioManager.initialize();
 
     std::cout << "[Main] WorldNav3D initialized.\n"
-              << "  Controls: WASD = Move | Arrows = Look | E = Interact | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | M = Mute | P = Print Cam\n";
+              << "  Controls: WASD = Move | Arrows = Look | E = Interact | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | -/+ = Volume | M = Mute | P = Print Cam\n";
 
     while (!window.shouldClose()) {
         window.updateTiming();
@@ -81,7 +81,6 @@ int main()
 
         Scene& currentScene = scenes[static_cast<size_t>(activeSceneIdx)];
 
-        // Switch scene at any time via Tab
         if (input.isKeyJustPressed(GLFW_KEY_TAB)) {
             interactionSystem.cancelActiveInteraction(currentScene, camera);
             audioManager.stopInteraction();
@@ -99,25 +98,18 @@ int main()
 
         Scene& activeScene = scenes[static_cast<size_t>(activeSceneIdx)];
 
-        // Toggle horror mode anytime via H
         if (input.isKeyJustPressed(GLFW_KEY_H)) {
             horrorController.toggle(activeScene);
             audioManager.setHorrorMode(horrorController.isActive());
             std::cout << "[Main] Horror Mode: " << (horrorController.isActive() ? "ON" : "OFF") << "\n";
         }
 
-        // Toggle audio mute via M
-        if (input.isKeyJustPressed(GLFW_KEY_M)) {
-            audioManager.toggleMute();
-        }
+        ui.updateAudio(input, audioManager);
 
-        // Camera view buttons (1 = Top, 2 = Front, 3 = Side, 4 = Toggle Perspective)
-        // Guarded while an interaction focus camera is active so 1-4 cannot corrupt m_savedNonFocusMode.
         if (ui.update(input, camera)) {
             audioManager.playCameraSwitch();
         }
 
-        // Update player movement (allowed in all non-focus views)
         horrorController.update(dt, activeScene);
         std::vector<CollisionBox> obstacles = Collision::getWorldBoxes(
             sceneCollisions[activeSceneIdx], activeScene.objects);
@@ -132,7 +124,6 @@ int main()
             audioManager.playFootstep();
         }
 
-        // Object interaction (E)
         if (input.isKeyJustPressed(GLFW_KEY_E)) {
             if (interactionSystem.tryInteract(activeScene, player, camera)) {
                 int index = interactionSystem.getActiveInteractableIndex();
@@ -147,7 +138,6 @@ int main()
         }
         camera.update(dt, player, activeScene.bounds, window.getAspectRatio());
 
-        // Dev helper: print current camera pose for configuring focusCamPos / focusCamTarget
         if (input.isKeyJustPressed(GLFW_KEY_P)) {
             const glm::vec3 camPos = camera.getPosition(player, activeScene.bounds, horrorController.getState());
             const glm::vec3 camTgt = camera.getTarget(player, activeScene.bounds);
@@ -155,12 +145,10 @@ int main()
                       << ") Target=(" << camTgt.x << ", " << camTgt.y << ", " << camTgt.z << ")\n";
         }
 
-        // Update lights and audio (horror transforms were updated before collision checks).
         const HorrorState& horrorState = horrorController.getState();
         lightManager.update(dt, input, activeScene, player, horrorState);
         audioManager.update(dt);
 
-        // Render
         if (horrorState.active) {
             glClearColor(0.05f, 0.02f, 0.03f, 1.0f);
         } else {
@@ -187,10 +175,8 @@ int main()
             obj.model->draw(litShader);
         }
 
-        // Interaction focus is a spectator view, so the player stays visible.
         player.render(litShader, camera.isFirstPerson());
 
-        // Draw glass after every opaque object, from farthest to nearest.
         std::vector<int> glassObjects;
         for (unsigned int i = 0; i < activeScene.objects.size(); i++) {
             if (activeScene.objects[i].model && camera.shouldRenderObject(activeScene.objects[i].id) &&
@@ -227,13 +213,15 @@ int main()
                   window.getFramebufferHeight(),
                   camera.getMode(),
                   showInteractPrompt,
-                  horrorState.active);
+                  horrorState.active,
+                  audioManager.getVolume(),
+                  audioManager.isMuted());
 
         window.swapBuffers();
     }
 
     audioManager.shutdown();
     ui.shutdown();
-    // Local objects are destroyed in reverse order. Keep OpenGL alive until then.
+
     return 0;
 }

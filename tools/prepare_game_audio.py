@@ -1,10 +1,3 @@
-"""Prepare the downloaded CC0 sources listed in assets/audio/README.md.
-
-Preparation only: pip install numpy soundfile
-Run from the repository root after placing sources in build/audio-sources.
-The game uses the exported WAVs and does not need Python or these source packs.
-"""
-
 from pathlib import Path
 import hashlib
 import json
@@ -18,7 +11,6 @@ SOURCE = Path("build/audio-sources")
 STAGING = SOURCE / "prepared"
 DESTINATION = Path("assets/audio")
 used_sources = {}
-
 
 def read(name, speed=1.0):
     matches = list(SOURCE.rglob(name))
@@ -40,7 +32,6 @@ def read(name, speed=1.0):
         output *= 0.7 / peak
     return output
 
-
 def fade(data, seconds=0.02):
     data = data.copy()
     length = min(int(seconds * RATE), len(data) // 2)
@@ -50,10 +41,8 @@ def fade(data, seconds=0.02):
         data[-length:] *= ramp[::-1]
     return data
 
-
 def empty(seconds):
     return np.zeros((round(seconds * RATE), 2), dtype=np.float32)
-
 
 def add(output, source, start, gain=1.0):
     first = round(start * RATE)
@@ -61,16 +50,14 @@ def add(output, source, start, gain=1.0):
     if length > 0:
         output[first:first + length] += source[:length] * gain
 
-
 def motor(output, source, start, end, gain=0.35):
     length = round((end - start) * RATE)
     repeated = np.tile(source, (length // len(source) + 1, 1))[:length]
     add(output, fade(repeated, 0.14), start, gain)
 
-
 def export(name, data, loop=False):
     if loop:
-        # Blend the tail into the beginning so a repeated background has no click.
+
         length = round(0.04 * RATE)
         blend = np.linspace(0, 1, length)[:, None]
         data[:length] = data[-length:] * (1 - blend) + data[:length] * blend
@@ -82,9 +69,11 @@ def export(name, data, loop=False):
     gain = min(0.16 / max(rms, 0.0001), 0.72 / max(peak, 0.0001))
     sf.write(STAGING / name, data * gain, RATE, subtype="PCM_16")
 
-
 def prepare():
     STAGING.mkdir(parents=True, exist_ok=True)
+    obsolete = STAGING / "bumper_car.wav"
+    if obsolete.exists():
+        obsolete.unlink()
     export("hall_carnival_loop.wav", read("carnivalrides.ogg"), True)
     export("arcade_music_loop.wav", read("menu.wav"), True)
     export("horror_room_loop.wav", read("horror_source.wav"), True)
@@ -93,10 +82,8 @@ def prepare():
     export("ui_click.wav", read("click_001.ogg"))
     export("scene_chime.wav", read("confirmation_002.ogg"))
 
-    # Low electric motors, small mechanisms and game-like electronic cues.
     slow_motor = read("engineCircular_000.ogg", 0.7)
     spinner = read("engineCircular_002.ogg", 1.1)
-    car_motor = read("spaceEngineSmall_002.ogg", 0.9)
     latch = read("metalLatch.ogg")
     metal = read("impactMetal_light_001.ogg")
     open_shutter = read("doorOpen_001.ogg", 0.7)
@@ -122,14 +109,9 @@ def prepare():
         add(output, metal, time, 0.1)
     export("swings_motor.wav", output)
 
-    output = empty(8)
-    motor(output, car_motor, 0.9, 7.1, 0.4)
-    add(output, read("pepSound1.ogg"), 0.05, 0.15)
-    export("bumper_car.wav", output)
-
     output = empty(4.5)
     add(output, read("metalPot1.ogg"), 0.05, 0.2)
-    # Edited dry impacts act as stylized individual kernel pops, not a recording.
+
     times = [0.4, 0.72, 1.08, 1.23, 1.6, 1.72, 2.0, 2.12, 2.33, 2.55, 2.8, 3.03]
     for i in range(len(times)):
         pop = read("impactGeneric_light_00" + str(i % 5) + ".ogg", 1.2 + (i % 3) * 0.1)
@@ -181,20 +163,19 @@ def prepare():
     export("horror_transition.wav", output)
 
     files = list(STAGING.glob("*.wav"))
-    if len(files) != 19:
-        raise RuntimeError("Expected all 19 replacement WAVs before replacing old audio")
+    if len(files) != 18:
+        raise RuntimeError("Expected all 18 WAVs before replacing old audio")
     for path in files:
         data, rate = sf.read(path)
         if rate != RATE or not np.isfinite(data).all() or np.max(np.abs(data)) > 0.73:
             raise RuntimeError("Invalid prepared audio: " + str(path))
-    # Replace audio only after every new file was successfully prepared and checked.
+
     for path in DESTINATION.glob("*.wav"):
         path.unlink()
     for path in files:
         shutil.copy2(path, DESTINATION / path.name)
     (DESTINATION / "sources.json").write_text(json.dumps(used_sources, indent=2) + "\n")
     print("Replaced old audio with", len(files), "downloaded/edited CC0 WAVs")
-
 
 if __name__ == "__main__":
     prepare()

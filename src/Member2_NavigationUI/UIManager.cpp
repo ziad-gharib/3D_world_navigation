@@ -1,57 +1,60 @@
 #include "Member2_NavigationUI/UIManager.h"
 #include "Member2_NavigationUI/Camera.h"
 #include "Member2_NavigationUI/InputManager.h"
+#include "Audio/AudioManager.h"
 
 #include <GLFW/glfw3.h>
 #include <algorithm>
 #include <cstddef>
 #include <cstring>
+#include <string>
 
 namespace {
-// Project-authored 5x7 glyphs, drawn as quads: no font/library installation needed.
-// Each row is a five-bit mask, most significant bit on the left.
-const char* alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-[]:";
+
+const char* alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-[]:+%";
 const unsigned char glyphs[][7] = {
-    {14, 17, 17, 31, 17, 17, 17}, // A
-    {30, 17, 17, 30, 17, 17, 30}, // B
-    {14, 17, 16, 16, 16, 17, 14}, // C
-    {30, 17, 17, 17, 17, 17, 30}, // D
-    {31, 16, 16, 30, 16, 16, 31}, // E
-    {31, 16, 16, 30, 16, 16, 16}, // F
-    {14, 17, 16, 23, 17, 17, 15}, // G
-    {17, 17, 17, 31, 17, 17, 17}, // H
-    {31, 4, 4, 4, 4, 4, 31}, // I
-    {7, 2, 2, 2, 18, 18, 12}, // J
-    {17, 18, 20, 24, 20, 18, 17}, // K
-    {16, 16, 16, 16, 16, 16, 31}, // L
-    {17, 27, 21, 21, 17, 17, 17}, // M
-    {17, 25, 21, 19, 17, 17, 17}, // N
-    {14, 17, 17, 17, 17, 17, 14}, // O
-    {30, 17, 17, 30, 16, 16, 16}, // P
-    {14, 17, 17, 17, 21, 18, 13}, // Q
-    {30, 17, 17, 30, 20, 18, 17}, // R
-    {15, 16, 16, 14, 1, 1, 30}, // S
-    {31, 4, 4, 4, 4, 4, 4}, // T
-    {17, 17, 17, 17, 17, 17, 14}, // U
-    {17, 17, 17, 17, 17, 10, 4}, // V
-    {17, 17, 17, 21, 21, 21, 10}, // W
-    {17, 17, 10, 4, 10, 17, 17}, // X
-    {17, 17, 10, 4, 4, 4, 4}, // Y
-    {31, 1, 2, 4, 8, 16, 31}, // Z
-    {14, 17, 19, 21, 25, 17, 14}, // 0
-    {4, 12, 4, 4, 4, 4, 14}, // 1
-    {14, 17, 1, 2, 4, 8, 31}, // 2
-    {30, 1, 1, 14, 1, 1, 30}, // 3
-    {2, 6, 10, 18, 31, 2, 2}, // 4
-    {31, 16, 16, 30, 1, 1, 30}, // 5
-    {14, 16, 16, 30, 17, 17, 14}, // 6
-    {31, 1, 2, 4, 8, 8, 8}, // 7
-    {14, 17, 17, 14, 17, 17, 14}, // 8
-    {14, 17, 17, 15, 1, 1, 14}, // 9
-    {0, 0, 0, 31, 0, 0, 0}, // -
-    {14, 8, 8, 8, 8, 8, 14}, // [
-    {14, 2, 2, 2, 2, 2, 14}, // ]
-    {0, 4, 4, 0, 4, 4, 0}, // :
+    {14, 17, 17, 31, 17, 17, 17},
+    {30, 17, 17, 30, 17, 17, 30},
+    {14, 17, 16, 16, 16, 17, 14},
+    {30, 17, 17, 17, 17, 17, 30},
+    {31, 16, 16, 30, 16, 16, 31},
+    {31, 16, 16, 30, 16, 16, 16},
+    {14, 17, 16, 23, 17, 17, 15},
+    {17, 17, 17, 31, 17, 17, 17},
+    {31, 4, 4, 4, 4, 4, 31},
+    {7, 2, 2, 2, 18, 18, 12},
+    {17, 18, 20, 24, 20, 18, 17},
+    {16, 16, 16, 16, 16, 16, 31},
+    {17, 27, 21, 21, 17, 17, 17},
+    {17, 25, 21, 19, 17, 17, 17},
+    {14, 17, 17, 17, 17, 17, 14},
+    {30, 17, 17, 30, 16, 16, 16},
+    {14, 17, 17, 17, 21, 18, 13},
+    {30, 17, 17, 30, 20, 18, 17},
+    {15, 16, 16, 14, 1, 1, 30},
+    {31, 4, 4, 4, 4, 4, 4},
+    {17, 17, 17, 17, 17, 17, 14},
+    {17, 17, 17, 17, 17, 10, 4},
+    {17, 17, 17, 21, 21, 21, 10},
+    {17, 17, 10, 4, 10, 17, 17},
+    {17, 17, 10, 4, 4, 4, 4},
+    {31, 1, 2, 4, 8, 16, 31},
+    {14, 17, 19, 21, 25, 17, 14},
+    {4, 12, 4, 4, 4, 4, 14},
+    {14, 17, 1, 2, 4, 8, 31},
+    {30, 1, 1, 14, 1, 1, 30},
+    {2, 6, 10, 18, 31, 2, 2},
+    {31, 16, 16, 30, 1, 1, 30},
+    {14, 16, 16, 30, 17, 17, 14},
+    {31, 1, 2, 4, 8, 8, 8},
+    {14, 17, 17, 14, 17, 17, 14},
+    {14, 17, 17, 15, 1, 1, 14},
+    {0, 0, 0, 31, 0, 0, 0},
+    {14, 8, 8, 8, 8, 8, 14},
+    {14, 2, 2, 2, 2, 2, 14},
+    {0, 4, 4, 0, 4, 4, 0},
+    {0, 4, 4, 31, 4, 4, 0},
+    {25, 25, 2, 4, 8, 19, 19},
 };
 }
 
@@ -63,13 +66,24 @@ UIManager::Rect UIManager::buttonRect(int index, int width)
             16.0f + (index / columns) * 52.0f, buttonWidth, 44.0f};
 }
 
+UIManager::Rect UIManager::audioButtonRect(int index, int width, int height)
+{
+    float panelWidth = std::min(324.0f, std::max(1.0f, width - 32.0f));
+    float smallWidth = std::max(1.0f, (panelWidth - 32.0f) * 0.18f);
+    float x = width - panelWidth - 8.0f;
+    float y = std::max(16.0f, height - 116.0f) + 30.0f;
+    if (index < 2) {
+        return {x + index * (smallWidth + 8.0f), y, smallWidth, 28.0f};
+    }
+    return {x + 2 * (smallWidth + 8.0f), y, std::max(1.0f, panelWidth - 2 * smallWidth - 32.0f), 28.0f};
+}
+
 void UIManager::initialize()
 {
     if (m_vao) {
         return;
     }
-    // Same position/color VAO + shader pattern as Lab4Camera.cpp, with an
-    // orthographic projection to place the controls in framebuffer pixels.
+
     if (!m_shader.loadFromStrings(R"(
         #version 330 core
         layout(location=0) in vec2 aPosition;
@@ -158,6 +172,28 @@ bool UIManager::update(const InputManager& input, Camera& camera)
     return previous != camera.getMode();
 }
 
+void UIManager::updateAudio(const InputManager& input, AudioManager& audio)
+{
+    m_audioHovered = -1;
+    if (input.getFramebufferWidth() >= 160 && input.getFramebufferHeight() >= 200) {
+        for (int i = 0; i < 3; i++) {
+            Rect r = audioButtonRect(i, input.getFramebufferWidth(), input.getFramebufferHeight());
+            if (input.getMouseX() >= r.x && input.getMouseX() < r.x + r.width &&
+                input.getMouseY() >= r.y && input.getMouseY() < r.y + r.height) {
+                m_audioHovered = i;
+            }
+        }
+    }
+    int selected = -1;
+    if (input.isKeyJustPressed(GLFW_KEY_MINUS) || input.isKeyJustPressed(GLFW_KEY_KP_SUBTRACT)) selected = 0;
+    if (input.isKeyJustPressed(GLFW_KEY_EQUAL) || input.isKeyJustPressed(GLFW_KEY_KP_ADD)) selected = 1;
+    if (input.isKeyJustPressed(GLFW_KEY_M)) selected = 2;
+    if (input.isMouseJustPressed() && m_audioHovered >= 0) selected = m_audioHovered;
+    if (selected == 0) audio.setVolume(audio.getVolume() - 0.1f);
+    else if (selected == 1) audio.setVolume(audio.getVolume() + 0.1f);
+    else if (selected == 2) audio.toggleMute();
+}
+
 void UIManager::rectangle(Rect r, const glm::vec3& color)
 {
     const glm::vec2 topLeft(r.x, r.y);
@@ -165,7 +201,6 @@ void UIManager::rectangle(Rect r, const glm::vec3& color)
     const glm::vec2 bottomRight(r.x + r.width, r.y + r.height);
     const glm::vec2 bottomLeft(r.x, r.y + r.height);
 
-    // A rectangle is two triangles, just like the lab's vertex buffers.
     const glm::vec2 corners[] = {topLeft, topRight, bottomRight, topLeft, bottomRight, bottomLeft};
     for (const glm::vec2& corner : corners) {
         m_vertices.push_back({corner, color});
@@ -182,7 +217,7 @@ void UIManager::text(float x, float y, const char* label, float size, const glm:
         const unsigned char* rows = glyphs[found - alphabet];
         for (int row = 0; row < 7; ++row) {
             for (int column = 0; column < 5; ++column) {
-                // A set bit means this pixel belongs to the letter.
+
                 const bool filled = (rows[row] & (1 << (4 - column))) != 0;
                 if (filled) {
                     rectangle({x + column * size, y + row * size, size, size}, color);
@@ -223,6 +258,34 @@ void UIManager::drawButtons(int width, CameraMode mode)
     }
 }
 
+void UIManager::drawAudio(int width, int height, float volume, bool muted)
+{
+    if (width < 160 || height < 200) return;
+    float panelWidth = std::min(324.0f, width - 32.0f);
+    float x = width - panelWidth - 16.0f;
+    float y = std::max(16.0f, height - 116.0f);
+    const glm::vec3 ink(0.05f, 0.09f, 0.14f);
+    const glm::vec3 white(0.92f, 0.96f, 1.0f);
+    rectangle({x, y, panelWidth, 70}, ink);
+    int percent = static_cast<int>(volume * 100.0f + 0.5f);
+    std::string status = "SOUND " + std::to_string(percent) + "%";
+    if (muted) status += " MUTED";
+    float size = std::min(1.5f, (panelWidth - 16.0f) / (6.0f * status.size()));
+    text(x + 8, y + 8, status.c_str(), size, white);
+    const char* labels[] = {"-", "+", "M MUTE"};
+    if (muted) labels[2] = "M UNMUTE";
+    for (int i = 0; i < 3; i++) {
+        Rect r = audioButtonRect(i, width, height);
+        glm::vec3 background(0.15f, 0.25f, 0.32f);
+        if (i == m_audioHovered) background = glm::vec3(0.22f, 0.38f, 0.44f);
+        if (i == 2 && muted) background = glm::vec3(0.45f, 0.16f, 0.16f);
+        rectangle(r, background);
+        float labelSize = std::min(1.5f, (r.width - 8.0f) / (6.0f * std::strlen(labels[i])));
+        text(r.x + (r.width - std::strlen(labels[i]) * 6 * labelSize) * 0.5f,
+            r.y + (r.height - 7 * labelSize) * 0.5f, labels[i], labelSize, white);
+    }
+}
+
 void UIManager::drawStatus(int width, int height, CameraMode mode, bool canInteract, bool horrorActive)
 {
     const glm::vec3 white(0.92f, 0.96f, 1.0f);
@@ -254,7 +317,7 @@ void UIManager::drawStatus(int width, int height, CameraMode mode, bool canInter
 
 }
 
-void UIManager::render(int width, int height, CameraMode mode, bool canInteract, bool horrorActive)
+void UIManager::render(int width, int height, CameraMode mode, bool canInteract, bool horrorActive, float volume, bool muted)
 {
     if (!m_vao || width <= 0 || height <= 0) {
         return;
@@ -262,8 +325,8 @@ void UIManager::render(int width, int height, CameraMode mode, bool canInteract,
     m_vertices.clear();
     drawButtons(width, mode);
     drawStatus(width, height, mode, canInteract, horrorActive);
+    drawAudio(width, height, volume, muted);
 
-    // Restore every GL state touched here so the overlay cannot alter M1/M3 rendering.
     GLint previousProgram, previousVao, previousBuffer;
     glGetIntegerv(GL_CURRENT_PROGRAM, &previousProgram);
     glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previousVao);

@@ -1,6 +1,6 @@
 # Scene 1 interactions
 
-Implemented December 11, 2026, at the user's request. Scene 1 now has seven interactive amusement objects. Interaction logic remains Member 4's module; the prepared models and Scene 1 setup remain Member 1's. Camera, player, shared types, and Scene 2 contracts are unchanged by these additions.
+Implemented December 11, 2026, at the user's request. Scene 1 now has six interactive amusement objects after the bumper-car interaction was removed on December 12. Interaction logic remains Member 4's module; the prepared models and Scene 1 setup remain Member 1's. Camera, player, shared types, and Scene 2 contracts are unchanged by these additions.
 
 The December 11 family-center rebuild moves whole ride assemblies and their spectator cameras together. Timings and interaction behavior below are unchanged.
 
@@ -16,10 +16,9 @@ Suggested approaches (yaw is the player's horizontal facing angle):
 | Popcorn cart | (-7.6, 0, 3.1) | -90 degrees | 2.8 | 40 degrees | 4.5 seconds |
 | Cotton candy | (-7.6, 0, 7.2) | -90 degrees | 2.6 | 40 degrees | 6 seconds |
 | Flying swings | (5.85, 0, -4.55) | -72 degrees | 3.2 | 40 degrees | 8 seconds |
-| Bumper cars | (2.13, 0, 2.26) | -20 degrees | 3.0 | 40 degrees | 8 seconds |
 | Ticket shutter | (4.1, 0, 6.0) | 0 degrees | 2.6 | 40 degrees | 4.5 seconds |
 
-The existing [sky-drop interaction](sky-drop-interaction.md) is the seventh object in this list, using translation. Scene 1 uses translation, rotation, and scaling.
+The existing [sky-drop interaction](sky-drop-interaction.md) is the sixth object in this list, using translation. Scene 1 uses translation, rotation, and scaling.
 
 ## Ferris wheel
 
@@ -55,9 +54,10 @@ Camera: position (1.7, 3.0, -3.9), target (7.0, 1.9, -7.5). Prompt: **Start the 
 
 The entire attraction is rotated -45 degrees about Y, so the logo side faces diagonally inward toward the central walkway. The original logo normal was already angled in the source mesh; the final logo faces approximately (-0.941, 0, 0.337) in room coordinates. Both the arena and car use the same parent rotation, and the car's assembly offset is rotated before placement.
 
-`arena.obj` stays fixed; `car.obj` turns 90 degrees over 0.96 seconds, drives a small circuit over 6.08 seconds, and turns back to its original orientation over 0.96 seconds. The circuit has 0.55-unit radii in the arena's local XZ plane and returns to the starting point. World-space movement offsets rotate with the arena. The car's heading follows the circuit; its height stays unchanged. Source geometry retains all 19,350 triangles, with no duplicate car added.
-
-Camera: position (2.0, 3.1, 4.6), target (6.5, 1.0, 0.5). Prompt: **Drive the Bumper Car**. IDs: `s1_bumper_cars` (fixed arena) and `s1_bumper_car` (moving). The interaction target is the centre of the visible BUMPER CARS logo, at approximately (4.7655, 1.7105, 1.3174), with the source logo offset rotated and scaled with the arena. Approach the logo side and face it before pressing E. The existing 3-unit distance limit and 40-degree facing requirement remain in place for this interaction; other interactions keep their existing rules.
+The arena and car are static decorations. Their E interaction, driving animation,
+focus camera and sound were removed December 12 at the user's request. Their
+geometry, placement and collision coverage remain. IDs: `s1_bumper_cars` and
+`s1_bumper_car`.
 
 ## Ticket-booth shutter
 
@@ -90,3 +90,5 @@ The family-hall rebuild was checked again at the new placements: all seven inter
 Player collisions were added December 12. All interaction targets remain reachable around the solid footprints; the bumper-car approach above now stands clearly outside the arena and faces its logo.
 
 December 12 acceptance fixes: focus cameras were tightened and checked against animated geometry at three phases. The watching visitor remains in frame at the documented approaches. Popcorn has a second showcase side at (-10.0, 2.35, 3.3), selected when the visitor would otherwise stand in front of the kettle. Animation timings, input gates and resets are unchanged. Flat prepared materials now use detailed images and nonconstant UVs; see `docs/surface-materials.md`.
+
+Current update: bumper cars are static; the six other Scene 1 interactions remain enabled. Earlier verification notes above describe the original implementation.

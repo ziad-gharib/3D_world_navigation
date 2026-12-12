@@ -84,6 +84,7 @@ int main()
         // Switch scene at any time via Tab
         if (input.isKeyJustPressed(GLFW_KEY_TAB)) {
             interactionSystem.cancelActiveInteraction(currentScene, camera);
+            audioManager.stopInteraction();
             if (horrorController.isActive()) {
                 horrorController.resetSceneHorrorOffsets(currentScene);
             }
@@ -91,6 +92,7 @@ int main()
             Scene& nextScene = scenes[static_cast<size_t>(activeSceneIdx)];
             player.resetToSpawn(nextScene.playerSpawn, nextScene.playerYawDeg);
             camera.resetForScene();
+            audioManager.setScene(activeSceneIdx);
             audioManager.playSceneSwitch();
             std::cout << "[Main] Switched to " << nextScene.name << "\n";
         }
@@ -133,10 +135,16 @@ int main()
         // Object interaction (E)
         if (input.isKeyJustPressed(GLFW_KEY_E)) {
             if (interactionSystem.tryInteract(activeScene, player, camera)) {
-                audioManager.playInteraction();
+                int index = interactionSystem.getActiveInteractableIndex();
+                int objectIndex = activeScene.interactables[index].objectIndex;
+                audioManager.playInteraction(activeScene.objects[objectIndex].id);
             }
         }
+        bool wasInteracting = interactionSystem.isInteracting();
         interactionSystem.update(dt, activeScene, camera);
+        if (wasInteracting && !interactionSystem.isInteracting()) {
+            audioManager.stopInteraction();
+        }
         camera.update(dt, player, activeScene.bounds, window.getAspectRatio());
 
         // Dev helper: print current camera pose for configuring focusCamPos / focusCamTarget

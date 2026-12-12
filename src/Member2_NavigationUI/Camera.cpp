@@ -234,5 +234,6 @@ bool Camera::shouldRenderObject(const std::string& id) const
            id != "s1_hall_columns_beams" && id != "s1_hall_ceiling_lights" &&
            id.find("s1_back_wall") != 0 && id != "s1_front_wall" &&
            id.find("s1_side_wall_") != 0 && id.find("s1_daylight_") != 0 &&
-           id.find("s1_window_") != 0;
+           id.find("s1_window_") != 0 &&
+           id != "s2_ceiling" && id.find("s2_hall_") != 0;
 }

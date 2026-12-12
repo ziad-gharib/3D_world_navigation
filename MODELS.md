@@ -18,9 +18,9 @@ All imported 3D models must be **unique** (zero repeated models within a scene o
 ---
 
 ## Player Model (1 Required — Unique & Verified)
-| Owner | `SceneObject::id` | Model Name | File Path | Diffuse Texture(s) | Scale / FloorY Hint | Verified? | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :-: | :--- |
-| Member 4 / Member 2 | `player_character` | Hoodie Boy (Park Visitor) | `assets/models/player/hoodie_boy/hoodie_boy.obj` | `tex_0.png` | `scale=1.50f`, `y=0.87f` (1.75m) | [x] | **Ready** |
+| Owner | `SceneObject::id` | Model Name | File Path | Diffuse Texture(s) | Verified? | Status |
+| :--- | :--- | :--- | :--- | :--- | :-: | :--- |
+| Member 2 | `player_character` | Simple Park Visitor | `assets/models/player/simple_visitor/*.obj` | `assets/models/player/simple_visitor/` | [x] | **Ready** |
 
 ---
 
@@ -54,40 +54,40 @@ Six Scene 1 interactions are now implemented: Ferris wheel, sky drop, flying swi
 
 ---
 
-## Scene 2 Models — Carnival Arcade & Lounge Pavilion (Owner: Member 4 — 9 Unique Verified)
-> **Audit Result:** **9 unique textured `.obj` models** (`>= 8` required), **0 duplicates** across Scene 1, Scene 2, and Player, **0 errors**, all materials verified with relative `map_Kd` textures. High-poly scans (`gaming_chair`, `king_julien`, `vintage_claw_machine`, `hoodie_boy`) were UV-preserving decimated to real-time triangle budgets (`~33k–48k` tris) and textures capped to `<= 1024px`.
+## Scene 2 Models — Carnival Arcade & Lounge Pavilion (Owner: Member 4 — 10 Unique Verified)
+> **Audit Result:** **10 unique textured `.obj` models** (`>= 8` required, plus the enclosed `arcade_hall/` environment pieces & neon carpet), **0 duplicates** across Scene 1, Scene 2, and Player, **0 errors**, all materials verified with relative `map_Kd` textures. High-poly scans (`gaming_chair`, `king_julien`, `vintage_claw_machine`, `pinball_machine`, `hoodie_boy`) were UV-preserving decimated to real-time triangle budgets and textures capped to `<= 1024px`.
 
 | # | `SceneObject::id` | Model Name | Verified `.obj` Path | Scale / FloorY Hint | Horror Motion? | Interactive? (Anim Type) | Max Dist / Angle | Verified? |
 | :-: | :--- | :--- | :--- | :--- | :-: | :--- | :--- | :-: |
 | 1 | `s2_arcade_cabinet` | Smash TV Arcade Cabinet | `assets/models/scene2/arcade_cabinet/arcade_cabinet.obj` | `1.04f` / `y=0.01f` (1.95m) | Yes | **Interactive (`ColorTint`)** — neon crimson/violet glow | `3.8m / 42°` | [x] |
-| 2 | `s2_claw_machine` | Modern Claw Machine | `assets/models/scene2/claw_machine/claw_machine.obj` | `0.98f` / `y=0.00f` (2.15m) | Yes | **Interactive (`Translate`)** — paranormal hover/lift | `3.8m / 42°` | [x] |
+| 2 | `s2_air_hockey` | Retro Air Hockey Table | `assets/models/scene2/air_hockey/air_hockey.obj` | `0.205f` / `y=0.00f` (1.62m, re-centered) | Yes | **Interactive (`Translate`)** — paranormal hover/lift | `4.0m / 42°` | [x] |
 | 3 | `s2_pacman_trophy` | Golden Pac-Man Trophy | `assets/models/scene2/pacman_trophy/pacman_trophy.obj` | `0.114f` / `y=0.76f` (on table) | Yes | **Interactive (`Rotate`)** — 360° golden spin | `3.5m / 45°` | [x] |
 | 4 | `s2_king_julien` | King Julien Mascot Statue | `assets/models/scene2/king_julien/king_julien.obj` | `0.76f` / `y=0.72f` (1.45m) | Yes | **Interactive (`Scale`)** — inflate & shimmer | `3.8m / 42°` | [x] |
 | 5 | `s2_vintage_claw_machine` | Vintage Claw Machine | `assets/models/scene2/vintage_claw_machine/vintage_claw_machine.obj` | `0.88f` / `y=0.00f` (2.25m) | **No** (anchor) | No | — | [x] |
-| 6 | `s2_vending_machine` | Retro PSX Vending Machine | `assets/models/scene2/vending_machine/vending_machine.obj` | `14.85f` / `y=0.00f` (2.05m, re-centered) | **No** (anchor) | No | — | [x] |
-| 7 | `s2_gaming_chair` | Arcade Gaming Chair | `assets/models/scene2/gaming_chair/gaming_chair.obj` | `0.040f` / `y=0.70f` (1.25m) | Yes | No | — | [x] |
-| 8 | `s2_leather_sofa` | Antique Leather Sofa Set | `assets/models/scene2/leather_sofa/leather_sofa.obj` | `1.00f` / `y=0.00f` (0.95m) | **No** (anchor) | No | — | [x] |
-| 9 | `s2_children_table` | Kids Arcade Prize Table | `assets/models/scene2/children_table/children_table.obj` | `0.0145f` / `y=0.42f` (0.75m) | **No** (holds trophy) | No | — | [x] |
+| 6 | `s2_pinball_machine` | Classic Pinball Machine | `assets/models/scene2/pinball_machine/pinball_machine.obj` | `0.96f` / `y=0.00f` (1.92m, re-centered) | **No** (anchor) | No | — | [x] |
+| 7 | `s2_game_room_neon` | 3D Game Room Neon Sign | `assets/models/scene2/game_room_neon/game_room_neon.obj` | `0.00215f` / `(0, 2.75, -8.15)` (center back wall) | **No** (wall sign) | No | — | [x] |
+| 8 | `s2_gaming_chair` | Arcade Gaming Chair | `assets/models/scene2/gaming_chair/gaming_chair.obj` | `0.040f` / `y=0.70f` (1.25m) | Yes | No | — | [x] |
+| 9 | `s2_leather_sofa` | Antique Leather Sofa Set | `assets/models/scene2/leather_sofa/leather_sofa.obj` | `1.00f` / `y=0.00f` (0.95m) | **No** (anchor) | No | — | [x] |
+| 10 | `s2_children_table` | Kids Arcade Prize Table | `assets/models/scene2/children_table/children_table.obj` | `0.0145f` / `y=0.42f` (0.75m) | **No** (holds trophy) | No | — | [x] |
 
 ### Scene 2 Floorplan (`16m × 16m`, walkable bounds `[-7.5, +7.5]`)
 ```text
-                         -Z (Back Wall / Arcade Row)
-          ┌──────────────────────────────────────────────────────┐
-          │ [s2_vintage_claw]  * [s2_arcade_cabinet] [s2_vending]│  z = -5.2
-          │    (-4.8,-5.2)          (0.0,-5.2)        (+4.8,-5.2)│
-          │                          (ColorTint)                 │
-          │                                                      │
-    -X    │ * [s2_claw_machine]    * [s2_pacman_trophy]          │  +X
-   (Left) │    (-4.5, -0.8)        on [s2_children_table]        │ (Right)
-          │     (Translate)             (0.0, -0.8)              │
-          │                              (Rotate)                │
-          │                            * [s2_king_julien]        │
-          │ [s2_gaming_chair]             (+4.2, -0.4)           │
-          │    (-4.5, +2.8)                 (Scale)              │
-          │                                                      │
-          │                     [PLAYER SPAWN]   [s2_leather_sofa]
-          │                       (0.0, +6.0)      (+4.5, +4.2)  │
-          └──────────────────────────────────────────────────────┘
+                         -Z (Back Wall: ARCADE ZONE Marquee + 3D Game Room Neon Sign)
+          ┌──────────────────────────────────────────────────────────┐
+          │ [s2_vintage_claw]  * [s2_arcade_cabinet]  [s2_pinball]   │  z = -5.2
+          │    (-4.8,-5.2)          (0.0,-5.2)         (+4.6,-5.2)   │
+          │                          (ColorTint)                     │
+          │                                                          │
+    -X    │ * [s2_air_hockey]     * [s2_pacman_trophy]               │  +X
+   (Left) │    (-4.3, -0.6)       on [s2_children_table]             │ (Right)
+          │     (Translate)            (0.0, -0.8)                   │
+          │                             (Rotate)                     │
+          │                                          * [s2_king_julien]
+          │                                            (+4.4, -0.4)  │
+          │                                               (Scale)    │
+          │ [s2_gaming_chair]      [PLAYER SPAWN]   [s2_leather_sofa]│  z = +4.2
+          │    (-4.2, +4.2)         (0.0, +6.0)       (+4.5, +4.2)   │
+          └──────────────────────────────────────────────────────────┘
                          +Z (Entrance, facing -Z)
                      * = Interactive Object (press E)
 ```

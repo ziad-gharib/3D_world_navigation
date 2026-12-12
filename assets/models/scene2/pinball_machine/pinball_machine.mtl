@@ -1,0 +1,69 @@
+# Converted from GLB for WorldNav3D
+
+newmtl mat_0
+Kd 0.2980 0.2980 0.2980
+map_Kd mat_0_diffuse.png
+
+newmtl mat_1
+Kd 1.0000 1.0000 1.0000
+map_Kd tex_1.jpg
+
+newmtl mat_2
+Kd 0.6977 0.6977 0.6977
+map_Kd mat_2_diffuse.png
+
+newmtl mat_3
+Kd 0.0143 0.0143 0.0143
+map_Kd mat_3_diffuse.png
+
+newmtl mat_4
+Kd 0.2638 0.2638 0.2638
+map_Kd mat_4_diffuse.png
+
+newmtl mat_5
+Kd 0.0000 0.0000 0.0000
+map_Kd mat_5_diffuse.png
+
+newmtl mat_6
+Kd 0.6327 0.6327 0.6327
+map_Kd mat_6_diffuse.png
+
+newmtl mat_7
+Kd 0.8009 0.0005 0.0000
+map_Kd mat_7_diffuse.png
+
+newmtl mat_8
+Kd 1.0000 1.0000 1.0000
+map_Kd mat_8_diffuse.png
+
+newmtl mat_9
+Kd 0.8003 0.0016 0.0000
+map_Kd mat_9_diffuse.png
+
+newmtl mat_10
+Kd 0.6474 0.6474 0.6474
+map_Kd mat_10_diffuse.png
+
+newmtl mat_11
+Kd 0.6504 0.6823 0.5766
+map_Kd mat_11_diffuse.png
+
+newmtl mat_12
+Kd 0.0000 0.0000 0.0000
+map_Kd mat_12_diffuse.png
+
+newmtl mat_13
+Kd 0.5875 0.4683 0.3210
+map_Kd mat_13_diffuse.png
+
+newmtl mat_14
+Kd 0.8001 0.0119 0.0101
+map_Kd mat_14_diffuse.png
+
+newmtl mat_15
+Kd 0.0000 0.0000 0.0000
+map_Kd mat_15_diffuse.png
+
+newmtl mat_16
+Kd 0.8014 0.2458 0.0678
+map_Kd mat_16_diffuse.png

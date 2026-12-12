@@ -512,7 +512,7 @@ void AudioManager::playInteraction(const std::string& objectId)
     else if (objectId == "s1_cotton_candy_floss") clip = ClipId::CottonCandy;
     else if (objectId == "s1_ticket_shutter") clip = ClipId::TicketShutter;
     else if (objectId == "s2_arcade_cabinet") clip = ClipId::ArcadeCabinet;
-    else if (objectId == "s2_claw_machine") clip = ClipId::ClawMachine;
+    else if (objectId == "s2_claw_machine" || objectId == "s2_air_hockey") clip = ClipId::ClawMachine;
     else if (objectId == "s2_pacman_trophy") clip = ClipId::PrizeTrophy;
     else if (objectId == "s2_king_julien") clip = ClipId::Statue;
     if (clip == ClipId::Count) return;

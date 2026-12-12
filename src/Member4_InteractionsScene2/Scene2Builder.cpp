@@ -50,9 +50,34 @@ Scene build()
     {
         SceneObject ground;
         ground.id = "s2_ground";
-        ground.model = Model::createGroundPlane(18.0f, 9.0f, {58, 44, 78}, {38, 28, 54});
+        ground.model = Model::createTexturedGroundPlane(17.2f, 5.5f, "assets/textures/scene2/arcade_carpet.png");
+        if (!ground.model) {
+            ground.model = Model::createGroundPlane(17.2f, 8.0f, {58, 44, 78}, {38, 28, 54});
+        }
         ground.allowHorrorMotion = false;
         scene.objects.push_back(std::move(ground));
+    }
+
+    {
+        const struct {
+            const char* id;
+            const char* file;
+        } hallParts[] = {
+            {"s2_hall_walls",          "walls.obj"},
+            {"s2_ceiling",             "ceiling.obj"},
+            {"s2_hall_neon_trim",      "neon_trim.obj"},
+            {"s2_hall_ceiling_lights", "ceiling_lights.obj"},
+            {"s2_floor_borders",       "floor_borders.obj"}
+        };
+        for (const auto& part : hallParts) {
+            SceneObject hallObj;
+            hallObj.id = part.id;
+            hallObj.model = Model::loadFromFile(std::string("assets/models/scene2/arcade_hall/") + part.file);
+            hallObj.allowHorrorMotion = false;
+            if (hallObj.model) {
+                scene.objects.push_back(std::move(hallObj));
+            }
+        }
     }
 
     addModelObject(
@@ -79,25 +104,24 @@ Scene build()
 
     addModelObject(
         scene,
-        "s2_claw_machine",
-        "assets/models/scene2/claw_machine/claw_machine.obj",
-        {-4.5f, 0.0f, -0.8f},
+        "s2_air_hockey",
+        "assets/models/scene2/air_hockey/air_hockey.obj",
+        {-4.3f, 0.0f, -0.6f},
         {0.0f, 90.0f, 0.0f},
-        0.98f,
+        0.205f,
         true);
     {
         Interactable inter;
-
-        inter.targetOffset = {0.0f, 1.05f, 1.13f};
-        inter.maxDistance = 3.8f;
+        inter.targetOffset = {0.0f, 0.85f, 0.0f};
+        inter.maxDistance = 4.0f;
         inter.maxAngleDeg = 42.0f;
-        inter.focusCamPos = {-1.05f, 2.15f, 0.33f};
-        inter.focusCamTarget = {-4.5f, 1.55f, 0.33f};
+        inter.focusCamPos = {-1.05f, 1.95f, -0.6f};
+        inter.focusCamTarget = {-4.3f, 1.15f, -0.6f};
         inter.animType = AnimationType::Translate;
-        inter.animTarget = {0.0f, 0.85f, 0.0f};
+        inter.animTarget = {0.0f, 0.75f, 0.0f};
         inter.duration = 3.0f;
-        inter.promptLabel = "Lift Claw Machine";
-        registerInteractable(scene, "s2_claw_machine", inter);
+        inter.promptLabel = "Lift Air Hockey Table";
+        registerInteractable(scene, "s2_air_hockey", inter);
     }
 
     addModelObject(
@@ -135,7 +159,7 @@ Scene build()
         scene,
         "s2_king_julien",
         "assets/models/scene2/king_julien/king_julien.obj",
-        {4.2f, 0.72f, -0.4f},
+        {4.4f, 0.72f, -0.4f},
         {0.0f, -90.0f, 0.0f},
         0.76f,
         true);
@@ -144,8 +168,8 @@ Scene build()
         inter.targetOffset = {0.0f, 0.0f, 0.0f};
         inter.maxDistance = 3.8f;
         inter.maxAngleDeg = 42.0f;
-        inter.focusCamPos = {1.65f, 1.35f, -0.4f};
-        inter.focusCamTarget = {4.2f, 0.65f, -0.4f};
+        inter.focusCamPos = {1.85f, 1.35f, -0.4f};
+        inter.focusCamTarget = {4.4f, 0.65f, -0.4f};
         inter.animType = AnimationType::Scale;
         inter.animTarget = {1.45f, 1.45f, 1.45f};
         inter.duration = 3.0f;
@@ -164,19 +188,28 @@ Scene build()
 
     addModelObject(
         scene,
-        "s2_vending_machine",
-        "assets/models/scene2/vending_machine/vending_machine.obj",
-        {4.8f, 0.0f, -5.2f},
-        {0.0f, 65.0f, 0.0f},
-        14.85f,
+        "s2_pinball_machine",
+        "assets/models/scene2/pinball_machine/pinball_machine.obj",
+        {4.6f, 0.0f, -5.2f},
+        {0.0f, -20.0f, 0.0f},
+        0.96f,
+        false);
+
+    addModelObject(
+        scene,
+        "s2_game_room_neon",
+        "assets/models/scene2/game_room_neon/game_room_neon.obj",
+        {0.0f, 2.75f, -8.15f},
+        {0.0f, 0.0f, 0.0f},
+        0.00215f,
         false);
 
     addModelObject(
         scene,
         "s2_gaming_chair",
         "assets/models/scene2/gaming_chair/gaming_chair.obj",
-        {-4.5f, 0.70f, 2.8f},
-        {0.0f, 300.0f, 0.0f},
+        {-4.2f, 0.70f, 4.2f},
+        {0.0f, 325.0f, 0.0f},
         0.040f,
         true);
 
@@ -189,16 +222,18 @@ Scene build()
         1.00f,
         false);
 
-    scene.dirLight.direction = {0.35f, -1.0f, -0.25f};
-    scene.dirLight.color = {0.72f, 0.78f, 1.00f};
-    scene.dirLight.intensity = 0.48f;
+    scene.dirLight.direction = {0.30f, -1.0f, -0.20f};
+    scene.dirLight.color = {0.74f, 0.78f, 1.00f};
+    scene.dirLight.intensity = 0.52f;
 
-    scene.pointLight.position = {0.0f, 3.8f, -1.2f};
-    scene.pointLight.color = {0.50f, 0.88f, 1.00f};
-    scene.pointLight.intensity = 1.55f;
+    scene.pointLight.position = {0.0f, 4.4f, -1.0f};
+    scene.pointLight.color = {0.72f, 0.90f, 1.00f};
+    scene.pointLight.intensity = 1.35f;
+    scene.pointLight.linear = 0.032f;
+    scene.pointLight.quadratic = 0.007f;
 
-    scene.spotLight.color = {1.00f, 0.96f, 0.88f};
-    scene.spotLight.intensity = 1.50f;
+    scene.spotLight.color = {1.00f, 0.95f, 0.88f};
+    scene.spotLight.intensity = 1.40f;
 
     return scene;
 }
@@ -208,12 +243,12 @@ std::vector<CollisionBox> buildCollisionBoxes(const Scene& scene)
     std::vector<CollisionBox> boxes;
 
     Collision::addBox(boxes, scene, "s2_arcade_cabinet", {-0.37f, -0.01f, -0.62f}, {0.39f, 1.95f, 0.33f});
-    Collision::addBox(boxes, scene, "s2_claw_machine", {-0.43f, 0.00f, 0.71f}, {0.43f, 2.15f, 1.55f});
+    Collision::addBox(boxes, scene, "s2_air_hockey", {-0.67f, 0.00f, -1.16f}, {0.67f, 1.64f, 1.16f});
     Collision::addBox(boxes, scene, "s2_children_table", {-0.40f, -0.42f, -0.56f}, {0.40f, 0.34f, 0.56f});
     Collision::addBox(boxes, scene, "s2_pacman_trophy", {-0.52f, -0.02f, -0.28f}, {0.52f, 0.84f, 0.28f});
     Collision::addBox(boxes, scene, "s2_king_julien", {-0.59f, -0.73f, -0.55f}, {0.58f, 0.73f, 0.55f});
     Collision::addBox(boxes, scene, "s2_vintage_claw_machine", {-0.63f, -0.01f, -0.63f}, {0.75f, 2.25f, 0.91f});
-    Collision::addBox(boxes, scene, "s2_vending_machine", {-0.80f, 0.00f, -0.77f}, {0.82f, 2.05f, 0.77f});
+    Collision::addBox(boxes, scene, "s2_pinball_machine", {-0.52f, 0.00f, -0.72f}, {0.52f, 1.94f, 0.72f});
     Collision::addBox(boxes, scene, "s2_gaming_chair", {-0.34f, -0.71f, -0.40f}, {0.37f, 0.55f, 0.37f});
     Collision::addBox(boxes, scene, "s2_leather_sofa", {-1.01f, -0.01f, -2.33f}, {1.44f, 0.95f, 0.93f});
     return boxes;

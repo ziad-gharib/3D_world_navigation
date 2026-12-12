@@ -65,7 +65,7 @@ int main()
     audioManager.initialize();
 
     std::cout << "[Main] WorldNav3D initialized.\n"
-              << "  Controls: WASD = Move | Arrows = Look | E = Interact | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | -/+ = Volume | M = Mute | P = Print Cam\n";
+              << "  Controls: WASD = Move | Arrows = Look | E = Interact | C = Cancel Interaction | 1-4 = Views | Tab = Switch Scene | H = Horror | L = Lights | -/+ = Volume | M = Mute | P = Print Cam\n";
 
     while (!window.shouldClose()) {
         window.updateTiming();
@@ -80,6 +80,11 @@ int main()
         }
 
         Scene& currentScene = scenes[static_cast<size_t>(activeSceneIdx)];
+
+        if (input.isKeyJustPressed(GLFW_KEY_C) && interactionSystem.isInteracting()) {
+            interactionSystem.cancelActiveInteraction(currentScene, camera);
+            audioManager.stopInteraction();
+        }
 
         if (input.isKeyJustPressed(GLFW_KEY_TAB)) {
             interactionSystem.cancelActiveInteraction(currentScene, camera);

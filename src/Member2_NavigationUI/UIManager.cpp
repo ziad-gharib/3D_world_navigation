@@ -293,7 +293,7 @@ void UIManager::drawStatus(int width, int height, CameraMode mode, bool canInter
     const float statusY = width < 760 ? 124.0f : 72.0f;
     const char* status = "OVERVIEW - 4 TO RETURN";
     if (mode == CameraMode::InteractionFocus) {
-        status = "INTERACTION - TAB TO CANCEL";
+        status = "INTERACTION - C TO CANCEL";
     } else if (mode == CameraMode::FirstPerson) {
         status = "FIRST PERSON";
     } else if (mode == CameraMode::ThirdPerson) {
@@ -312,7 +312,7 @@ void UIManager::drawStatus(int width, int height, CameraMode mode, bool canInter
     }
     if (width >= 760 && height >= 350) {
         rectangle({16, static_cast<float>(height) - 36, 720, 24}, ink);
-        text(24, static_cast<float>(height) - 30, "WASD MOVE   ARROWS LOOK   E INTERACT   TAB SCENE   H HORROR", 1.5f, white);
+        text(24, static_cast<float>(height) - 30, "WASD MOVE   ARROWS LOOK   E INTERACT   C CANCEL   TAB SCENE   H HORROR", 1.5f, white);
     }
 
 }

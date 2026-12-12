@@ -46,7 +46,7 @@ https://creativecommons.org/publicdomain/zero/1.0/
 
 Music crossfades on scene/horror changes and becomes quieter during an
 interaction. Each of the ten successful interactions chooses its own effect by object ID.
-Effects stop on completion or when Tab cancels the animation. Rejected E presses
+Effects stop on completion, when C cancels the animation, or when Tab changes scenes. Rejected E presses
 do not play a cue. M still mutes every channel. The sound panel provides clickable minus, plus and
 mute/unmute controls. Keyboard -/+ (also = without Shift) and numpad -/+ change
 master volume in 10% steps, clamped to 0–100%. The selected percentage is shown

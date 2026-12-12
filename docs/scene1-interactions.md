@@ -6,7 +6,7 @@ The December 11 family-center rebuild moves whole ride assemblies and their spec
 
 ## Starting and finishing
 
-Walk near an object, face it, and press **E**. The existing distance and viewing-angle checks select one object. Approaching alone does not start an animation. E cannot restart an active interaction. Movement pauses, and each object uses its own spectator camera with the player visible. Completion restores the original pose and previous camera mode. Tab cancels and resets linked moving parts before changing scenes.
+Walk near an object, face it, and press **E**. The existing distance and viewing-angle checks select one object. Approaching alone does not start an animation. E cannot restart an active interaction. Movement pauses, and each object uses its own spectator camera with the player visible. Completion restores the original pose and previous camera mode. Press **C** to cancel, reset linked moving parts, stop the effect sound and restore the previous camera view while staying in the current scene. Tab also resets an active interaction before changing scenes.
 
 Suggested approaches (yaw is the player's horizontal facing angle):
 

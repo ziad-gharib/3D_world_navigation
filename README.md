@@ -58,6 +58,7 @@ Assimp is enabled by default with `WORLDNAV_USE_ASSIMP=ON` (Windows x64 files bu
 | `A / D` | Strafe left / right (`deltaTime`) |
 | `Arrow Keys` | Turn view (yaw / pitch) |
 | `E` | Interact with nearest valid object (distance + viewing-angle check) |
+| `C` | Cancel the active interaction and restore the previous camera view |
 | `1 / 2 / 3 / 4` | Switch camera: Top / Front / Side / Toggle Perspective (1st / 3rd Person) |
 | `Tab` | Switch between Scene 1 and Scene 2 (anytime, cancels active interaction) |
 | `H` | Toggle Horror Mode (anytime, in either scene) |

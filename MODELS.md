@@ -18,9 +18,9 @@ All imported 3D models must be **unique** (zero repeated models within a scene o
 ---
 
 ## Player Model (1 Required — Unique & Verified)
-| Owner | `SceneObject::id` | Model Name | File Path | Diffuse Texture(s) | Scale / FloorY Hint | Verified? | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :-: | :--- |
-| Member 4 / Member 2 | `player_character` | Hoodie Boy (Park Visitor) | `assets/models/player/hoodie_boy/hoodie_boy.obj` | `tex_0.png` | `scale=1.50f`, `y=0.87f` (1.75m) | [x] | **Ready** |
+| Owner | `SceneObject::id` | Model Name | File Path | Diffuse Texture(s) | Verified? | Status |
+| :--- | :--- | :--- | :--- | :--- | :-: | :--- |
+| Member 2 | `player_character` | Simple Park Visitor | `assets/models/player/simple_visitor/*.obj` | `assets/models/player/simple_visitor/` | [x] | **Ready** |
 
 ---
 

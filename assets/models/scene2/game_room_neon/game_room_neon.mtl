@@ -23,8 +23,3 @@ newmtl Material.011
 Kd 1.0 1.0 1.0
 Ke 1.15 0.35 1.65
 map_Kd neon_violet.png
-
-newmtl Material.012
-Kd 1.0 1.0 1.0
-Ke 0.0 0.0 0.0
-map_Kd housing_dark.png
